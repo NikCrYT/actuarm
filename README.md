@@ -71,3 +71,7 @@ This is a hobby design that nobody has built yet. It has pinch points, a strong 
 
 - [NikCrYT](https://github.com/NikCrYT): idea, requirements, design decisions, hardware and build
 - Claude: CAD, calculations and documentation
+
+## License
+
+[MIT](LICENSE). It covers everything here: the CAD and print files, the documents, and any code added later.
