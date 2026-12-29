@@ -16,7 +16,8 @@ Made 29 December 2026 for a Creality K1 Max with a 0.4 mm nozzle. All times and 
 | Filament | Used | Time | Parts |
 |---|---|---|---|
 | Black PETG | 800 g | 28 h 30 min | Gripper, box, display housing, 230 V cover, supply clamp |
-| Orange PETG | 698 g | 23 h 48 min | Upper arm, forearm, lids, stops |
+| Orange PETG | 447 g | 16 h 22 min | Upper arm, forearm, lids, elbow stop |
+| Yellow PETG | 251 g | 7 h 26 min | Shoulder stop and spring track |
 | Gray PETG | 681 g | 20 h 55 min | Base plate, turret, box lid |
 | Gray ASA | 294 g | 12 h 09 min | Elbow housing, shoulder cover, end caps |
 | Red ASA | 698 g | 28 h 19 min | All ASA parts of the base, shoulder motor plate and turning ring, parts inside the joints |
@@ -73,8 +74,9 @@ Everything else waits for its fit test, and for the real part in the table below
 | Shoulder Reducer - red ASA | 184 g | 8 h 47 min |
 | Elbow Reducer - gray ASA | 216 g | 8 h 56 min |
 | Elbow Reducer - red ASA | 72 g | 3 h 31 min |
-| Upper Arm and Forearm - orange PETG 1 | 519 g | 17 h 16 min |
+| Upper Arm and Forearm - orange PETG 1 | 268 g | 9 h 50 min |
 | Upper Arm and Forearm - orange PETG 2 | 179 g | 6 h 32 min |
+| Upper Arm and Forearm - yellow PETG | 251 g | 7 h 26 min |
 | Wrist and Gripper - black PETG | 232 g | 9 h 44 min |
 | Wrist and Gripper - black TPU | 12 g | 0 h 55 min |
 | Electronics Box - gray PETG - lid | 303 g | 8 h 28 min |
@@ -138,7 +140,7 @@ Weight and time are for all copies of that part.
 | Forearm | PETG | Orange | 1 | 8 | 70% | 0.2 mm | Yes | 202 g | 7 h 43 min |
 | Forearm lid | PETG | Orange | 1 | 4 | 40% | 0.2 mm | No | 7 g | 0 h 14 min |
 | Wrist pivot bushing | PETG | Orange | 1 | 8 | 100% | 0.2 mm | No | under 1 g | 0 h 04 min |
-| Shoulder stop and spring track | PETG | Orange | 1 | 10 | 100% | 0.2 mm | Yes | 246 g | 7 h 15 min |
+| Shoulder stop and spring track | PETG | Yellow | 1 | 10 | 100% | 0.2 mm | Yes | 246 g | 7 h 15 min |
 | Elbow stop | PETG | Orange | 1 | 8 | 80% | 0.2 mm | No | 11 g | 0 h 39 min |
 | Spring shoe | PETG | Orange | 1 | 8 | 100% | 0.2 mm | Yes | 3 g | 0 h 14 min |
 

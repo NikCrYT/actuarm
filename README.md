@@ -38,7 +38,7 @@ A 3D-printed desktop robot arm that sees objects on a table and moves them, usin
 
 | Folder | What it holds |
 |---|---|
-| [`print`](print) | Print guide, 16 ready plates (3MF) and all 58 parts (STL) |
+| [`print`](print) | Print guide, 17 ready plates (3MF) and all 58 parts (STL) |
 | [`tests`](tests) | Small fit tests to print first, with a results table |
 | [`cad`](cad) | STEP files for any CAD program, and the source of each design |
 | [`docs`](docs) | [Design](docs/design.md), [costs](docs/costs.md), [electronics](docs/electronics.md) and [software plan](docs/software.md) |
