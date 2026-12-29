@@ -66,3 +66,8 @@ A 3D-printed desktop robot arm that sees objects on a table and moves them, usin
 ## Safety
 
 This is a hobby design that nobody has built yet. It has pinch points, a strong spring, and a mains-powered supply in a box printed from ordinary PETG, which can burn. Have someone qualified check the arm and the 230 V wiring before you use them. Never leave it plugged in unattended.
+
+## Contributors
+
+- [NikCrYT](https://github.com/NikCrYT): idea, requirements, design decisions, hardware and build
+- Claude: CAD, calculations and documentation
