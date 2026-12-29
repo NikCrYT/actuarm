@@ -1,0 +1,13 @@
+partdown 3
+part "Drive pin" {
+  material "ASA"
+  color "#a8161f"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // One of the motor plate's six drive pins.
+  sketch p_plan on xy { o2 = circle(d: 9 mm) - circle(d: 4.3 mm) }
+  pin = extrude(p_plan, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

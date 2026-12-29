@@ -1,0 +1,77 @@
+partdown 3
+part "Roller hub" {
+  material "ASA"
+  color "#e8b323"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param bore = 18 mm in 18..18 mm "Wire hole"
+  // Fixed post. Eight 608 bearings on it grip a V groove inside the turning ring.
+  sketch half on xz { h = polygon([[0, 8 mm], [34 mm, 8 mm], [34 mm, 26.7667 mm], [28 mm, 32.7667 mm], [28 mm, 35.2333 mm], [34 mm, 41.2333 mm], [34 mm, 55.5 mm], [0, 55.5 mm]]) }
+  core = revolve(half, axis: y)
+  // Room for four rollers, which press on the ring's lower face and hold it down.
+  frame far_a = place(origin: [30.8769 mm, 30.8769 mm, 47.2229 mm], z: [0.50000, 0.50000, 0.70711])
+  sketch pocket_a_plan on far_a { o2 = circle(d: 24.5 mm) }
+  pocket_a = cut(pocket_a_plan, depth: 21.45 mm)
+  pockets_a = spin(pocket_a, count: 4, about: z)
+  // Room for four rollers, which carry the ring.
+  frame far_b = place(origin: [43.6665 mm, 0.0000 mm, 20.7771 mm], z: [0.70711, 0.00000, -0.70711])
+  sketch pocket_b_plan on far_b { o2 = circle(d: 24.5 mm) }
+  pocket_b = cut(pocket_b_plan, depth: 21.45 mm)
+  pockets_b = spin(pocket_b, count: 4, about: z)
+  // Bosses touch only the bearings' inner rings.
+  frame seat_a = place(origin: [20.0269 mm, 20.0269 mm, 31.8787 mm], z: [0.50000, 0.50000, 0.70711])
+  sketch boss_a_plan on seat_a { o2 = circle(d: 11 mm) }
+  boss_a = extrude(boss_a_plan, 1.2 mm)
+  bosses_a = spin(boss_a, count: 4, about: z)
+  frame top_a = place(origin: [20.6269 mm, 20.6269 mm, 32.7272 mm], z: [0.50000, 0.50000, 0.70711])
+  // M4 x 30 screws cut their own thread in these.
+  sketch pilot_a_plan on top_a { o2 = circle(d: 3.5 mm) }
+  pilot_a = cut(pilot_a_plan, depth: 22.5 mm)
+  pilots_a = spin(pilot_a, count: 4, about: z)
+  frame rollers_a = spin(top_a, count: 4, about: z)
+  // Bosses touch only the bearings' inner rings.
+  frame seat_b = place(origin: [28.3223 mm, 0.0000 mm, 36.1213 mm], z: [0.70711, 0.00000, -0.70711])
+  sketch boss_b_plan on seat_b { o2 = circle(d: 11 mm) }
+  boss_b = extrude(boss_b_plan, 1.2 mm)
+  bosses_b = spin(boss_b, count: 4, about: z)
+  frame top_b = place(origin: [29.1709 mm, 0.0000 mm, 35.2728 mm], z: [0.70711, 0.00000, -0.70711])
+  // M4 x 30 screws cut their own thread in these.
+  sketch pilot_b_plan on top_b { o2 = circle(d: 3.5 mm) }
+  pilot_b = cut(pilot_b_plan, depth: 22.5 mm)
+  pilots_b = spin(pilot_b, count: 4, about: z)
+  frame rollers_b = spin(top_b, count: 4, about: z)
+  // Wires run down the middle.
+  wire_hole = hole(core.top, at: [0, 0], d: bore)
+  // Widens the bottom so a plug can turn into the base's slot.
+  scoop = cut(along: [[0, 0, 24 mm], [0, -21 mm, 3 mm]], d: 14 mm)
+  // M3 x 16 screws from the base, with nuts slid in from the side.
+  sketch sc_plan on xy(8 mm) { all = repeat(circle(d: 3.4 mm), at: [[26.7925 mm, 11.0978 mm], [11.0978 mm, 26.7925 mm], [-11.0978 mm, 26.7925 mm], [-26.7925 mm, 11.0978 mm], [-26.7925 mm, -11.0978 mm], [-11.0978 mm, -26.7925 mm], [11.0978 mm, -26.7925 mm], [26.7925 mm, -11.0978 mm]]) }
+  base_screws = cut(sc_plan, depth: 13 mm, from: -13 mm)
+  sketch nut0_plan on xy(14.6 mm) { o2 = turn(rect(20 mm, 5.7 mm, center: [36.15 mm, 0]) + move(ngon(6, across: 5.7 mm, turn: 30 deg), by: [29 mm, 0]), 22.5 deg) }
+  nut_slot0 = cut(nut0_plan, depth: 2.8 mm)
+  frame ns0 = place(origin: [26.7925 mm, 11.0978 mm, 12 mm], z: [0, 0, 1], x: [0.92388, 0.38268, 0])
+  sketch nut1_plan on xy(14.6 mm) { o2 = turn(rect(20 mm, 5.7 mm, center: [36.15 mm, 0]) + move(ngon(6, across: 5.7 mm, turn: 30 deg), by: [29 mm, 0]), 67.5 deg) }
+  nut_slot1 = cut(nut1_plan, depth: 2.8 mm)
+  frame ns1 = place(origin: [11.0978 mm, 26.7925 mm, 12 mm], z: [0, 0, 1], x: [0.38268, 0.92388, 0])
+  sketch nut2_plan on xy(14.6 mm) { o2 = turn(rect(20 mm, 5.7 mm, center: [36.15 mm, 0]) + move(ngon(6, across: 5.7 mm, turn: 30 deg), by: [29 mm, 0]), 112.5 deg) }
+  nut_slot2 = cut(nut2_plan, depth: 2.8 mm)
+  frame ns2 = place(origin: [-11.0978 mm, 26.7925 mm, 12 mm], z: [0, 0, 1], x: [-0.38268, 0.92388, 0])
+  sketch nut3_plan on xy(14.6 mm) { o2 = turn(rect(20 mm, 5.7 mm, center: [36.15 mm, 0]) + move(ngon(6, across: 5.7 mm, turn: 30 deg), by: [29 mm, 0]), 157.5 deg) }
+  nut_slot3 = cut(nut3_plan, depth: 2.8 mm)
+  frame ns3 = place(origin: [-26.7925 mm, 11.0978 mm, 12 mm], z: [0, 0, 1], x: [-0.92388, 0.38268, 0])
+  sketch nut4_plan on xy(14.6 mm) { o2 = turn(rect(20 mm, 5.7 mm, center: [36.15 mm, 0]) + move(ngon(6, across: 5.7 mm, turn: 30 deg), by: [29 mm, 0]), 202.5 deg) }
+  nut_slot4 = cut(nut4_plan, depth: 2.8 mm)
+  frame ns4 = place(origin: [-26.7925 mm, -11.0978 mm, 12 mm], z: [0, 0, 1], x: [-0.92388, -0.38268, 0])
+  sketch nut5_plan on xy(14.6 mm) { o2 = turn(rect(20 mm, 5.7 mm, center: [36.15 mm, 0]) + move(ngon(6, across: 5.7 mm, turn: 30 deg), by: [29 mm, 0]), 247.5 deg) }
+  nut_slot5 = cut(nut5_plan, depth: 2.8 mm)
+  frame ns5 = place(origin: [-11.0978 mm, -26.7925 mm, 12 mm], z: [0, 0, 1], x: [-0.38268, -0.92388, 0])
+  sketch nut6_plan on xy(14.6 mm) { o2 = turn(rect(20 mm, 5.7 mm, center: [36.15 mm, 0]) + move(ngon(6, across: 5.7 mm, turn: 30 deg), by: [29 mm, 0]), 292.5 deg) }
+  nut_slot6 = cut(nut6_plan, depth: 2.8 mm)
+  frame ns6 = place(origin: [11.0978 mm, -26.7925 mm, 12 mm], z: [0, 0, 1], x: [0.38268, -0.92388, 0])
+  sketch nut7_plan on xy(14.6 mm) { o2 = turn(rect(20 mm, 5.7 mm, center: [36.15 mm, 0]) + move(ngon(6, across: 5.7 mm, turn: 30 deg), by: [29 mm, 0]), 337.5 deg) }
+  nut_slot7 = cut(nut7_plan, depth: 2.8 mm)
+  frame ns7 = place(origin: [26.7925 mm, -11.0978 mm, 12 mm], z: [0, 0, 1], x: [0.92388, -0.38268, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 8 mm], z: [0, 0, -1])
+}

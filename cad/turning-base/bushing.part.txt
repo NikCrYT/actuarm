@@ -1,0 +1,17 @@
+partdown 3
+part "Roller bushing" {
+  material "ASA"
+  color "#c9483b"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param d = 7.8 mm in 7.6..8.1 mm "Fits the bearing"
+  // Fills the 608 bearing's 8 mm hole around an M4 screw. The flange keeps the bearing on.
+  sketch b_plan on xy { o2 = circle(d: d) - circle(d: 4.3 mm) }
+  body = extrude(b_plan, 7.4 mm)
+  sketch f_plan on xy(7 mm) { o2 = circle(d: 11 mm) - circle(d: 4.3 mm) }
+  flange = extrude(f_plan, 1 mm)
+  frame head = place(origin: [0, 0, 8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 8 mm], z: [0, 0, 1])
+}

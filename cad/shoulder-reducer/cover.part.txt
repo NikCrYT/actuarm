@@ -1,0 +1,27 @@
+partdown 3
+part "Turning cover" {
+  material "ASA"
+  color "#e0772f"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param seat_d = 32.2 mm in 31.9..32.5 mm "Bearing seat"
+  let s = seat_d / 2
+  // The arm bolts to this. It turns on two bearings 12 mm apart. The cone stiffens it.
+  sketch half on xz { h = polygon([[14 mm, 42 mm], [s, 42 mm], [s, 35 mm], [33 mm, 35 mm], [33 mm, 25 mm], [50 mm, 25 mm], [50 mm, 37 mm], [49 mm, 38 mm], [38 mm, 38 mm], [22 mm, 50 mm], [22 mm, 54 mm], [s, 54 mm], [s, 47 mm], [14 mm, 47 mm]]) }
+  body = revolve(half, axis: y)
+  // Screws from the ring, with M3 nuts dropped in from the arm side.
+  sketch s_plan on xy(38 mm) { all = repeat(circle(d: 3.4 mm), at: [[44.9918 mm, 6.7814 mm], [16.6230 mm, 42.3548 mm], [-28.3688 mm, 35.5733 mm], [-44.9918 mm, -6.7814 mm], [-16.6230 mm, -42.3548 mm], [28.3688 mm, -35.5733 mm]]) }
+  screw_holes = cut(s_plan)
+  sketch n_plan on xy(38 mm) { all = repeat(ngon(6, across: 5.7 mm), at: [[44.9918 mm, 6.7814 mm], [16.6230 mm, 42.3548 mm], [-28.3688 mm, 35.5733 mm], [-44.9918 mm, -6.7814 mm], [-16.6230 mm, -42.3548 mm], [28.3688 mm, -35.5733 mm]]) }
+  nut_pockets = cut(n_plan, depth: 10 mm)
+  // Six M4 bolts for the upper arm, with nuts trapped under this face by the ring.
+  sketch a_plan on xy(38 mm) { all = repeat(circle(d: 4.4 mm), at: [[35.5733 mm, 28.3688 mm], [-6.7814 mm, 44.9918 mm], [-42.3548 mm, 16.6230 mm], [-35.5733 mm, -28.3688 mm], [6.7814 mm, -44.9918 mm], [42.3548 mm, -16.6230 mm]]) }
+  arm_holes = cut(a_plan)
+  sketch an_plan on xy(28.4 mm) { all = repeat(ngon(6, across: 7.2 mm), at: [[35.5733 mm, 28.3688 mm], [-6.7814 mm, 44.9918 mm], [-42.3548 mm, 16.6230 mm], [-35.5733 mm, -28.3688 mm], [6.7814 mm, -44.9918 mm], [42.3548 mm, -16.6230 mm]]) }
+  arm_nuts = cut(an_plan, depth: 10 mm)
+  frame nut_seats = spin(place(origin: [45.5 mm * cos(60 deg / 7), 45.5 mm * sin(60 deg / 7), 28 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 6, about: z)
+  frame arm_nut_seats = spin(place(origin: [45.5 mm * cos(30 deg + 60 deg / 7), 45.5 mm * sin(30 deg + 60 deg / 7), 25.2 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 6, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 25 mm], z: [0, 0, -1])
+}

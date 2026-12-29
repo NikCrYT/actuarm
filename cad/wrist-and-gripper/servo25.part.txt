@@ -1,0 +1,17 @@
+partdown 3
+part "25 kg servo" {
+  material "ABS"
+  color "#5b6168"
+  bought
+  mass 65 g
+  designation "25 kg servo, 25-tooth shaft"
+
+  // From the shop's drawing: 40.5 x 20 mm body, tabs 28 mm above its base. Shaft at the origin.
+  sketch b_plan on xy { o2 = rect(40.5 mm, 20 mm, center: [-10 mm, 0], corner: 1 mm) }
+  body = extrude(b_plan, 40 mm)
+  sketch t_plan on xy(28 mm) { o2 = rect(56.4 mm, 20 mm, center: [-10 mm, 0], corner: 1 mm) - repeat(circle(d: 4.4 mm), at: [[-34.75 mm, 5 mm], [-34.75 mm, -5 mm], [14.75 mm, 5 mm], [14.75 mm, -5 mm]]) }
+  tabs = extrude(t_plan, 2.5 mm)
+  sketch s_plan on xy(40 mm) { o2 = circle(d: 6 mm) }
+  spline = extrude(s_plan, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,37 @@
+partdown 3
+part "PETG side slots" {
+  material "PETG"
+  color "#e0702f"
+  made by print(walls: 8, infill: 70, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Nuts slide in from the side here, as in the gripper frame and the forearm.
+  sketch plan on xy { o2 = rect(64 mm, 12.9 mm, center: [32 mm, 6.45 mm], corner: 1.5 mm) }
+  block = extrude(plan, 11.4 mm)
+  sketch slot0_plan on xy(7.30 mm) { o2 = rect(5.7 mm, 9.5 mm, center: [6.5 mm, 2.75 mm]) }
+  slot0 = cut(slot0_plan, depth: 2.7 mm)
+  sketch bolt0_plan on xy { o2 = circle(d: 3.4 mm, center: [6.5 mm, 4.2 mm]) }
+  bolt0 = cut(bolt0_plan)
+  sketch slot1_plan on xy(7.50 mm) { o2 = rect(5.7 mm, 9.5 mm, center: [17.5 mm, 2.75 mm]) }
+  slot1 = cut(slot1_plan, depth: 2.9 mm)
+  sketch bolt1_plan on xy { o2 = circle(d: 3.4 mm, center: [17.5 mm, 4.2 mm]) }
+  bolt1 = cut(bolt1_plan)
+  sketch slot2_plan on xy(7.50 mm) { o2 = rect(7.2 mm, 10.0 mm, center: [29.5 mm, 3.0 mm]) }
+  slot2 = cut(slot2_plan, depth: 3.5 mm)
+  sketch bolt2_plan on xy { o2 = circle(d: 4.4 mm, center: [29.5 mm, 3.75 mm]) }
+  bolt2 = cut(bolt2_plan)
+  sketch slot3_plan on xy(7.70 mm) { o2 = rect(7.2 mm, 10.0 mm, center: [42.5 mm, 3.0 mm]) }
+  slot3 = cut(slot3_plan, depth: 3.7 mm)
+  sketch bolt3_plan on xy { o2 = circle(d: 4.4 mm, center: [42.5 mm, 3.75 mm]) }
+  bolt3 = cut(bolt3_plan)
+  // H: the wrist hub drops its nuts in from the bed side, and the screw comes from the end.
+  sketch drop_plan on xy(6.8 mm) { o2 = rect(2.9 mm, 5.8 mm, center: [54 mm, 5.75 mm]) }
+  drop_slot = cut(drop_plan, depth: 7.8 mm)
+  sketch end_plan on yz(65 mm) { o2 = circle(d: 3.4 mm, center: [5.75 mm, 3.5 mm]) }
+  end_screw = cut(end_plan, depth: 13 mm)
+  // Sunken labels. A bar under a number marks the size that the arm uses.
+  sketch labels_plan on xy(11.4 mm) { words = text("2.7", height: 3.2 mm, font: bold, at: [6.5 mm, 9.1 mm], align: center) + text("2.9", height: 3.2 mm, font: bold, at: [17.5 mm, 9.1 mm], align: center) + text("3.5", height: 3.2 mm, font: bold, at: [29.5 mm, 9.1 mm], align: center) + text("3.7", height: 3.2 mm, font: bold, at: [42.5 mm, 9.1 mm], align: center) + text("H", height: 3.2 mm, font: bold, at: [58.5 mm, 5.2 mm], align: center) + rect(7 mm, 0.9 mm, center: [6.5 mm, 7.3999999999999995 mm]) + rect(7 mm, 0.9 mm, center: [29.5 mm, 7.3999999999999995 mm]) }
+  labels = cut(labels_plan, depth: 0.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

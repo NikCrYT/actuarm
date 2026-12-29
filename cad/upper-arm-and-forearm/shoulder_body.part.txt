@@ -1,0 +1,23 @@
+partdown 3
+part "Shoulder reducer, fixed half" {
+  material "ASA"
+  color "#3f5872"
+  bought
+  mass 700 g
+  com [0, 0, -15 mm]
+  designation "Shoulder reducer, see its own design"
+
+  // rough: outside shape only. The full reducer is its own design.
+  sketch p_plan on xy { o2 = rect(104 mm, 104 mm, corner: 12 mm) - repeat(circle(d: 4.5 mm), at: [[44 mm, 44 mm], [-44 mm, 44 mm], [-44 mm, -44 mm], [44 mm, -44 mm]]) }
+  plate = extrude(p_plan, 9 mm)
+  sketch m_plan on xy { o2 = rect(42.3 mm, 42.3 mm, corner: 4 mm) }
+  motor = extrude(m_plan, 60 mm, down: true)
+
+  // Fixed core that the turning half runs on.
+  sketch half on xz { h = polygon([[0, 8 mm], [31 mm, 8 mm], [31 mm, 34 mm], [9 mm, 34 mm], [9 mm, 54 mm], [12 mm, 54 mm], [12 mm, 59.5 mm], [0, 59.5 mm]]) }
+  core = revolve(half, axis: y)
+  frame collar_seat = place(origin: [0, 0, 9 mm], z: [0, 0, 1], x: [1, 0, 0])
+
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

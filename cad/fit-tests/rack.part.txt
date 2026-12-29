@@ -1,0 +1,18 @@
+partdown 3
+part "Rack piece" {
+  material "PETG"
+  color "#e0702f"
+  made by print(walls: 5, infill: 100, layer: 0.16 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  // A short piece of the rack, without its teeth. It slides in the rail's groove.
+  sketch rack_plan on yz(0 mm) { o2 = polygon([[-4.1 mm, 0], [3.9 mm, 0], [3.9 mm, 0.95 mm], [6.75 mm, 3.5 mm], [3.9 mm, 6.05 mm], [3.9 mm, 9.6 mm], [-4.1 mm, 9.6 mm]]) }
+  bar = extrude(rack_plan, 24 mm)
+  // The rack's own nut pocket, open at the back.
+  sketch nut_plan on xy(4.8 mm) { o2 = move(ngon(6, across: 5.7 mm), by: [12 mm, -0.4 mm]) }
+  nut = cut(nut_plan, depth: 5.8 mm)
+  sketch screw_plan on xy { o2 = circle(d: 3.2 mm, center: [12 mm, -0.4 mm]) }
+  screw = cut(screw_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

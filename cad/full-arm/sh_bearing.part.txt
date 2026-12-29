@@ -1,0 +1,13 @@
+partdown 3
+part "6804 bearing" {
+  material "1018 steel"
+  color "#8d949c"
+  bought
+  mass 18 g
+  designation "6804-2RS bearing, 20 x 32 x 7 mm"
+
+  // Shown as a solid ring, 20 x 32 x 7 mm.
+  sketch r_plan on xy { o2 = circle(d: 32 mm) - circle(d: 20 mm) }
+  ring = extrude(r_plan, 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

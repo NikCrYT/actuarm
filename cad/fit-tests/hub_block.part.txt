@@ -1,0 +1,20 @@
+partdown 3
+part "Hub thread block" {
+  material "ASA"
+  color "#a8161f"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The roller hub's screw holes lean 45 degrees, so these do too. M4 x 30 screws cut their own thread.
+  sketch side on yz(0 mm) { o2 = polygon([[3.5355 mm, 15.4241 mm], [-3.5355 mm, 22.4952 mm], [-20.8597 mm, 5.1711 mm], [-15.6886 mm, 0.0000 mm], [-2.0000 mm, 0.0000 mm], [-2.0000 mm, 9.8886 mm]]) }
+  block = extrude(side, 35 mm)
+  frame top = place(origin: [0, 0, 18.9597 mm], z: [0, 0.7071068, 0.7071068], x: [1, 0, 0])
+  sketch pilot_plan on top { o2 = circle(d: 3.4 mm, center: [6 mm, 0]) + circle(d: 3.5 mm, center: [17.5 mm, 0]) + circle(d: 3.6 mm, center: [29 mm, 0]) }
+  pilots = cut(pilot_plan, depth: 22.5 mm)
+  frame back = place(origin: [0, -12.1976 mm, 13.8331 mm], z: [0, -0.7071068, 0.7071068], x: [-1, 0, 0])
+  // Sunken labels. A bar under a number marks the size that the arm uses.
+  sketch labels_plan on back { words = text("3.4", height: 3.8 mm, font: bold, at: [-6 mm, -1.5 mm], align: center) + text("3.5", height: 3.8 mm, font: bold, at: [-17.5 mm, -1.5 mm], align: center) + text("3.6", height: 3.8 mm, font: bold, at: [-29 mm, -1.5 mm], align: center) + rect(7 mm, 0.9 mm, center: [-17.5 mm, -3.2 mm]) }
+  labels = cut(labels_plan, depth: 0.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

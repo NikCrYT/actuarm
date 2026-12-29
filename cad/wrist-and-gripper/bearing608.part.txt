@@ -1,0 +1,13 @@
+partdown 3
+part "608 bearing" {
+  material "1018 steel"
+  color "#8d949c"
+  bought
+  mass 12 g
+  designation "608-2RS bearing, 8 x 22 x 7 mm"
+
+  // Shown as a solid ring, 8 x 22 x 7 mm.
+  sketch r_plan on xy { o2 = circle(d: 22 mm) - circle(d: 8 mm) }
+  ring = extrude(r_plan, 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

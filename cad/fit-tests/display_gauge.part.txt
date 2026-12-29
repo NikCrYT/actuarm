@@ -1,0 +1,16 @@
+partdown 3
+part "Display gauge" {
+  material "PETG"
+  color "#4a78b5"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Lay the display's circuit board on the four pegs.
+  sketch frame_plan on xy { o2 = rect(100 mm, 57.5 mm, corner: 3 mm) - rect(86 mm, 43.5 mm, corner: 2 mm) }
+  frame_plate = extrude(frame_plan, 1.2 mm)
+  // rough: 92 x 49.5 mm apart, measured from a photo.
+  sketch peg_plan on xy(1 mm) { o2 = repeat(circle(d: 2.6 mm), at: [[-46 mm, -24.75 mm], [46 mm, -24.75 mm], [-46 mm, 24.75 mm], [46 mm, 24.75 mm]]) }
+  pegs = extrude(peg_plan, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Metal servo arm" {
+  material "6061-T6"
+  color "#c5c9ce"
+  bought
+  designation "Comes with the 25 kg servo"
+
+  // rough: 19.5 mm to the end hole and 23.5 mm to the tip, from the shop's drawing. Thickness and clamp are guesses. Measure yours.
+  // Clamps on the 25-tooth shaft.
+  sketch arm_plan on xz(-32.5 mm) { o2 = slot(from: [0, 0], to: [19.5 mm, 0], width: 13 mm, end_width: 8 mm) + rect(9 mm, 13 mm, center: [-4.5 mm, 0 mm]) - circle(d: 6.2 mm) - circle(d: 2.9 mm, center: [19.5 mm, 0 mm]) - circle(d: 2.9 mm, center: [15.5 mm, 0 mm]) }
+  arm = extrude(arm_plan, 5.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

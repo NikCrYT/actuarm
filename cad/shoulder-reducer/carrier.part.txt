@@ -1,0 +1,34 @@
+partdown 3
+part "Fixed carrier" {
+  material "ASA"
+  color "#e8b323"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param journal_d = 19.8 mm in 19.6..20.1 mm "Bearing journal"
+  // Ties the tips of the six fixed pins together.
+  sketch f_plan on xy(25.5 mm) { o2 = circle(d: 64 mm) }
+  flange = extrude(f_plan, 9 mm)
+  sketch sh_plan on xy(34.4 mm) { o2 = circle(d: 24 mm) }
+  shoulder = extrude(sh_plan, 0.6 mm)
+  // The turning cover's bearings sit on this. It carries side loads only, no torque.
+  sketch j_plan on xy(34.9 mm) { o2 = circle(d: journal_d) }
+  journal = extrude(j_plan, 18.8 mm)
+  // Shallow sockets that locate the pins.
+  sketch so_plan on xy(27.2 mm) { all = repeat(circle(d: 9.3 mm), at: [[27.0000 mm, 0.0000 mm], [13.5000 mm, 23.3827 mm], [-13.5000 mm, 23.3827 mm], [-27.0000 mm, 0.0000 mm], [-13.5000 mm, -23.3827 mm], [13.5000 mm, -23.3827 mm]]) }
+  sockets = cut(so_plan, depth: 5 mm)
+  // M4 screws from the motor plate, with nuts on top.
+  sketch h_plan on xy(34.5 mm) { all = repeat(circle(d: 4.4 mm), at: [[27.0000 mm, 0.0000 mm], [13.5000 mm, 23.3827 mm], [-13.5000 mm, 23.3827 mm], [-27.0000 mm, 0.0000 mm], [-13.5000 mm, -23.3827 mm], [13.5000 mm, -23.3827 mm]]) }
+  screw_holes = cut(h_plan, depth: 9 mm)
+  sketch n_plan on xy(34.5 mm) { all = repeat(ngon(6, across: 7.2 mm), at: [[27.0000 mm, 0.0000 mm], [13.5000 mm, 23.3827 mm], [-13.5000 mm, 23.3827 mm], [-27.0000 mm, 0.0000 mm], [-13.5000 mm, -23.3827 mm], [13.5000 mm, -23.3827 mm]]) }
+  nut_pockets = cut(n_plan, depth: 4 mm)
+  // M3 x 30 screws hold the end cap on and squeeze the journal's layers together.
+  sketch hh on xy(53.7 mm) { all = repeat(circle(d: 3.3 mm), at: [[6.0000 mm, 0.0000 mm], [0.0000 mm, 6.0000 mm], [-6.0000 mm, 0.0000 mm], [-0.0000 mm, -6.0000 mm]]) }
+  cap_screw_holes = cut(hh)
+  sketch hn on xy(29.5 mm) { all = spin(move(ngon(6, across: 5.7 mm), by: [6 mm, 0]), count: 4) }
+  cap_nuts = cut(hn, depth: 8 mm)
+  frame nut_seats = spin(place(origin: [27 mm, 0, 30.5 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 6, about: z)
+  frame cap_nut_seats = spin(place(origin: [6 mm, 0, 27.1 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 25.5 mm], z: [0, 0, -1])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Bearing seats" {
+  material "ASA"
+  color "#a8161f"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Three seats for the 6804 bearing's outside.
+  sketch plan on xy { o2 = rect(111 mm, 44 mm, center: [36.5 mm, 3 mm], corner: 6 mm) - circle(d: 32.1 mm, center: [0 mm, 0 mm]) - circle(d: 32.2 mm, center: [36.5 mm, 0 mm]) - circle(d: 32.3 mm, center: [73 mm, 0 mm]) }
+  plate = extrude(plan, 4 mm)
+  // Sunken labels. A bar under a number marks the size that the arm uses.
+  sketch labels_plan on xy(4 mm) { words = text("32.1", height: 4 mm, font: bold, at: [0 mm, 18.9 mm], align: center) + text("32.2", height: 4 mm, font: bold, at: [36.5 mm, 18.9 mm], align: center) + text("32.3", height: 4 mm, font: bold, at: [73 mm, 18.9 mm], align: center) + rect(9 mm, 0.9 mm, center: [36.5 mm, 17.2 mm]) }
+  labels = cut(labels_plan, depth: 0.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,38 @@
+partdown 3
+part "Sliding rack" {
+  material "PETG"
+  color "#e0772f"
+  made by print(walls: 5, infill: 100, layer: 0.16 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Toothed bar. Both sides of the gripper use the same part.
+  sketch bar_plan on yz(82 mm) { o2 = polygon([[28.000 mm, 4.000 mm], [-49.000 mm, 4.000 mm], [-49.000 mm, -4.100 mm], [-46.528 mm, -4.125 mm], [-45.336 mm, -7.400 mm], [-44.199 mm, -7.400 mm], [-43.007 mm, -4.125 mm], [-41.816 mm, -4.125 mm], [-40.624 mm, -7.400 mm], [-39.487 mm, -7.400 mm], [-38.295 mm, -4.125 mm], [-37.103 mm, -4.125 mm], [-35.911 mm, -7.400 mm], [-34.774 mm, -7.400 mm], [-33.582 mm, -4.125 mm], [-32.391 mm, -4.125 mm], [-31.199 mm, -7.400 mm], [-30.062 mm, -7.400 mm], [-28.870 mm, -4.125 mm], [-27.679 mm, -4.125 mm], [-26.487 mm, -7.400 mm], [-25.350 mm, -7.400 mm], [-24.158 mm, -4.125 mm], [-22.966 mm, -4.125 mm], [-21.774 mm, -7.400 mm], [-20.637 mm, -7.400 mm], [-19.445 mm, -4.125 mm], [-18.254 mm, -4.125 mm], [-17.062 mm, -7.400 mm], [-15.925 mm, -7.400 mm], [-14.733 mm, -4.125 mm], [-13.542 mm, -4.125 mm], [-12.350 mm, -7.400 mm], [-11.212 mm, -7.400 mm], [-10.020 mm, -4.125 mm], [-8.829 mm, -4.125 mm], [-7.637 mm, -7.400 mm], [-6.500 mm, -7.400 mm], [-5.308 mm, -4.125 mm], [-4.117 mm, -4.125 mm], [-2.925 mm, -7.400 mm], [-1.788 mm, -7.400 mm], [-0.596 mm, -4.125 mm], [0.596 mm, -4.125 mm], [1.788 mm, -7.400 mm], [2.925 mm, -7.400 mm], [4.117 mm, -4.125 mm], [5.308 mm, -4.125 mm], [6.500 mm, -7.400 mm], [7.637 mm, -7.400 mm], [8.829 mm, -4.125 mm], [10.020 mm, -4.125 mm], [11.212 mm, -7.400 mm], [12.350 mm, -7.400 mm], [13.542 mm, -4.125 mm], [14.733 mm, -4.125 mm], [15.925 mm, -7.400 mm], [17.062 mm, -7.400 mm], [18.254 mm, -4.125 mm], [19.445 mm, -4.125 mm], [20.637 mm, -7.400 mm], [21.774 mm, -7.400 mm], [22.966 mm, -4.125 mm], [28.000 mm, -4.100 mm]]) }
+  bar = extrude(bar_plan, 7 mm)
+  // why: the finger bolts on here. It runs on under the spring's post, because a sharp step between them was too weak.
+  sketch neck_plan on yz(88.9 mm) { o2 = rect(36 mm, 8.1 mm, center: [10 mm, -0.05 mm]) }
+  neck = extrude(neck_plan, 2.7 mm)
+  // Runs in the plate's V groove.
+  sketch tongue_plan on xz(-28 mm) { o2 = polygon([[82.950 mm, 3.900 mm], [85.500 mm, 6.750 mm], [88.050 mm, 3.900 mm]]) }
+  tongue = extrude(tongue_plan, 77 mm)
+  // The finger's M3 x 12 screws pass through to the nuts behind.
+  sketch screws_plan on yz(91.7 mm) { all = repeat(circle(d: 3.2 mm), at: [[8.500 mm, -0.400 mm], [20.500 mm, -0.400 mm]]) }
+  screws = cut(screws_plan, depth: 9.8 mm)
+  // why: M3 nuts pressed in from behind hold the finger, not plastic threads. They sit well below the back, so nothing rubs on the slide plate.
+  sketch nuts_plan on yz(86.8 mm) { all = repeat(ngon(6, across: 5.7 mm), at: [[8.500 mm, -0.400 mm], [20.500 mm, -0.400 mm]]) }
+  nuts = cut(nuts_plan, depth: 4.9 mm)
+  // The closing spring hooks on here, on the lower rack. The upper rack's post stays empty.
+  sketch spring_post_plan on yz(91.5 mm) { o2 = circle(d: 8 mm, center: [-4 mm, 0 mm]) }
+  spring_post = extrude(spring_post_plan, 2.1 mm)
+  // The spring's loop sits in this neck.
+  sketch post_neck_plan on yz(93.5 mm) { o2 = circle(d: 6 mm, center: [-4 mm, 0 mm]) }
+  post_neck = extrude(post_neck_plan, 1.9 mm)
+  // why: keeps the loop from slipping off while the spring pulls.
+  sketch post_lip_plan on yz(95.3 mm) { o2 = slot(from: [-4 mm, 0 mm], to: [-2.5 mm, 0 mm], width: 6 mm) }
+  post_lip = extrude(post_lip_plan, 1.6 mm)
+  frame sp = place(origin: [94.400 mm, -4.000 mm, 0.000 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame g = place(origin: [0.000 mm, 0.000 mm, -21.000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame rn0 = place(origin: [84.400 mm, 8.500 mm, -0.400 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rn1 = place(origin: [84.400 mm, 20.500 mm, -0.400 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bar.start, at: [0, 0])
+}

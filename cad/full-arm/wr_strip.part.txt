@@ -1,0 +1,25 @@
+partdown 3
+part "Front strip" {
+  material "PETG"
+  color "#3f5872"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Keeps the racks in and covers the gear.
+  sketch strip_plan on yz(89.3 mm) { o2 = rect(110 mm, 32 mm, center: [0 mm, -21 mm], corner: 3 mm) }
+  strip = extrude(strip_plan, 2 mm)
+  // Reach back to the plate's posts, so the screw heads can sink in.
+  sketch bosses_plan on yz(85.8 mm) { all = repeat(circle(d: 9 mm), at: [[-50.000 mm, -21.000 mm], [50.000 mm, -21.000 mm]]) }
+  bosses = extrude(bosses_plan, 3.6 mm)
+  // why: the fingers slide past here, so no head may stand proud.
+  sketch heads_plan on yz(92 mm) { all = repeat(circle(d: 6.4 mm), at: [[-50.000 mm, -21.000 mm], [50.000 mm, -21.000 mm]]) }
+  heads = cut(heads_plan, depth: 3.9 mm)
+  // M3 x 8 screws into the posts.
+  sketch screws_plan on yz(92 mm) { all = repeat(circle(d: 3.4 mm), at: [[-50.000 mm, -21.000 mm], [50.000 mm, -21.000 mm]]) }
+  screws = cut(screws_plan, depth: 7 mm)
+  // The gear's nose turns in here. Reach the servo's shaft screw through it.
+  sketch gear_nose_plan on yz(92 mm) { o2 = circle(d: 26.8 mm, center: [0 mm, -21 mm]) }
+  gear_nose = cut(gear_nose_plan, depth: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(strip.end, at: [0, 0])
+}

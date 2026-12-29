@@ -1,0 +1,86 @@
+partdown 3
+part "Gripper frame" {
+  material "PETG"
+  color "#3f5872"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Back wall. It turns against the wrist hub.
+  sketch base_plan on yz(32.3 mm) { o2 = circle(d: 54 mm, center: [0 mm, 0 mm]) + rect(74.6 mm, 55.5 mm, center: [10.3 mm, -7.25 mm], corner: 4 mm) }
+  base = extrude(base_plan, 8.7 mm)
+  // The turning servo's tabs rest on these.
+  sketch low_posts_plan on yz(40.9 mm) { o2 = rect(16.2 mm, 55.5 mm, center: [-18.9 mm, -7.25 mm], corner: 4 mm) + rect(16.2 mm, 55.5 mm, center: [39.5 mm, -7.25 mm], corner: 4 mm) }
+  low_posts = extrude(low_posts_plan, 8.1 mm)
+  // The gripping servo's tabs rest on these.
+  sketch mid_posts_plan on yz(48.9 mm) { o2 = rect(16.2 mm, 24.4 mm, center: [-18.9 mm, -22.8 mm], corner: 3 mm) + rect(16.2 mm, 24.4 mm, center: [39.5 mm, -22.8 mm], corner: 3 mm) }
+  mid_posts = extrude(mid_posts_plan, 20.1 mm)
+  // The slide plate bolts on here.
+  sketch high_posts_plan on yz(48.9 mm) { o2 = rect(8.8 mm, 55.5 mm, center: [-22.6 mm, -7.25 mm], corner: 3.5 mm) + rect(8.8 mm, 55.5 mm, center: [43.2 mm, -7.25 mm], corner: 3.5 mm) }
+  high_posts = extrude(high_posts_plan, 26.8 mm)
+  // why: carries the slide plate right behind its lower rail. It slopes so that it prints without supports.
+  sketch left_foot_plan on xz(18.2 mm) { o2 = polygon([[56.000 mm, -30.500 mm], [56.000 mm, -35.000 mm], [69.500 mm, -48.500 mm], [75.700 mm, -48.500 mm], [75.700 mm, -30.500 mm]]) }
+  left_foot = extrude(left_foot_plan, 8.8 mm)
+  // Second foot.
+  sketch right_foot_plan on xz(-47.6 mm) { o2 = polygon([[56.000 mm, -30.500 mm], [56.000 mm, -35.000 mm], [69.500 mm, -48.500 mm], [75.700 mm, -48.500 mm], [75.700 mm, -30.500 mm]]) }
+  right_foot = extrude(right_foot_plan, 8.8 mm)
+  // The retaining ring turns freely in here.
+  sketch ring_room_plan on yz(41.1 mm) { o2 = circle(d: 51 mm, center: [0 mm, 0 mm]) }
+  ring_room = cut(ring_room_plan, depth: 3.9 mm)
+  // Runs on the hub's journal, 0.25 mm loose all round. Grease it.
+  sketch bore_plan on yz(41.1 mm) { o2 = circle(d: 42.5 mm, center: [0 mm, 0 mm]) }
+  bore = cut(bore_plan, depth: 9.1 mm)
+  bore_edge = chamfer(edges(bore.walls, base.start), 1.5 mm)
+  // Lightens the wall and lets air to the servos.
+  sketch base_window_plan on yz(41.1 mm) { o2 = rect(13.5 mm, 17 mm, center: [35.25 mm, -20.5 mm], corner: 3 mm) + rect(12.5 mm, 19 mm, center: [35.75 mm, 2.5 mm], corner: 3 mm) }
+  base_window = cut(base_window_plan, depth: 9.1 mm)
+  // M3 x 10 screws cut their own thread here.
+  sketch roll_tabs_plan on yz(49.1 mm) { all = repeat(circle(d: 2.8 mm), at: [[-14.450 mm, 5.000 mm], [-14.450 mm, -5.000 mm], [35.050 mm, 5.000 mm], [35.050 mm, -5.000 mm]]) }
+  roll_tabs = cut(roll_tabs_plan, depth: 7.7 mm)
+  // M3 x 12 screws cut their own thread here.
+  sketch grip_tabs_plan on yz(69.1 mm) { all = repeat(circle(d: 2.8 mm), at: [[-14.450 mm, -16.000 mm], [-14.450 mm, -26.000 mm], [35.050 mm, -16.000 mm], [35.050 mm, -26.000 mm]]) }
+  grip_tabs = cut(grip_tabs_plan, depth: 14.1 mm)
+  // M3 x 12 screws pass through to the nuts below.
+  sketch plate_screws_plan on yz(75.8 mm) { all = repeat(circle(d: 3.4 mm), at: [[-22.800 mm, -43.000 mm], [-22.800 mm, 13.400 mm], [43.400 mm, -43.000 mm], [43.400 mm, 13.400 mm]]) }
+  plate_screws = cut(plate_screws_plan, depth: 9.8 mm)
+  // why: an M3 nut slides into each slot from the outside, so the slide plate no longer hangs on plastic threads. The slot's sides keep the nut from turning.
+  sketch low_nuts_plan on yz(71.7 mm) { o2 = rect(7.7 mm, 5.7 mm, center: [-23.35 mm, -43 mm]) + rect(7.7 mm, 5.7 mm, center: [43.95 mm, -43 mm]) }
+  low_nuts = cut(low_nuts_plan, depth: 2.7 mm)
+  // The same for the two upper screws, which reach less deep.
+  sketch high_nuts_plan on yz(72.9 mm) { o2 = rect(7.7 mm, 5.7 mm, center: [-23.35 mm, 13.4 mm]) + rect(7.7 mm, 5.7 mm, center: [43.95 mm, 13.4 mm]) }
+  high_nuts = cut(high_nuts_plan, depth: 2.7 mm)
+  // A cable tie here holds the servo leads.
+  sketch tie_slots_plan on yz(80 mm) { all = repeat(rect(5 mm, 2.4 mm), at: [[43.400 mm, -3.000 mm], [43.400 mm, -9.000 mm]]) }
+  tie_slots = cut(tie_slots_plan, depth: 48 mm)
+  // The gripping servo goes in with its lead already on, so the lead passes here, between the screw holes, at whichever end it leaves.
+  sketch lead_slot_plan on yz(69.1 mm) { o2 = rect(45.8 mm, 7 mm, center: [10.3 mm, -21 mm]) + rect(57 mm, 5 mm, center: [10.3 mm, -21 mm], corner: 1 mm) }
+  lead_slot = cut(lead_slot_plan, depth: 27.1 mm)
+  // why: the lead leaves sideways here. Without this it would be crushed against the frame.
+  sketch lead_way_out_plan on yz(53 mm) { o2 = rect(80 mm, 9.5 mm, center: [10.3 mm, -21 mm]) }
+  lead_way_out = cut(lead_way_out_plan, depth: 11 mm)
+  // Takes the sharp edge off, so the lead does not chafe.
+  lead_edge = chamfer(edges(near: [47.5 mm, -27 mm, -16.25 mm]) + edges(near: [47.5 mm, -27 mm, -25.75 mm]) + edges(near: [47.5 mm, 47.6 mm, -16.25 mm]) + edges(near: [47.5 mm, 47.6 mm, -25.75 mm]), 1.2 mm)
+  frame roll = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame roll_servo = place(origin: [79.000 mm, 0.000 mm, 0.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame grip_servo = place(origin: [41.500 mm, 0.000 mm, -21.000 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame grip = place(origin: [0.000 mm, 0.000 mm, -21.000 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame slide_a = place(origin: [0.000 mm, 0.000 mm, -21.000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame slide_b = place(origin: [0.000 mm, 0.000 mm, -21.000 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame rt0 = place(origin: [52.000 mm, -14.450 mm, 5.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame rt1 = place(origin: [52.000 mm, -14.450 mm, -5.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame rt2 = place(origin: [52.000 mm, 35.050 mm, 5.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame rt3 = place(origin: [52.000 mm, 35.050 mm, -5.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame gt0 = place(origin: [72.000 mm, -14.450 mm, -16.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame gt1 = place(origin: [72.000 mm, -14.450 mm, -26.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame gt2 = place(origin: [72.000 mm, 35.050 mm, -16.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame gt3 = place(origin: [72.000 mm, 35.050 mm, -26.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame hp0 = place(origin: [78.600 mm, -22.800 mm, -43.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame hp1 = place(origin: [81.800 mm, -22.800 mm, 13.400 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame hp2 = place(origin: [78.600 mm, 43.400 mm, -43.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame hp3 = place(origin: [81.800 mm, 43.400 mm, 13.400 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame pn0 = place(origin: [69.300 mm, -22.800 mm, -43.000 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pn1 = place(origin: [70.500 mm, -22.800 mm, 13.400 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pn2 = place(origin: [69.300 mm, 43.400 mm, -43.000 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pn3 = place(origin: [70.500 mm, 43.400 mm, 13.400 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(base.start, at: [0, 0])
+}

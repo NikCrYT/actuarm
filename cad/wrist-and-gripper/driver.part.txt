@@ -1,0 +1,26 @@
+partdown 3
+part "Gear driver" {
+  material "PETG"
+  color "#e8b323"
+  made by print(walls: 6, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The gear turns freely on this rim.
+  sketch disc_plan on yz(85.5 mm) { o2 = circle(d: 20.8 mm) }
+  disc = extrude(disc_plan, 1.2 mm)
+  // why: one edge pushes the gear open. The other way it runs free for 176 degrees.
+  sketch dog_plan on yz(86.6 mm) { o2 = path([0, 0], line([8.4693 mm, 1.4934 mm]), arc([-7.0447 mm, 4.9328 mm], center: [0, 0], way: ccw), line([0, 0])) }
+  dog = extrude(dog_plan, 4.5 mm)
+  corners = fillet(edges(near: [89 mm, 8.469 mm, 1.493 mm]) + edges(near: [89 mm, -7.045 mm, 4.933 mm]), 1.4 mm)
+  // why: M2 x 6 screws come through the horn from behind, so the pushing side stays solid.
+  sketch screw_holes_plan on yz(90.2 mm) { all = repeat(circle(d: 1.7 mm), at: [[4.596 mm, 4.596 mm], [-4.596 mm, 4.596 mm]]) }
+  screw_holes = cut(screw_holes_plan, depth: 5.2 mm)
+  // The servo's own shaft screw goes in here.
+  sketch centre_plan on yz(92 mm) { o2 = circle(d: 6.2 mm) }
+  centre = cut(centre_plan, depth: 7 mm)
+  frame s0 = place(origin: [83.500 mm, 4.596 mm, 4.596 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame s1 = place(origin: [83.500 mm, -4.596 mm, 4.596 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame ax = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disc.start, at: [0, 0])
+}

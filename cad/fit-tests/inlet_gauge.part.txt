@@ -1,0 +1,13 @@
+partdown 3
+part "Mains inlet gauge" {
+  material "PETG"
+  color "#4a78b5"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The box's opening for the mains inlet and its two screws. The inlet drops in, unwired.
+  sketch gauge_plan on xy { o2 = rect(57.4 mm, 49 mm, corner: 3 mm) - rect(47.4 mm, 27.7 mm) - circle(d: 3.4 mm, center: [-13.5 mm, 20 mm]) - circle(d: 3.4 mm, center: [-13.5 mm, -20 mm]) }
+  gauge = extrude(gauge_plan, 1.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

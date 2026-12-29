@@ -1,0 +1,56 @@
+partdown 3
+part "Turning ring" {
+  material "ASA"
+  color "#e0772f"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param height = 15.5 mm in 15.5..15.5 mm "Height"
+  // Outer wall with 30 rounded pins that the discs push round.
+  sketch plan on xy(9.5 mm) {
+    p0 = circle(d: 5 mm, center: [40.0000 mm, 0.0000 mm])
+    p1 = circle(d: 5 mm, center: [39.1259 mm, 8.3165 mm])
+    p2 = circle(d: 5 mm, center: [36.5418 mm, 16.2695 mm])
+    p3 = circle(d: 5 mm, center: [32.3607 mm, 23.5114 mm])
+    p4 = circle(d: 5 mm, center: [26.7652 mm, 29.7258 mm])
+    p5 = circle(d: 5 mm, center: [20.0000 mm, 34.6410 mm])
+    p6 = circle(d: 5 mm, center: [12.3607 mm, 38.0423 mm])
+    p7 = circle(d: 5 mm, center: [4.1811 mm, 39.7809 mm])
+    p8 = circle(d: 5 mm, center: [-4.1811 mm, 39.7809 mm])
+    p9 = circle(d: 5 mm, center: [-12.3607 mm, 38.0423 mm])
+    p10 = circle(d: 5 mm, center: [-20.0000 mm, 34.6410 mm])
+    p11 = circle(d: 5 mm, center: [-26.7652 mm, 29.7258 mm])
+    p12 = circle(d: 5 mm, center: [-32.3607 mm, 23.5114 mm])
+    p13 = circle(d: 5 mm, center: [-36.5418 mm, 16.2695 mm])
+    p14 = circle(d: 5 mm, center: [-39.1259 mm, 8.3165 mm])
+    p15 = circle(d: 5 mm, center: [-40.0000 mm, 0.0000 mm])
+    p16 = circle(d: 5 mm, center: [-39.1259 mm, -8.3165 mm])
+    p17 = circle(d: 5 mm, center: [-36.5418 mm, -16.2695 mm])
+    p18 = circle(d: 5 mm, center: [-32.3607 mm, -23.5114 mm])
+    p19 = circle(d: 5 mm, center: [-26.7652 mm, -29.7258 mm])
+    p20 = circle(d: 5 mm, center: [-20.0000 mm, -34.6410 mm])
+    p21 = circle(d: 5 mm, center: [-12.3607 mm, -38.0423 mm])
+    p22 = circle(d: 5 mm, center: [-4.1811 mm, -39.7809 mm])
+    p23 = circle(d: 5 mm, center: [4.1811 mm, -39.7809 mm])
+    p24 = circle(d: 5 mm, center: [12.3607 mm, -38.0423 mm])
+    p25 = circle(d: 5 mm, center: [20.0000 mm, -34.6410 mm])
+    p26 = circle(d: 5 mm, center: [26.7652 mm, -29.7258 mm])
+    p27 = circle(d: 5 mm, center: [32.3607 mm, -23.5114 mm])
+    p28 = circle(d: 5 mm, center: [36.5418 mm, -16.2695 mm])
+    p29 = circle(d: 5 mm, center: [39.1259 mm, -8.3165 mm])
+    wall = circle(d: 100 mm) - circle(d: 80 mm)
+    ring = wall + p0 + p1 + p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9 + p10 + p11 + p12 + p13 + p14 + p15 + p16 + p17 + p18 + p19 + p20 + p21 + p22 + p23 + p24 + p25 + p26 + p27 + p28 + p29
+  }
+  body = extrude(plan, height)
+  // M3 x 16 screws join it to the cover, heads sunk.
+  sketch s_plan on xy(25 mm) { all = repeat(circle(d: 3.4 mm), at: [[44.9918 mm, 6.7814 mm], [16.6230 mm, 42.3548 mm], [-28.3688 mm, 35.5733 mm], [-44.9918 mm, -6.7814 mm], [-16.6230 mm, -42.3548 mm], [28.3688 mm, -35.5733 mm]]) }
+  screw_holes = cut(s_plan)
+  sketch c_plan on xy(14.5 mm) { all = repeat(circle(d: 6.4 mm), at: [[44.9918 mm, 6.7814 mm], [16.6230 mm, 42.3548 mm], [-28.3688 mm, 35.5733 mm], [-44.9918 mm, -6.7814 mm], [-16.6230 mm, -42.3548 mm], [28.3688 mm, -35.5733 mm]]) }
+  screw_heads = cut(c_plan, depth: 10 mm)
+  // Room for the ends of the arm's bolts.
+  sketch a_plan on xy(25 mm) { all = repeat(circle(d: 4.6 mm), at: [[35.5733 mm, 28.3688 mm], [-6.7814 mm, 44.9918 mm], [-42.3548 mm, 16.6230 mm], [-35.5733 mm, -28.3688 mm], [6.7814 mm, -44.9918 mm], [42.3548 mm, -16.6230 mm]]) }
+  bolt_room = cut(a_plan, depth: 13 mm)
+  frame screw_seats = spin(place(origin: [45.5 mm * cos(60 deg / 7), 45.5 mm * sin(60 deg / 7), 14.5 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 6, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(body.top, at: [0, 0])
+}

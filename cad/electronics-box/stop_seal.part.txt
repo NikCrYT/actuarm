@@ -1,0 +1,13 @@
+partdown 3
+part "Stop button seal" {
+  material "TPU 95A" (density: 1210 kg/m3, modulus: 0.03 GPa, yield: 20 MPa, ultimate: 30 MPa)
+  color "#6fa68f"
+  made by print(walls: 3, infill: 100)
+
+  // Squeezed between the button's collar and the lid.
+  sketch plan on xy { o2 = circle(d: 31 mm) - circle(d: 22.6 mm) }
+  ring = extrude(plan, 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

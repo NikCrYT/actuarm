@@ -1,0 +1,13 @@
+partdown 3
+part "Rail piece" {
+  material "PETG"
+  color "#e0702f"
+  made by print(walls: 6, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // A short piece of the slide plate's upper rail, with its V groove.
+  sketch plate_plan on yz(0 mm) { o2 = polygon([[-9 mm, 0], [10 mm, 0], [10 mm, 10.3 mm], [4.3 mm, 10.3 mm], [4.3 mm, 3.1 mm], [-9 mm, 3.1 mm]]) - polygon([[4.2 mm, 3.9 mm], [7.3 mm, 6.8 mm], [4.2 mm, 9.7 mm]]) }
+  rail = extrude(plate_plan, 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

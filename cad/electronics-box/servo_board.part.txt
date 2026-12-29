@@ -1,0 +1,46 @@
+partdown 3
+part "Servo board" {
+  material "ABS"
+  color "#2e7d5b"
+  bought
+  mass 15 g
+  designation "Prototype board 40 x 60 mm with three RXEF110 fuses and three 3-pin headers"
+
+  // rough: one resettable fuse and one 3-pin plug for each servo, on a 40 x 60 mm prototype board.
+  sketch pcb_p on xy(0 mm) { o2 = rect(40 mm, 60 mm, center: [20.0 mm, 30.0 mm]) }
+  pcb = extrude(pcb_p, 1.6 mm)
+  sketch h on xy { o2 = repeat(circle(d: 2.2 mm), at: [[2 mm, 2 mm], [38 mm, 2 mm], [2 mm, 58 mm], [38 mm, 58 mm]]) }
+  holes = cut(h)
+  sketch ptc0_p on xy(3 mm) { o2 = rect(12.8 mm, 3 mm, center: [18.4 mm, 12.5 mm]) }
+  ptc0 = extrude(ptc0_p, 14 mm)
+  color ptc0 "#d9962f"
+  sketch leg0_p on xy(1.5 mm) { o2 = rect(5.6 mm, 0.6 mm, center: [17.8 mm, 12.5 mm]) }
+  leg0 = extrude(leg0_p, 2.5 mm)
+  sketch plug0_p on xy(1.5 mm) { o2 = rect(2.5 mm, 7.6 mm, center: [30.75 mm, 12.6 mm]) }
+  plug0 = extrude(plug0_p, 2.5 mm)
+  color plug0 "#24282d"
+  sketch pn0 on xy(3.9 mm) { o2 = repeat(rect(0.64 mm, 0.64 mm), at: [[30.75 mm, 10.1 mm], [30.75 mm, 12.6 mm], [30.75 mm, 15.1 mm]]) }
+  pin0 = extrude(pn0, 6 mm)
+  sketch ptc1_p on xy(3 mm) { o2 = rect(12.8 mm, 3 mm, center: [18.4 mm, 26.5 mm]) }
+  ptc1 = extrude(ptc1_p, 14 mm)
+  color ptc1 "#d9962f"
+  sketch leg1_p on xy(1.5 mm) { o2 = rect(5.6 mm, 0.6 mm, center: [17.8 mm, 26.5 mm]) }
+  leg1 = extrude(leg1_p, 2.5 mm)
+  sketch plug1_p on xy(1.5 mm) { o2 = rect(2.5 mm, 7.6 mm, center: [30.75 mm, 26.6 mm]) }
+  plug1 = extrude(plug1_p, 2.5 mm)
+  color plug1 "#24282d"
+  sketch pn1 on xy(3.9 mm) { o2 = repeat(rect(0.64 mm, 0.64 mm), at: [[30.75 mm, 24.1 mm], [30.75 mm, 26.6 mm], [30.75 mm, 29.1 mm]]) }
+  pin1 = extrude(pn1, 6 mm)
+  sketch ptc2_p on xy(3 mm) { o2 = rect(12.8 mm, 3 mm, center: [18.4 mm, 40.5 mm]) }
+  ptc2 = extrude(ptc2_p, 14 mm)
+  color ptc2 "#d9962f"
+  sketch leg2_p on xy(1.5 mm) { o2 = rect(5.6 mm, 0.6 mm, center: [17.8 mm, 40.5 mm]) }
+  leg2 = extrude(leg2_p, 2.5 mm)
+  sketch plug2_p on xy(1.5 mm) { o2 = rect(2.5 mm, 7.6 mm, center: [30.75 mm, 40.6 mm]) }
+  plug2 = extrude(plug2_p, 2.5 mm)
+  color plug2 "#24282d"
+  sketch pn2 on xy(3.9 mm) { o2 = repeat(rect(0.64 mm, 0.64 mm), at: [[30.75 mm, 38.1 mm], [30.75 mm, 40.6 mm], [30.75 mm, 43.1 mm]]) }
+  pin2 = extrude(pn2, 6 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

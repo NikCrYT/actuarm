@@ -1,0 +1,14 @@
+partdown 3
+part "Limit switch" {
+  material "ABS"
+  color "#33363b"
+  bought
+  designation "Lever limit switch"
+
+  // rough: a common 20 x 10 x 6.4 mm lever switch.
+  sketch b_plan on xy { o2 = rect(20 mm, 10 mm) - repeat(circle(d: 2.2 mm), at: [[-4.75 mm, 0], [4.75 mm, 0]]) }
+  body = extrude(b_plan, 6.4 mm)
+  sketch l_plan on xy(1.5 mm) { o2 = polygon([[-8 mm, 4.5 mm], [7.5 mm, 8 mm], [7.5 mm, 8.4 mm], [-8 mm, 5 mm]]) }
+  lever = extrude(l_plan, 3.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

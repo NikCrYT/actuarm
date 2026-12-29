@@ -1,0 +1,33 @@
+partdown 3
+part "Servo side arm" {
+  material "PETG"
+  color "#e8b323"
+  made by print(walls: 6, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Driven by the 25 kg servo.
+  sketch arm_plan on xz(-37 mm) { o2 = slot(from: [0, 0], to: [16 mm, 0], width: 30 mm) + rect(25 mm, 40 mm, center: [22.5 mm, 0 mm], corner: 5 mm) }
+  arm = extrude(arm_plan, 9.7 mm)
+  rim = fillet(edges(arm.start, arm.sides), 2 mm)
+  // why: the hub sits 2 mm deep in here, so the screws don't carry the twist alone.
+  sketch key_plan on xz(-27.2 mm) { o2 = rect(8.2 mm, 34.4 mm, center: [31.4 mm, 0 mm]) }
+  key = cut(key_plan, depth: 2.1 mm)
+  // Three M3 x 18 screws into the hub.
+  sketch screw_holes_plan on xz(-26.3 mm) { all = repeat(circle(d: 3.4 mm), at: [[31.000 mm, -11.000 mm], [31.000 mm, 0.000 mm], [31.000 mm, 11.000 mm]]) }
+  screw_holes = cut(screw_holes_plan, depth: 11.7 mm)
+  // Sinks their heads.
+  sketch screw_heads_plan on xz(-32.3 mm) { all = repeat(circle(d: 6.4 mm), at: [[31.000 mm, -11.000 mm], [31.000 mm, 0.000 mm], [31.000 mm, 11.000 mm]]) }
+  screw_heads = cut(screw_heads_plan, depth: 5.7 mm)
+  // rough: the metal servo arm drops in here and turns the wrist by its shape. Measure yours first.
+  sketch horn_pocket_plan on xz(-27 mm) { o2 = slot(from: [0, 0], to: [19.5 mm, 0], width: 13.5 mm, end_width: 8.5 mm) + rect(9.25 mm, 13.5 mm, center: [-4.625 mm, 0 mm]) }
+  horn_pocket = cut(horn_pocket_plan, depth: 5.8 mm)
+  // One M3 x 8 screw into the metal arm's threaded hole holds it in.
+  sketch horn_screw_plan on xz(-27 mm) { o2 = slot(from: [14.5 mm, 0], to: [20 mm, 0], width: 3.4 mm) }
+  horn_screw = cut(horn_screw_plan, depth: 11 mm)
+  // Reach the servo's shaft screw through here.
+  sketch shaft_access_plan on xz(-27 mm) { o2 = circle(d: 8 mm) }
+  shaft_access = cut(shaft_access_plan, depth: 11 mm)
+  frame hsc = place(origin: [19.500 mm, 37.000 mm, 0.000 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(arm.start, at: [0, 0])
+}

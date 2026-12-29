@@ -1,0 +1,14 @@
+partdown 3
+part "Stop button head" {
+  material "ABS"
+  color "#d32f2f"
+  bought
+  mass 12 g
+  designation ""
+
+  sketch s on xy { o2 = circle(d: 20 mm) }
+  stem = extrude(s, 6 mm)
+  sketch h on xz { o2 = path([0, 4 mm], line([18 mm, 4 mm]), line([20 mm, 6 mm]), line([20 mm, 9 mm]), arc([12 mm, 14 mm], radius: 12 mm, way: ccw), line([0, 15 mm])) }
+  head = revolve(h, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

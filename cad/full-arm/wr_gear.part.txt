@@ -1,0 +1,28 @@
+partdown 3
+part "Drive gear" {
+  material "PETG"
+  color "#c9483b"
+  made by print(walls: 6, infill: 100, layer: 0.12 mm, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+
+  param backlash = 0.2 mm in 0.1..0.4 mm "Tooth gap"
+  // Turns both racks together. 172 degrees opens the fingers 90 mm.
+  sketch g_plan on yz(80.6 mm) { g = gear(20, module: 1.5 mm, backlash: backlash) }
+  gear = extrude(g_plan, 8.3 mm)
+  // Sticks through the front strip, so that the part that gets pushed is thick enough.
+  sketch nose_plan on yz(88.8 mm) { o2 = circle(d: 26.2 mm) }
+  nose = extrude(nose_plan, 2.3 mm)
+  // rough: turns freely round the driver and the servo horn. Grease it.
+  sketch bore_plan on yz(86.9 mm) { o2 = circle(d: 21.3 mm) }
+  bore = cut(bore_plan, depth: 6.9 mm)
+  // Narrower in front, so that the ring behind the pushed part is thick.
+  sketch front_bore_plan on yz(92 mm) { o2 = circle(d: 17.8 mm) }
+  front_bore = cut(front_bore_plan, depth: 5.2 mm)
+  // why: the driver can only push this one way, to open. The spring closes the fingers, so the servo rests while they hold something.
+  sketch dog_plan on yz(86.9 mm) { o2 = path([7.7225 mm, -6.0335 mm], arc([9.6793 mm, 1.5331 mm], center: [0, 0], way: ccw), line([4.3458 mm, 0.6883 mm]), arc([3.4672 mm, -2.7089 mm], center: [0, 0], way: cw)) }
+  dog = extrude(dog_plan, 4.2 mm)
+  root = fillet(edges(dog.sides, front_bore.walls, concave), 1.4 mm)
+  frame ax = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(gear.start, at: [0, 0])
+}

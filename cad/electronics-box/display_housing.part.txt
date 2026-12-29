@@ -1,0 +1,60 @@
+partdown 3
+part "Display housing" {
+  material "PETG"
+  color "#3f5872"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param picture_shift = 0 mm in -3..3 mm "Moves the opening sideways"
+  param hole_long = 92 mm in 90..94 mm "Display holes apart, long side"
+  param hole_short = 49.5 mm in 47.5..51 mm "Display holes apart, short side"
+  // A wedge that tilts the picture 35 degrees toward you. There is no window: only the picture's own glass shows.
+  frame front = place(origin: [0, 29.0797 mm, 37.5826 mm], z: [0, -0.5736, 0.8192], x: [1, 0, 0])
+  frame glass = place(origin: [0, 31.3741 mm, 34.3058 mm], z: [0, -0.5736, 0.8192], x: [1, 0, 0])
+  frame inside = place(origin: [0, 31.9477 mm, 33.4866 mm], z: [0, -0.5736, 0.8192], x: [1, 0, 0])
+  frame board = place(origin: [0, 34.2421 mm, 30.2098 mm], z: [0, 0.5736, -0.8192], x: [1, 0, 0])
+  frame behind = place(origin: [0, 38.8316 mm, 23.6554 mm], z: [0, -0.5736, 0.8192], x: [1, 0, 0])
+  frame under = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  sketch side on yz(-60 mm) { o2 = polygon([[0 mm, 0 mm], [66 mm, 0 mm], [66 mm, 59.214 mm], [63.8 mm, 60.673 mm], [0 mm, 16 mm]]) }
+  wedge = extrude(side, 120 mm)
+  sketch room on yz(57.2 mm) { o2 = polygon([[2.8 mm, -1 mm], [63.2 mm, -1 mm], [63.2 mm, 55.37 mm], [2.8 mm, 13.077 mm]]) }
+  hollow = cut(room, depth: 114.4 mm)
+  // Corner columns take the screws that come up through the lid.
+  sketch column_plan on xy { o2 = rect(7 mm, 8.4 mm, center: [-53.9 mm, 6.9 mm]) + rect(7 mm, 8.4 mm, center: [53.9 mm, 6.9 mm]) + rect(7 mm, 8.4 mm, center: [-53.9 mm, 59.1 mm]) + rect(7 mm, 8.4 mm, center: [53.9 mm, 59.1 mm]) }
+  columns = extrude(column_plan, 13.4 mm)
+  sketch column_back on xy(13 mm) { o2 = rect(7 mm, 8.4 mm, center: [-53.9 mm, 59.1 mm]) + rect(7 mm, 8.4 mm, center: [53.9 mm, 59.1 mm]) }
+  back_columns = extrude(column_back, 38 mm)
+  sketch opening_plan on front { o2 = rect(76 mm, 51 mm, center: [picture_shift, 0], corner: 2 mm) }
+  opening = cut(opening_plan, depth: 7 mm)
+  // The glass sits behind a 3 mm frame, on a TPU gasket.
+  sketch post_plan on glass { o2 = repeat(circle(d: 6 mm), at: [[-hole_long / 2, -hole_short / 2], [hole_long / 2, -hole_short / 2], [-hole_long / 2, hole_short / 2], [hole_long / 2, hole_short / 2]]) }
+  posts = extrude(post_plan, 5 mm, down: true)
+  // why: a fence round three sides of the glass. Water that gets past the gasket stays off the board's solder joints and runs down to the front wall.
+  sketch fence_plan on glass { o2 = rect(88.6 mm, 59.2 mm, center: [0, 0]) - rect(85.8 mm, 56.4 mm, center: [0, 0]) - rect(100 mm, 6 mm, center: [0, -29.6 mm]) }
+  fence = extrude(fence_plan, 4.9 mm, down: true)
+  sketch pocket_plan on glass { o2 = rect(85.8 mm, 56.4 mm) }
+  pocket = cut(pocket_plan, depth: 4.9 mm)
+  sketch inner_drains_plan on glass { o2 = rect(12 mm, 7.5 mm, center: [-31 mm, -30.75 mm]) + rect(12 mm, 7.5 mm, center: [0, -30.75 mm]) + rect(12 mm, 7.5 mm, center: [31 mm, -30.75 mm]) }
+  inner_drains = cut(inner_drains_plan, depth: 2 mm)
+  // Grooves in the face let water off the glass instead of standing there.
+  sketch face_drains_plan on front { o2 = rect(10 mm, 14 mm, center: [-15.5 mm, -31.5 mm]) + rect(10 mm, 14 mm, center: [15.5 mm, -31.5 mm]) }
+  face_drains = cut(face_drains_plan, depth: 3.2 mm)
+  // What still gets in lands on the TPU tray and leaves through the front.
+  sketch drain_plan on xz(1 mm) { o2 = rect(14 mm, 3 mm, center: [-31 mm, 1 mm]) + rect(14 mm, 3 mm, center: [0, 1 mm]) + rect(14 mm, 3 mm, center: [31 mm, 1 mm]) }
+  drain_slots = cut(drain_plan, depth: 5 mm)
+  sketch pilot_plan on board { o2 = repeat(circle(d: 2.8 mm), at: [[-hole_long / 2, -hole_short / 2], [hole_long / 2, -hole_short / 2], [-hole_long / 2, hole_short / 2], [hole_long / 2, hole_short / 2]]) }
+  pilots = cut(pilot_plan, depth: 6.7 mm)
+  // why: a key reaches the two upper screws through these. They slope down and out, so water doesn't run in.
+  sketch key_plan on behind { o2 = repeat(circle(d: 6.4 mm), at: [[-hole_long / 2, hole_short / 2], [hole_long / 2, hole_short / 2]]) }
+  key_holes = cut(key_plan, depth: 30 mm)
+  sketch base_pilots on under { o2 = repeat(circle(d: 2.8 mm), at: [[-53.2 mm, -7 mm], [53.2 mm, -7 mm], [-53.2 mm, -59 mm], [53.2 mm, -59 mm]]) }
+  base_holes = cut(base_pilots, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 31.9477 mm, 33.4866 mm], z: [0, -0.5736, 0.8192], x: [1, 0, 0])
+  frame lcd = place(origin: [0, 31.9477 mm, 33.4866 mm], z: [0, -0.5736, 0.8192], x: [1, 0, 0])
+  frame hs0 = place(origin: [-46 mm, 15.000396 mm, 14.539467 mm], z: [0, -0.5736, 0.8192], x: [1, 0, 0])
+  frame hs1 = place(origin: [46 mm, 15.000396 mm, 14.539467 mm], z: [0, -0.5736, 0.8192], x: [1, 0, 0])
+  frame hs2 = place(origin: [-46 mm, 55.548655 mm, 42.931168 mm], z: [0, -0.5736, 0.8192], x: [1, 0, 0])
+  frame hs3 = place(origin: [46 mm, 55.548655 mm, 42.931168 mm], z: [0, -0.5736, 0.8192], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 16 mm], z: [0, -0.5736, 0.8192], x: [1, 0, 0])
+}

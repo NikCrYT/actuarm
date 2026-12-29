@@ -1,0 +1,19 @@
+partdown 3
+part "Closing spring" {
+  material "Steel 4.8" (density: 7850 kg/m3, modulus: 200 GPa, yield: 320 MPa, ultimate: 420 MPa)
+  color "#b9bfc6"
+  bought
+  mass 5 g
+  designation "Extension spring 1.2 x 10 mm, cut to 34 coils"
+
+  // rough: cut from a spare 1.2 x 10 x 120 mm spring, 34 coils and a loop at each end. Drawn as a tube.
+  sketch coils_plan on xz(4.7 mm) { o2 = circle(d: 10 mm) - circle(d: 9.2 mm) }
+  coils = extrude(coils_plan, 45.2 mm)
+  // Last coil.
+  sketch last_coil_plan on xz(4.6 mm) { o2 = circle(d: 10 mm) }
+  last_coil = extrude(last_coil_plan, 0.65 mm)
+  // End loop.
+  sketch loop_plan on yz(-0.6 mm) { o2 = circle(d: 9 mm, center: [-1 mm, 0]) - circle(d: 6.6 mm, center: [-1 mm, 0]) }
+  loop = extrude(loop_plan, 1.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

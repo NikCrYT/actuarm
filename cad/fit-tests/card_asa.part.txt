@@ -1,0 +1,28 @@
+partdown 3
+part "ASA hole card" {
+  material "ASA"
+  color "#a8161f"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // E: M3 nuts dropped in from above. F: M4 nuts from the bed side. G: motor shafts.
+  sketch plan on xy { o2 = rect(60 mm, 44 mm, center: [30 mm, 18 mm], corner: 4 mm) }
+  card = extrude(plan, 6 mm)
+  sketch m3_plan on xy(6 mm) { o2 = move(ngon(6, across: 5.6 mm), by: [13 mm, 33.5 mm]) + move(ngon(6, across: 5.7 mm), by: [26 mm, 33.5 mm]) + move(ngon(6, across: 5.8 mm), by: [39 mm, 33.5 mm]) }
+  m3_pockets = cut(m3_plan, depth: 3 mm)
+  sketch m4_plan on xy(3.4 mm) { o2 = move(ngon(6, across: 7.1 mm), by: [13 mm, 20.5 mm]) + move(ngon(6, across: 7.2 mm), by: [26 mm, 20.5 mm]) + move(ngon(6, across: 7.3 mm), by: [39 mm, 20.5 mm]) }
+  m4_pockets = cut(m4_plan, depth: 4.4 mm)
+  sketch bolt_plan on xy { o2 = circle(d: 3.4 mm, center: [13 mm, 33.5 mm]) + circle(d: 3.4 mm, center: [26 mm, 33.5 mm]) + circle(d: 3.4 mm, center: [39 mm, 33.5 mm]) + circle(d: 4.4 mm, center: [13 mm, 20.5 mm]) + circle(d: 4.4 mm, center: [26 mm, 20.5 mm]) + circle(d: 4.4 mm, center: [39 mm, 20.5 mm]) + circle(d: 5.1 mm, center: [13 mm, 7.5 mm]) + circle(d: 5.15 mm, center: [26 mm, 7.5 mm]) + circle(d: 5.2 mm, center: [39 mm, 7.5 mm]) + circle(d: 3.4 mm, center: [55.5 mm, 20.5 mm]) }
+  holes = cut(bolt_plan)
+  // Socket for the motor plate's drive pins.
+  sketch pin_plan on xy(6 mm) { o2 = circle(d: 9.3 mm, center: [52 mm, 33.5 mm]) }
+  pin_socket = cut(pin_plan, depth: 3.5 mm)
+  // A nut slot from the side, as in the roller hub.
+  sketch side_plan on xy(4.6 mm) { o2 = rect(9 mm, 5.7 mm, center: [57 mm, 20.5 mm]) + move(ngon(6, across: 5.7 mm, turn: 30 deg), by: [55.5 mm, 20.5 mm]) }
+  side_slot = cut(side_plan, depth: 2.8 mm)
+  // Sunken labels. A bar under a number marks the size that the arm uses.
+  sketch labels_plan on xy(6 mm) { words = text("E", height: 5 mm, font: bold, at: [4.5 mm, 31.7 mm], align: center) + text("F", height: 5 mm, font: bold, at: [4.5 mm, 18.7 mm], align: center) + text("G", height: 5 mm, font: bold, at: [4.5 mm, 5.7 mm], align: center) + text("5.6", height: 3.4 mm, font: bold, at: [13 mm, 26.1 mm], align: center) + text("5.7", height: 3.4 mm, font: bold, at: [26 mm, 26.1 mm], align: center) + text("5.8", height: 3.4 mm, font: bold, at: [39 mm, 26.1 mm], align: center) + text("7.1", height: 3.4 mm, font: bold, at: [13 mm, 12.5 mm], align: center) + text("7.2", height: 3.4 mm, font: bold, at: [26 mm, 12.5 mm], align: center) + text("7.3", height: 3.4 mm, font: bold, at: [39 mm, 12.5 mm], align: center) + text("5.10", height: 3.4 mm, font: bold, at: [13 mm, -0.09999999999999964 mm], align: center) + text("5.15", height: 3.4 mm, font: bold, at: [26 mm, -0.09999999999999964 mm], align: center) + text("5.20", height: 3.4 mm, font: bold, at: [39 mm, -0.09999999999999964 mm], align: center) + text("PIN", height: 3.4 mm, font: bold, at: [52 mm, 24.5 mm], align: center) + text("HUB", height: 3.4 mm, font: bold, at: [51.5 mm, 13.0 mm], align: center) + rect(7 mm, 0.9 mm, center: [26 mm, 24.400000000000002 mm]) + rect(7 mm, 0.9 mm, center: [26 mm, 10.8 mm]) + rect(9 mm, 0.9 mm, center: [26 mm, -1.7999999999999996 mm]) }
+  labels = cut(labels_plan, depth: 0.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

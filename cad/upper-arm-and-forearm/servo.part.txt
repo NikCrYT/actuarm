@@ -1,0 +1,20 @@
+partdown 3
+part "25 kg servo" {
+  material "ABS"
+  color "#5b6168"
+  bought
+  mass 65 g
+  designation "25 kg servo with a round metal horn"
+
+  // rough: usual size, with the shaft at the origin. Measure yours.
+  sketch b_plan on xy { o2 = rect(40.5 mm, 20.2 mm, center: [-10 mm, 0], corner: 1 mm) }
+  body = extrude(b_plan, 40 mm)
+  sketch t_plan on xy(28 mm) { o2 = rect(54.5 mm, 20.2 mm, center: [-10 mm, 0], corner: 1 mm) - repeat(circle(d: 4.4 mm), at: [[-34.75 mm, 5 mm], [-34.75 mm, -5 mm], [14.75 mm, 5 mm], [14.75 mm, -5 mm]]) }
+  tabs = extrude(t_plan, 2.5 mm)
+  sketch s_plan on xy(40 mm) { o2 = circle(d: 6 mm) }
+  spline = extrude(s_plan, 4 mm)
+  sketch h_plan on xy(43 mm) { o2 = circle(d: 22 mm) }
+  horn = extrude(h_plan, 3 mm)
+  color horn "#c5c9ce"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

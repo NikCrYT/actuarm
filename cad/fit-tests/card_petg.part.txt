@@ -1,0 +1,29 @@
+partdown 3
+part "PETG hole card" {
+  material "PETG"
+  color "#e0702f"
+  made by print(walls: 8, infill: 70)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Four rows of holes: A M3 nuts, B M4 nuts, C M3 threads, D M2 threads and one M4.
+  sketch plan on xy { o2 = rect(60 mm, 57 mm, center: [30 mm, 24.5 mm], corner: 4 mm) }
+  card = extrude(plan, 6 mm)
+  // A and B: nut pockets open at the bed, as in the arm.
+  sketch m3_plan on xy(3 mm) { o2 = move(ngon(6, across: 5.6 mm), by: [13 mm, 46 mm]) + move(ngon(6, across: 5.7 mm), by: [26 mm, 46 mm]) + move(ngon(6, across: 5.8 mm), by: [39 mm, 46 mm]) }
+  m3_pockets = cut(m3_plan, depth: 4 mm)
+  sketch m4_plan on xy(3.4 mm) { o2 = move(ngon(6, across: 7.2 mm), by: [13 mm, 33 mm]) + move(ngon(6, across: 7.3 mm), by: [26 mm, 33 mm]) + move(ngon(6, across: 7.4 mm), by: [39 mm, 33 mm]) }
+  m4_pockets = cut(m4_plan, depth: 4.4 mm)
+  sketch bolt_plan on xy { o2 = circle(d: 3.4 mm, center: [13 mm, 46 mm]) + circle(d: 3.4 mm, center: [26 mm, 46 mm]) + circle(d: 3.4 mm, center: [39 mm, 46 mm]) + circle(d: 4.4 mm, center: [13 mm, 33 mm]) + circle(d: 4.4 mm, center: [26 mm, 33 mm]) + circle(d: 4.4 mm, center: [39 mm, 33 mm]) }
+  bolt_holes = cut(bolt_plan)
+  // C and D: the screw cuts its own thread.
+  sketch thread_plan on xy { o2 = circle(d: 2.7 mm, center: [13 mm, 20 mm]) + circle(d: 2.8 mm, center: [26 mm, 20 mm]) + circle(d: 2.9 mm, center: [39 mm, 20 mm]) + circle(d: 2.6 mm, center: [52.5 mm, 20 mm]) + circle(d: 1.6 mm, center: [13 mm, 7.5 mm]) + circle(d: 1.7 mm, center: [26 mm, 7.5 mm]) + circle(d: 1.8 mm, center: [39 mm, 7.5 mm]) + circle(d: 3.6 mm, center: [52.5 mm, 7.5 mm]) }
+  thread_holes = cut(thread_plan)
+  // Two pegs for a limit switch, as on the base plate. rough: 9.5 mm apart, for the usual small lever switch.
+  sketch peg_plan on xy(5.5 mm) { o2 = circle(d: 2 mm, center: [52.5 mm, 33.25 mm]) + circle(d: 2 mm, center: [52.5 mm, 42.75 mm]) }
+  switch_pegs = extrude(peg_plan, 6.5 mm)
+  // Sunken labels. A bar under a number marks the size that the arm uses.
+  sketch labels_plan on xy(6 mm) { words = text("A", height: 5 mm, font: bold, at: [4.5 mm, 44.2 mm], align: center) + text("B", height: 5 mm, font: bold, at: [4.5 mm, 31.2 mm], align: center) + text("C", height: 5 mm, font: bold, at: [4.5 mm, 18.2 mm], align: center) + text("D", height: 5 mm, font: bold, at: [4.5 mm, 5.7 mm], align: center) + text("5.6", height: 3.6 mm, font: bold, at: [13 mm, 38.6 mm], align: center) + text("5.7", height: 3.6 mm, font: bold, at: [26 mm, 38.6 mm], align: center) + text("5.8", height: 3.6 mm, font: bold, at: [39 mm, 38.6 mm], align: center) + text("7.2", height: 3.6 mm, font: bold, at: [13 mm, 25.0 mm], align: center) + text("7.3", height: 3.6 mm, font: bold, at: [26 mm, 25.0 mm], align: center) + text("7.4", height: 3.6 mm, font: bold, at: [39 mm, 25.0 mm], align: center) + text("2.7", height: 3.6 mm, font: bold, at: [13 mm, 13.4 mm], align: center) + text("2.8", height: 3.6 mm, font: bold, at: [26 mm, 13.4 mm], align: center) + text("2.9", height: 3.6 mm, font: bold, at: [39 mm, 13.4 mm], align: center) + text("2.6", height: 3.6 mm, font: bold, at: [52.5 mm, 13.4 mm], align: center) + text("1.6", height: 3.6 mm, font: bold, at: [13 mm, 1.8000000000000003 mm], align: center) + text("1.7", height: 3.6 mm, font: bold, at: [26 mm, 1.8000000000000003 mm], align: center) + text("1.8", height: 3.6 mm, font: bold, at: [39 mm, 1.8000000000000003 mm], align: center) + text("3.6", height: 3.6 mm, font: bold, at: [52.5 mm, 1.8000000000000003 mm], align: center) + rect(7 mm, 0.9 mm, center: [26 mm, 36.9 mm]) + rect(7 mm, 0.9 mm, center: [26 mm, 23.3 mm]) + rect(7 mm, 0.9 mm, center: [26 mm, 11.700000000000001 mm]) + rect(7 mm, 0.9 mm, center: [52.5 mm, 11.700000000000001 mm]) + rect(7 mm, 0.9 mm, center: [26 mm, 0.10000000000000031 mm]) + rect(7 mm, 0.9 mm, center: [52.5 mm, 0.10000000000000031 mm]) }
+  labels = cut(labels_plan, depth: 0.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

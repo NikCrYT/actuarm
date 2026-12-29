@@ -1,0 +1,36 @@
+partdown 3
+part "Motor bridge" {
+  material "ASA"
+  color "#c9483b"
+  made by print(walls: 6, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  param deck_t = 6 mm in 6..6 mm "Deck thickness"
+  // Holds the motor upside down over the belt.
+  sketch d_plan on xy(28 mm) { o2 = rect(54 mm, 53 mm, center: [-99.883 mm, 0]) }
+  deck = extrude(d_plan, deck_t)
+  // Legs, with a low step outside so a spanner reaches the nuts from above.
+  sketch l_plan on xy(8 mm) { o2 = rect(54 mm, 14 mm, center: [-99.883 mm, 30 mm]) }
+  leg_a = extrude(l_plan, 21 mm)
+  leg_b = mirror(leg_a, across: xz)
+  sketch b_plan on xy(34 mm) { o2 = circle(d: 22.6 mm, center: [-99.883 mm, 0]) }
+  boss_hole = cut(b_plan, depth: 7 mm)
+  sketch m_plan on xy(34 mm) { all = repeat(circle(d: 3.4 mm), at: [[-84.383 mm, 15.500 mm], [-84.383 mm, -15.500 mm], [-115.383 mm, 15.500 mm], [-115.383 mm, -15.500 mm]]) }
+  motor_holes = cut(m_plan, depth: 7 mm)
+  // why: the whole bridge slides 4 mm either way to tighten the belt, and its nuts are on top where a spanner fits.
+  sketch s_plan on xy(29 mm) { all = slot(from: [-120.883 mm, 31.5 mm], to: [-112.883 mm, 31.5 mm], width: 4.5 mm) + slot(from: [-86.883 mm, 31.5 mm], to: [-78.883 mm, 31.5 mm], width: 4.5 mm) + slot(from: [-120.883 mm, -31.5 mm], to: [-112.883 mm, -31.5 mm], width: 4.5 mm) + slot(from: [-86.883 mm, -31.5 mm], to: [-78.883 mm, -31.5 mm], width: 4.5 mm) }
+  leg_slots = cut(s_plan, depth: 22 mm)
+  corners = fillet(edges(deck, vertical), 2 mm)
+  frame motor_seat = place(origin: [-99.883 mm, 0, 34 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bn0 = place(origin: [-116.883 mm, 31.5 mm, 29 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bn1 = place(origin: [-82.883 mm, 31.5 mm, 29 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bn2 = place(origin: [-116.883 mm, -31.5 mm, 29 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bn3 = place(origin: [-82.883 mm, -31.5 mm, 29 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mb0 = place(origin: [-84.383 mm, 15.5 mm, 28 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mb1 = place(origin: [-84.383 mm, -15.5 mm, 28 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mb2 = place(origin: [-115.383 mm, 15.5 mm, 28 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mb3 = place(origin: [-115.383 mm, -15.5 mm, 28 mm], z: [0, 0, 1], x: [1, 0, 0])
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(deck.top, at: [0, 0])
+}

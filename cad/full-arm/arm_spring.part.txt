@@ -1,0 +1,14 @@
+partdown 3
+part "Helper spring" {
+  material "1018 steel"
+  color "#c5c9ce"
+  bought
+  mass 33 g
+  designation "Extension spring, 1.2 x 10 x 120 mm"
+
+  // rough: a coil spring 10 mm wide and 120 mm long, shown relaxed as a tube along its track.
+  frame tr = place(origin: [0, 0, 0], z: [0.985478, -0.169805, 0], x: [0.169805, 0.985478, 0])
+  sketch s_plan on tr { o2 = circle(d: 10 mm, center: [74.3 mm, 15.2 mm]) - circle(d: 7.6 mm, center: [74.3 mm, 15.2 mm]) }
+  coil = revolve(s_plan, axis: y, angle: 80.224 deg)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

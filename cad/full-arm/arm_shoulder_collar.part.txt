@@ -1,0 +1,68 @@
+partdown 3
+part "Shoulder stop and spring track" {
+  material "PETG"
+  color "#3f5872"
+  made by print(walls: 10, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Clamped under the shoulder reducer's four corner screws, round its turning ring.
+  sketch plan on xy {
+    ring = circle(d: 132 mm)
+    pads = repeat(circle(d: 13 mm), at: [[-60.1047 mm, -16.1050 mm], [16.1050 mm, -60.1047 mm], [60.1047 mm, 16.1050 mm], [-16.1050 mm, 60.1047 mm]])
+    foot = polygon([[30.6418 mm, -25.7115 mm], [62.8156 mm, -52.7086 mm], [46.1032 mm, -72.6257 mm], [26.5192 mm, -69.0850 mm], [14.3347 mm, -37.3432 mm]], corner: [0, 3 mm, 3 mm, 3 mm, 0])
+    o2 = ring + pads + foot
+  }
+  body = extrude(plan, 14 mm)
+  // why: the solid stop. The arm's lugs meet it at 18 degrees below level and 28 degrees past upright.
+  // Its inner face is curved, 3 mm clear of the turning arm.
+  sketch t_plan on xy(13 mm) { o2 = polygon([[43.2815 mm, -36.3175 mm], [62.8156 mm, -52.7086 mm], [46.1032 mm, -72.6257 mm], [26.5192 mm, -69.0850 mm], [20.2478 mm, -52.7473 mm]], corner: 2 mm) - circle(d: 114 mm) }
+  tower = extrude(t_plan, 34 mm)
+  // why: this thick footing keeps the stop from peeling off between layers when the arm runs into it. It stays 3 mm under the arm.
+  sketch ft_plan on xy(13 mm) { o2 = (circle(d: 164 mm) - circle(d: 108 mm)) & polygon([[0.0000 mm, 0.0000 mm], [-86.0365 mm, -122.8728 mm], [-0.0000 mm, -170.0000 mm], [75.0000 mm, -129.9038 mm], [122.8728 mm, -86.0365 mm], [128.7348 mm, -18.0925 mm]]) }
+  footing = extrude(ft_plan, 13 mm)
+  root = fillet(edges(footing.end, tower.sides, concave), 2 mm)
+  // Curved track for the helper spring. The lips keep the spring in, also if it breaks.
+  frame tr = place(origin: [0, 0, 0], z: [0.034899, 0.999391, 0], x: [-0.999391, 0.034899, 0])
+  sketch s_plan on tr { o2 = polygon([[60 mm, 0], [82 mm, 0], [82 mm, 24.5 mm], [77 mm, 24.5 mm], [77 mm, 23.5 mm], [80 mm, 20.5 mm], [80 mm, 10 mm], [69 mm, 10 mm], [69 mm, 20.5 mm], [72 mm, 23.5 mm], [72 mm, 24.5 mm], [60 mm, 24.5 mm]]) }
+  track = revolve(s_plan, axis: y, angle: 178 deg)
+  // Block that the spring's fixed end pulls against.
+  sketch e_plan on xy { o2 = polygon([[59.2613 mm, -9.3861 mm], [80.9904 mm, -12.8276 mm], [81.9969 mm, 0.7156 mm], [59.9977 mm, 0.5236 mm]]) }
+  end_block = extrude(e_plan, 24.5 mm)
+  sketch roof_plan on xy(23 mm) { o2 = path([71.0000 mm, 0.0000 mm], arc([64.8617 mm, 28.8783 mm], center: [0, 0], way: ccw), line([71.2565 mm, 31.7255 mm]), arc([78.0000 mm, 0.0000 mm], center: [0, 0], way: cw)) }
+  roof = extrude(roof_plan, 1.5 mm)
+  // An M3 x 20 screw in one of these holds the spring's end. Each hole further on makes the spring pull later and less.
+  sketch a_plan on xy(24.5 mm) { all = repeat(circle(d: 2.8 mm), at: [[74.3185 mm, 5.1969 mm], [72.8720 mm, 15.4894 mm], [70.0071 mm, 25.4805 mm]]) }
+  anchor_holes = cut(a_plan, depth: 21 mm)
+  // why: flat underneath, so it clears the turret's foot and nuts by about 5 mm.
+  sketch fl_plan on xy(40 mm) { o2 = polygon([[-108.9423 mm, -8.6936 mm], [-137.9423 mm, -58.9230 mm], [17.9423 mm, -148.9230 mm], [46.9423 mm, -98.6936 mm]]) }
+  flat = cut(fl_plan, depth: 45 mm)
+  // Clears the reducer's turning ring.
+  sketch b_plan on xy { o2 = circle(d: 103 mm) }
+  bore = cut(b_plan)
+  // The reducer's own M4 x 30 corner screws, with 6 mm of plastic under each head.
+  sketch c_plan on xy { all = repeat(circle(d: 4.5 mm), at: [[-60.1047 mm, -16.1050 mm], [16.1050 mm, -60.1047 mm], [60.1047 mm, 16.1050 mm], [-16.1050 mm, 60.1047 mm]]) }
+  corner_holes = cut(c_plan)
+  sketch cw_plan on xy(26 mm) { all = repeat(circle(d: 9.8 mm), at: [[-60.1047 mm, -16.1050 mm], [16.1050 mm, -60.1047 mm], [60.1047 mm, 16.1050 mm], [-16.1050 mm, 60.1047 mm]]) }
+  corner_heads = cut(cw_plan, depth: 20 mm)
+  seat_round = fillet(edges(corner_heads.floor, corner_heads.walls), 1.2 mm)
+  // rough: room for a 20 x 10 x 6.4 mm lever switch and its wires. Check yours. Its lever is pressed about a degree before the solid stop.
+  sketch sw_plan on xy(47 mm) { o2 = polygon([[49.9559 mm, -31.4747 mm], [32.6006 mm, -52.1579 mm], [48.6876 mm, -65.6565 mm], [66.0428 mm, -44.9733 mm]]) }
+  switch_room = cut(sw_plan, depth: 12.0 mm)
+  sketch sh_plan on xy(35 mm) { all = repeat(circle(d: 1.7 mm), at: [[45.6187 mm, -45.5890 mm], [52.8962 mm, -51.6954 mm]]) }
+  switch_holes = cut(sh_plan, depth: 7 mm)
+  sketch sl_plan on xy(47 mm) { o2 = polygon([[40.9171 mm, -53.9146 mm], [11.9917 mm, -88.3866 mm], [17.3540 mm, -92.8862 mm], [46.2794 mm, -58.4142 mm]]) }
+  wire_slot = cut(sl_plan, depth: 9.0 mm)
+  frame sw = place(origin: [49.2575 mm, -48.6422 mm, 41.4 mm], z: [0, 0, -1], x: [-0.766044, 0.642788, 0])
+  frame sws0 = place(origin: [45.6187 mm, -45.5890 mm, 41.4 mm], z: [0, 0, -1], x: [1.000000, 0.000000, 0])
+  frame sws1 = place(origin: [52.8962 mm, -51.6954 mm, 41.4 mm], z: [0, 0, -1], x: [1.000000, 0.000000, 0])
+  frame c0 = place(origin: [-60.1047 mm, -16.1050 mm, 6 mm], z: [0, 0, -1], x: [1.000000, 0.000000, 0])
+  frame c1 = place(origin: [16.1050 mm, -60.1047 mm, 6 mm], z: [0, 0, -1], x: [1.000000, 0.000000, 0])
+  frame c2 = place(origin: [60.1047 mm, 16.1050 mm, 6 mm], z: [0, 0, -1], x: [1.000000, 0.000000, 0])
+  frame c3 = place(origin: [-16.1050 mm, 60.1047 mm, 6 mm], z: [0, 0, -1], x: [1.000000, 0.000000, 0])
+  frame an = place(origin: [74.3185 mm, 5.1969 mm, 24.5 mm], z: [0, 0, -1], x: [1.000000, 0.000000, 0])
+  frame mount = place(origin: [0.0000 mm, 0.0000 mm, 0 mm], z: [0, 0, 1], x: [-0.866025, 0.500000, 0])
+  frame sp = place(origin: [0.0000 mm, 0.0000 mm, 0 mm], z: [0, 0, 1], x: [0.990268, 0.139173, 0])
+  frame axis_f = place(origin: [0, 0, 10.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

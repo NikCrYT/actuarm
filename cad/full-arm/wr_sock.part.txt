@@ -1,0 +1,15 @@
+partdown 3
+part "Soft finger sleeve" {
+  material "TPU 95A" (density: 1210 kg/m3, modulus: 40 MPa, yield: 12 MPa, ultimate: 35 MPa)
+  color "#7fb8a4"
+  made by print(walls: 3, infill: 30)
+
+  // Slips over the finger. Soft ribs face the object.
+  sketch sleeve_plan on xy(-33.6 mm) { o2 = rect(43.5 mm, 10 mm, center: [135.25 mm, 5.9 mm], corner: 1.5 mm) + rect(1.6 mm, 0.8 mm, center: [116.3 mm, 0.5 mm]) + rect(1.6 mm, 0.8 mm, center: [120.3 mm, 0.5 mm]) + rect(1.6 mm, 0.8 mm, center: [124.3 mm, 0.5 mm]) + rect(1.6 mm, 0.8 mm, center: [128.3 mm, 0.5 mm]) + rect(1.6 mm, 0.8 mm, center: [132.3 mm, 0.5 mm]) + rect(1.6 mm, 0.8 mm, center: [136.3 mm, 0.5 mm]) + rect(1.6 mm, 0.8 mm, center: [140.3 mm, 0.5 mm]) + rect(1.6 mm, 0.8 mm, center: [144.3 mm, 0.5 mm]) + rect(1.6 mm, 0.8 mm, center: [148.3 mm, 0.5 mm]) + rect(1.6 mm, 0.8 mm, center: [152.3 mm, 0.5 mm]) }
+  sleeve = extrude(sleeve_plan, 25.2 mm)
+  // Snug fit on the finger, with no glue.
+  sketch inside_plan on yz(155.2 mm) { o2 = rect(6.7 mm, 22.2 mm, center: [5.95 mm, -21 mm]) }
+  inside = cut(inside_plan, depth: 43.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [157 mm, 0, 0], z: [-1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Supply clamp" {
+  material "PETG"
+  color "#3f5872"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Presses the supply onto its pads.
+  sketch plan on xy { o2 = rect(112 mm, 13 mm, corner: 2 mm) }
+  bar = extrude(plan, 5 mm)
+  sketch s on xy { o2 = circle(d: 3.4 mm, center: [-52.7 mm, 0]) + circle(d: 3.4 mm, center: [52.8 mm, 0]) }
+  holes = cut(s)
+  sketch h on xy(5 mm) { o2 = rect(9 mm, 14 mm, center: [-52.5 mm, 0]) + rect(9 mm, 14 mm, center: [52.5 mm, 0]) }
+  ends = cut(h, depth: 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bar.bottom, at: [0, 0])
+}

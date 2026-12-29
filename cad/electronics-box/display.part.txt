@@ -1,0 +1,28 @@
+partdown 3
+part "Display" {
+  material "ABS"
+  color "#a83232"
+  bought
+  mass 55 g
+  designation "3.5 in TFT SPI 480 x 320 display, ILI9488, 98 x 56.34 mm board"
+
+  // Board 98 x 56.34 mm, holes 92 x 49.5 mm, 3.2 mm wide, from the MSP3520 drawing and the photo. rough: card slot place.
+  sketch lcd_p on xy(-4.3 mm) { o2 = rect(84.96 mm, 55.5 mm, center: [0.0 mm, 0.0 mm]) }
+  lcd = extrude(lcd_p, 4.3 mm)
+  color lcd "#1c2a33"
+  sketch pcb_p on xy(-5.8 mm) { o2 = rect(98 mm, 56.34 mm, center: [0.0 mm, 0.0 mm]) }
+  pcb = extrude(pcb_p, 1.6 mm)
+  sketch h on xy { o2 = repeat(circle(d: 3.2 mm), at: [[-46 mm, -24.75 mm], [46 mm, -24.75 mm], [-46 mm, 24.75 mm], [46 mm, 24.75 mm]]) }
+  holes = cut(h)
+  sketch header_p on xy(-8.3 mm) { o2 = rect(2.5 mm, 35.6 mm, center: [45.95 mm, 0.0 mm]) }
+  header = extrude(header_p, 2.6 mm)
+  color header "#24282d"
+  sketch pins_p on xy(-14.2 mm) { o2 = repeat(circle(d: 0.64 mm), at: [[45.95 mm, -16.51 mm], [45.95 mm, -13.97 mm], [45.95 mm, -11.43 mm], [45.95 mm, -8.89 mm], [45.95 mm, -6.35 mm], [45.95 mm, -3.81 mm], [45.95 mm, -1.27 mm], [45.95 mm, 1.27 mm], [45.95 mm, 3.81 mm], [45.95 mm, 6.35 mm], [45.95 mm, 8.89 mm], [45.95 mm, 11.43 mm], [45.95 mm, 13.97 mm], [45.95 mm, 16.51 mm]]) }
+  pins = extrude(pins_p, 6.0 mm)
+  color pins "#c9a24a"
+  sketch card_slot_p on xy(-8.7 mm) { o2 = rect(28 mm, 26 mm, center: [-26.0 mm, 0.0 mm]) }
+  card_slot = extrude(card_slot_p, 3.0 mm)
+  color card_slot "#c5c9ce"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

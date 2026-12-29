@@ -1,0 +1,22 @@
+partdown 3
+part "Shoulder reducer (stand-in)" {
+  material "ASA"
+  color "#e0772f"
+  bought
+  designation ""
+  mass 895 g
+
+  // rough: outline of the separate Shoulder reducer design, with its motor.
+  sketch p_plan on xy { o2 = rect(104 mm, 104 mm, corner: 12 mm) - repeat(circle(d: 4.5 mm), at: [[44 mm, 44 mm], [-44 mm, 44 mm], [-44 mm, -44 mm], [44 mm, -44 mm]]) }
+  plate = extrude(p_plan, 9 mm)
+  sketch c_plan on xy(8.9 mm) { o2 = circle(d: 100 mm) }
+  drum = extrude(c_plan, 29.1 mm)
+  sketch n_plan on xy(37.9 mm) { o2 = circle(d: 76 mm) }
+  sketch n2_plan on xy(50 mm) { o2 = circle(d: 44 mm) }
+  cone = loft([n_plan, n2_plan])
+  sketch n3_plan on xy(49.9 mm) { o2 = circle(d: 44 mm) }
+  nose = extrude(n3_plan, 4.1 mm)
+  sketch m_plan on xy(0.1 mm) { o2 = rect(42.3 mm, 42.3 mm, corner: 4 mm) }
+  motor = extrude(m_plan, 60.1 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

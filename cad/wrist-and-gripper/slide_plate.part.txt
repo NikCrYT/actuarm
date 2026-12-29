@@ -1,0 +1,71 @@
+partdown 3
+part "Slide plate" {
+  material "PETG"
+  color "#3f5872"
+  made by print(walls: 6, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: 6 mm thick, because a thinner one bent too easily at the lower rail.
+  sketch plate_plan on yz(75.7 mm) { o2 = rect(110 mm, 62 mm, center: [0 mm, -21 mm], corner: 4 mm) + rect(81 mm, 20.5 mm, center: [10.5 mm, 10.25 mm], corner: 4 mm) }
+  plate = extrude(plate_plan, 6.1 mm)
+  // Side rails for the two racks.
+  sketch rails_plan on yz(81.7 mm) { o2 = rect(110 mm, 5.7 mm, center: [0 mm, 7.15 mm]) + rect(110 mm, 5.7 mm, center: [0 mm, -49.15 mm]) }
+  rails = extrude(rails_plan, 7.3 mm)
+  // Posts for the front strip.
+  sketch posts_plan on yz(81.7 mm) { all = repeat(circle(d: 8 mm), at: [[-50.000 mm, -21.000 mm], [50.000 mm, -21.000 mm]]) }
+  posts = extrude(posts_plan, 4.1 mm)
+  // V grooves guide the racks and print without supports.
+  sketch groove_up_plan on xz(56 mm) { o2 = polygon([[82.600 mm, 4.200 mm], [85.500 mm, 7.300 mm], [88.400 mm, 4.200 mm]]) }
+  groove_up = cut(groove_up_plan, depth: 112 mm)
+  // V grooves guide the racks and print without supports.
+  sketch groove_low_plan on xz(56 mm) { o2 = polygon([[82.600 mm, -46.200 mm], [88.400 mm, -46.200 mm], [85.500 mm, -49.300 mm]]) }
+  groove_low = cut(groove_low_plan, depth: 112 mm)
+  // The gripping servo's nose sticks through here.
+  sketch servo_window_plan on yz(82 mm) { o2 = rect(41.8 mm, 20.8 mm, center: [10.3 mm, -21 mm], corner: 1 mm) + circle(d: 34.5 mm, center: [0 mm, -21 mm]) }
+  servo_window = cut(servo_window_plan, depth: 6.8 mm)
+  // The turning servo's back end reaches in here.
+  sketch servo_room_plan on yz(79.6 mm) { o2 = rect(43 mm, 21.2 mm, center: [10.3 mm, -0.1 mm], corner: 1 mm) }
+  servo_room = cut(servo_room_plan, depth: 4.4 mm)
+  // Lightens the plate.
+  sketch light_plan on yz(82 mm) { o2 = rect(16 mm, 18 mm, center: [-37 mm, -21 mm], corner: 4 mm) + rect(3 mm, 18 mm, center: [36.5 mm, -21 mm], corner: 1 mm) }
+  light = cut(light_plan, depth: 6.8 mm)
+  // M3 x 12 screws into the frame.
+  sketch plate_screws_plan on yz(82 mm) { all = repeat(circle(d: 3.4 mm), at: [[-22.800 mm, -43.000 mm], [-22.800 mm, 13.400 mm], [43.400 mm, -43.000 mm], [43.400 mm, 13.400 mm]]) }
+  plate_screws = cut(plate_screws_plan, depth: 6.8 mm)
+  // why: the closing spring pulls against this. It is one solid block with the plate and the lower rail.
+  sketch spring_ear_plan on yz(75.7 mm) { o2 = rect(17 mm, 15.5 mm, center: [61.5 mm, -44.25 mm], corner: 2 mm) }
+  spring_ear = extrude(spring_ear_plan, 13.3 mm)
+  // The spring's loop is clamped against this.
+  sketch spring_seat_plan on yz(88.9 mm) { o2 = rect(15.9 mm, 15.5 mm, center: [62.05 mm, -44.25 mm], corner: 2 mm) }
+  spring_seat = extrude(spring_seat_plan, 4.9 mm)
+  // Slide the M4 x 20 screw along here to set how hard the fingers squeeze.
+  sketch spring_slot_plan on yz(95 mm) { o2 = slot(from: [53.1 mm, -42 mm], to: [62.6 mm, -42 mm], width: 4.4 mm) }
+  spring_slot = cut(spring_slot_plan, depth: 19.8 mm)
+  // The nut slides along in here and can't turn.
+  sketch spring_nut_plan on yz(79.2 mm) { o2 = rect(17.5 mm, 7.2 mm, center: [57.85 mm, -42 mm]) }
+  spring_nut = cut(spring_nut_plan, depth: 4 mm)
+  // M3 x 8 screws cut their own thread here.
+  sketch strip_screws_plan on yz(85.9 mm) { all = repeat(circle(d: 2.6 mm), at: [[-50.000 mm, -21.000 mm], [50.000 mm, -21.000 mm]]) }
+  strip_screws = cut(strip_screws_plan, depth: 6.3 mm)
+  // The lower rack passes over these two screws, so their heads must sink in.
+  sketch sunk_heads_plan on yz(82 mm) { all = repeat(circle(d: 6.4 mm), at: [[-22.800 mm, -43.000 mm], [43.400 mm, -43.000 mm]]) }
+  sunk_heads = cut(sunk_heads_plan, depth: 3.4 mm)
+  // Two M3 x 8 screws hold the camera.
+  sketch camera_screws_plan on yz(82 mm) { all = repeat(circle(d: 3.4 mm), at: [[-13.600 mm, 15.500 mm], [30.000 mm, 15.500 mm]]) }
+  camera_screws = cut(camera_screws_plan, depth: 6.8 mm)
+  // Their nuts sit in here, from behind.
+  sketch camera_nuts_plan on yz(79.2 mm) { all = repeat(ngon(6, across: 5.7 mm), at: [[-13.600 mm, 15.500 mm], [30.000 mm, 15.500 mm]]) }
+  camera_nuts = cut(camera_nuts_plan, depth: 4 mm)
+  frame st0 = place(origin: [88.100 mm, -50.000 mm, -21.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame st1 = place(origin: [88.100 mm, 50.000 mm, -21.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame sa = place(origin: [95.800 mm, 58.100 mm, -42.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame sn = place(origin: [79.200 mm, 58.100 mm, -42.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame sw = place(origin: [95.800 mm, 58.100 mm, -42.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame ss = place(origin: [94.400 mm, 58.100 mm, -42.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cn0 = place(origin: [79.200 mm, -13.600 mm, 15.500 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame cn1 = place(origin: [79.200 mm, 30.000 mm, 15.500 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame cs0 = place(origin: [84.400 mm, -13.600 mm, 15.500 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame cs1 = place(origin: [84.400 mm, 30.000 mm, 15.500 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [0, 0])
+}

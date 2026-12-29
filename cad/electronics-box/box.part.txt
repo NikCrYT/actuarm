@@ -1,0 +1,153 @@
+partdown 3
+part "Box" {
+  material "PETG"
+  color "#3f5872"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall_h = 67 mm in 67..67 mm "Inside height"
+  param supply_long = 129 mm in 124..133 mm "Supply length, measure yours"
+  param supply_wide = 97 mm in 93..97 mm "Supply width, measure yours"
+  param supply_high = 30 mm in 27..32 mm "Supply height, measure yours"
+  param barrier_place = 43 mm in 40..44 mm "From the supply's +V side to between the two -V screws"
+  // Floor and walls. The feet hold it 10 mm off the table, so a puddle runs under it.
+  sketch floor_plan on xy(10 mm) { o2 = rect(255.6 mm, 201.6 mm, center: [0.0 mm, 0.0 mm], corner: 5 mm) }
+  floor = extrude(floor_plan, 3 mm)
+  sketch wall_plan on xy(10 mm) { o2 = rect(255.6 mm, 201.6 mm, center: [0.0 mm, 0.0 mm], corner: 5 mm) - rect(250 mm, 196 mm, center: [0.0 mm, 0.0 mm], corner: 2.5 mm) }
+  walls = extrude(wall_plan, 3 mm + wall_h)
+  // why: this wall keeps the 230 V side apart from the side that you reach into to set the drivers.
+  sketch divider_plan on xy(12 mm) { o2 = rect(3 mm, 198 mm, center: [10.5 mm, 0.0 mm]) }
+  divider = extrude(divider_plan, 54 mm)
+  // Posts for the inner cover over the 230 V side.
+  sketch post_plan on xy(12 mm) { o2 = circle(d: 9 mm, center: [121 mm, -94 mm]) + circle(d: 9 mm, center: [16 mm, -94 mm]) + circle(d: 9 mm, center: [121 mm, 94 mm]) + circle(d: 9 mm, center: [16 mm, 94 mm]) }
+  cover_posts = extrude(post_plan, 54 mm)
+  // Pads lift the supply for air under it. Stops locate it.
+  sketch pad_plan on xy(12 mm) { o2 = rect(12 mm, 10 mm, center: [111.0 mm, -69.0 mm]) + rect(12 mm, 10 mm, center: [26.0 mm, -69.0 mm]) + rect(12 mm, 10 mm, center: [111.0 mm, 22.0 mm]) + rect(12 mm, 10 mm, center: [26.0 mm, 22.0 mm]) }
+  supply_pads = extrude(pad_plan, 7 mm)
+  sketch stop_plan on xy(12 mm) { o2 = rect(8.6 mm, 8 mm, center: [15.3 mm, -68.0 mm]) + rect(8.6 mm, 8 mm, center: [15.3 mm, 14.0 mm]) + rect(8 mm, 8.6 mm, center: [97.0 mm, -94.7 mm]) + rect(8 mm, 8.6 mm, center: [41.0 mm, -94.7 mm]) + rect(105.6 mm - supply_wide, 8 mm, center: [73.2 mm + supply_wide / 2, -68 mm]) + rect(105.6 mm - supply_wide, 8 mm, center: [73.2 mm + supply_wide / 2, 14 mm]) + rect(6 mm, 3.6 mm, center: [23 mm, supply_long - 87.8 mm]) + rect(6 mm, 3.6 mm, center: [114 mm, supply_long - 87.8 mm]) }
+  supply_stops = extrude(stop_plan, 16 mm)
+  // The clamp bar over the supply screws into these.
+  sketch clamp_plan on xy(12 mm) { o2 = rect(8.5 mm, 14 mm, center: [121.75 mm, -27.0 mm]) + rect(8.5 mm, 14 mm, center: [15.25 mm, -27.0 mm]) }
+  clamp_posts = extrude(clamp_plan, supply_high + 6 mm)
+  // why: this barrier runs from the supply's terminals to the back wall, so 24 V wires and 230 V wires each have a room of their own.
+  sketch barrier_plan on xy(12 mm) { o2 = rect(2 mm, 156.4 mm - supply_long + 32 mm, center: [20 mm + barrier_place, (supply_long - 89.4 mm + 99 mm) / 2]) }
+  barrier = extrude(barrier_plan, 54 mm)
+  // Posts for the two circuit boards.
+  sketch board_plan on xy(12 mm) { o2 = circle(d: 6.5 mm, center: [2 mm, -28 mm]) + circle(d: 6.5 mm, center: [-64 mm, -28 mm]) + circle(d: 6.5 mm, center: [2 mm, 58 mm]) + circle(d: 6.5 mm, center: [-64 mm, 58 mm]) + circle(d: 6.5 mm, center: [-81 mm, -88 mm]) + circle(d: 6.5 mm, center: [-117 mm, -88 mm]) + circle(d: 6.5 mm, center: [-81 mm, -32 mm]) + circle(d: 6.5 mm, center: [-117 mm, -32 mm]) }
+  board_posts = extrude(board_plan, 9 mm)
+  // Rails and ends that hold the converter. Cable ties hold it down, so its exact holes don't matter.
+  sketch conv_plan on xy(12 mm) { o2 = rect(38 mm, 6 mm, center: [-97.0 mm, -11.0 mm]) + rect(38 mm, 6 mm, center: [-97.0 mm, 48.0 mm]) + rect(24 mm, 3.0 mm, center: [-97.0 mm, -15.9 mm]) + rect(24 mm, 3.0 mm, center: [-97.0 mm, 52.9 mm]) }
+  converter_rails = extrude(conv_plan, 9 mm)
+  sketch conv_top on xy(20 mm) { o2 = rect(24 mm, 3.0 mm, center: [-97.0 mm, -15.9 mm]) + rect(24 mm, 3.0 mm, center: [-97.0 mm, 52.9 mm]) }
+  converter_ends = extrude(conv_top, 4 mm)
+  // Cradles for the two fuse holders.
+  sketch fuse_plan on xy(12 mm) { o2 = rect(6 mm, 16 mm, center: [-11.0 mm, -85.0 mm]) + rect(6 mm, 16 mm, center: [-11.0 mm, -68.0 mm]) + rect(6 mm, 16 mm, center: [-49.0 mm, -85.0 mm]) + rect(6 mm, 16 mm, center: [-49.0 mm, -68.0 mm]) }
+  fuse_cradles = extrude(fuse_plan, 8 mm)
+  sketch fuse_cut on yz(-60 mm) { all = circle(d: 12.6 mm, center: [-85 mm, 20.3 mm]) + circle(d: 12.6 mm, center: [-68 mm, 20.3 mm]) }
+  fuse_beds = cut(fuse_cut, depth: 60 mm, from: -60 mm)
+  // why: the feet's screws end inside these blind bosses, so no metal reaches from the 230 V side to the outside.
+  sketch boss_plan on xy(12 mm) { o2 = circle(d: 10 mm, center: [111 mm, -84 mm]) + circle(d: 10 mm, center: [-111 mm, -84 mm]) + circle(d: 10 mm, center: [111 mm, 84 mm]) + circle(d: 10 mm, center: [-111 mm, 84 mm]) }
+  foot_bosses = extrude(boss_plan, 6.4 mm)
+  // Ribs that hold the lid's skirt 4 mm off the wall, and blind pads behind the lid's screws.
+  sketch rib_plan0 on yz(88 mm) { o2 = polygon([[-100.6 mm, 45.6 mm], [-104.8 mm, 50 mm], [-104.8 mm, 70 mm], [-100.6 mm, 74.2 mm]]) }
+  lid_rib0 = extrude(rib_plan0, 14 mm)
+  sketch rib_plan1 on yz(-96 mm) { o2 = polygon([[-100.6 mm, 45.6 mm], [-104.8 mm, 50 mm], [-104.8 mm, 70 mm], [-100.6 mm, 74.2 mm]]) }
+  lid_rib1 = extrude(rib_plan1, 14 mm)
+  sketch rib_plan2 on yz(26 mm) { o2 = polygon([[100.6 mm, 45.6 mm], [104.8 mm, 50 mm], [104.8 mm, 70 mm], [100.6 mm, 74.2 mm]]) }
+  lid_rib2 = extrude(rib_plan2, 14 mm)
+  sketch rib_plan3 on yz(-116 mm) { o2 = polygon([[100.6 mm, 45.6 mm], [104.8 mm, 50 mm], [104.8 mm, 70 mm], [100.6 mm, 74.2 mm]]) }
+  lid_rib3 = extrude(rib_plan3, 14 mm)
+  sketch rib_pad on xy(12 mm) { o2 = rect(12 mm, 4.5 mm, center: [95.0 mm, -96.25 mm]) + rect(12 mm, 4.5 mm, center: [-89.0 mm, -96.25 mm]) + rect(12 mm, 4.5 mm, center: [33.0 mm, 96.25 mm]) + rect(12 mm, 4.5 mm, center: [-109.0 mm, 96.25 mm]) }
+  lid_pads = extrude(rib_pad, 56 mm)
+  // A small hood sheds drips over the wire openings.
+  sketch hood_plan on yz(-99 mm) { o2 = polygon([[100.6 mm, 34 mm], [105.8 mm, 30 mm], [105.8 mm, 29 mm], [100.6 mm, 24.5 mm]]) }
+  hood = extrude(hood_plan, 102 mm)
+  // Wire openings, low on the back.
+  sketch open_plan on xz(-94 mm) { o2 = rect(16 mm, 11 mm, center: [-9 mm, 20.5 mm], corner: 3 mm) + rect(16 mm, 11 mm, center: [-35 mm, 20.5 mm], corner: 3 mm) + rect(16 mm, 11 mm, center: [-61 mm, 20.5 mm], corner: 3 mm) + rect(16 mm, 11 mm, center: [-87 mm, 20.5 mm], corner: 3 mm) }
+  wire_openings = cut(open_plan, depth: 12 mm)
+  // Mains inlet with a screw flange. Its two screws end inside blind blocks, so no metal gets into the 230 V room.
+  param inlet_long = 47.4 mm in 46..48 mm "Inlet opening, long side"
+  param inlet_short = 27.7 mm in 26..29 mm "Inlet opening, short side"
+  param inlet_screws = 40 mm in 39..41 mm "Inlet screws apart"
+  param inlet_screw_side = 13.5 mm in 8..15 mm "Inlet screws from the opening's middle"
+  sketch inlet_blocks on xz(-98.2 mm) { o2 = rect(11 mm, 9 mm, center: [89 mm - inlet_screw_side, 36 mm - inlet_screws / 2]) }
+  inlet_low_block = extrude(inlet_blocks, 9.2 mm)
+  // why: the upper block spans from the barrier to the corner post, so it prints as a bridge, without supports.
+  sketch inlet_shelf on xy(51.6 mm) { o2 = rect(54 mm, 9.2 mm, center: [90.0 mm, 93.6 mm]) }
+  inlet_high_block = extrude(inlet_shelf, 9.4 mm)
+  sketch shelf_leg on xy(12 mm) { o2 = rect(6.7 mm, 9.2 mm, center: [116.65 mm, 93.6 mm]) }
+  inlet_leg = extrude(shelf_leg, 49 mm)
+  sketch inlet_plan on xz(-93 mm) { o2 = rect(inlet_long, inlet_short, center: [89 mm, 36 mm]) }
+  inlet_cut = cut(inlet_plan, depth: 14 mm)
+  frame inlet_face = place(origin: [0, 100.8 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch inlet_pilots on inlet_face { o2 = circle(d: 2.8 mm, center: [89 mm - inlet_screw_side, -36 mm - inlet_screws / 2]) + circle(d: 2.8 mm, center: [89 mm - inlet_screw_side, -36 mm + inlet_screws / 2]) }
+  inlet_holes = cut(inlet_pilots, depth: 10 mm)
+  // The two 24 V wires pass here, right beside the supply's 24 V terminals.
+  sketch dc_plan on yz(7 mm) { o2 = rect(16 mm, 8 mm, center: [62 mm, 24 mm], corner: 3 mm) }
+  dc_opening = cut(dc_plan, depth: 6 mm, from: -6 mm)
+  // Cool air comes up through the floor, where nothing can drip in. Slots are 2 mm wide.
+  sketch slot_plan on xy(13 mm) { o2 = rect(2 mm, 30 mm, center: [100 mm, -56 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [100 mm, 2 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [91 mm, -56 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [91 mm, 2 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [82 mm, -56 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [82 mm, 2 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [73 mm, -56 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [73 mm, 2 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [64 mm, -56 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [64 mm, 2 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [55 mm, -56 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [55 mm, 2 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [46 mm, -56 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [46 mm, 2 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [37 mm, -56 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [37 mm, 2 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-6 mm, -3 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-6 mm, 33 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-15 mm, -3 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-15 mm, 33 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-24 mm, -3 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-24 mm, 33 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-33 mm, -3 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-33 mm, 33 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-42 mm, -3 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-42 mm, 33 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-51 mm, -3 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-51 mm, 33 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-60 mm, -3 mm], corner: 1 mm) + rect(2 mm, 30 mm, center: [-60 mm, 33 mm], corner: 1 mm) }
+  floor_slots = cut(slot_plan, depth: 3 mm)
+  // Warm air leaves high on both sides, behind the lid's skirt.
+  sketch vent_plan on yz(-123 mm) { o2 = rect(2.5 mm, 9 mm, center: [-84 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-76 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-68 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-60 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-52 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-44 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-36 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-28 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-20 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-12 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-4 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [4 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [12 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [20 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [28 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [36 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [44 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [52 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [60 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [68 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [76 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [84 mm, 59 mm], corner: 1.2 mm) }
+  side_vents = cut(vent_plan, depth: 10 mm)
+  sketch vent_plan2 on yz(131 mm) { o2 = rect(2.5 mm, 9 mm, center: [-84 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-76 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-68 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-60 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-52 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-44 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-36 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-28 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-20 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-12 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [-4 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [4 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [12 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [20 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [28 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [36 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [44 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [52 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [60 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [68 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [76 mm, 59 mm], corner: 1.2 mm) + rect(2.5 mm, 9 mm, center: [84 mm, 59 mm], corner: 1.2 mm) }
+  side_vents_right = cut(vent_plan2, depth: 10 mm)
+  // Cable ties go through these.
+  sketch tie_plan on xy(13 mm) { o2 = rect(2.4 mm, 5 mm, center: [-2 mm, 80 mm]) + rect(2.4 mm, 5 mm, center: [-16 mm, 80 mm]) + rect(2.4 mm, 5 mm, center: [-28 mm, 80 mm]) + rect(2.4 mm, 5 mm, center: [-42 mm, 80 mm]) + rect(2.4 mm, 5 mm, center: [-54 mm, 80 mm]) + rect(2.4 mm, 5 mm, center: [-68 mm, 80 mm]) + rect(2.4 mm, 5 mm, center: [-80 mm, 80 mm]) + rect(2.4 mm, 5 mm, center: [-94 mm, 80 mm]) + rect(5 mm, 2.4 mm, center: [-72.2 mm, -8 mm]) + rect(5 mm, 2.4 mm, center: [-121.6 mm, -8 mm]) + rect(5 mm, 2.4 mm, center: [-72.2 mm, 45 mm]) + rect(5 mm, 2.4 mm, center: [-121.6 mm, 45 mm]) + rect(5 mm, 2.4 mm, center: [-30 mm, -93.2 mm]) + rect(5 mm, 2.4 mm, center: [-30 mm, -76.8 mm]) + rect(5 mm, 2.4 mm, center: [-30 mm, -76.2 mm]) + rect(5 mm, 2.4 mm, center: [-30 mm, -59.8 mm]) }
+  tie_slots = cut(tie_plan, depth: 3 mm)
+  // Pilot holes. Screws cut their own thread.
+  sketch p1 on xy(66 mm) { o2 = circle(d: 2.8 mm, center: [121 mm, -94 mm]) + circle(d: 2.8 mm, center: [16 mm, -94 mm]) + circle(d: 2.8 mm, center: [121 mm, 94 mm]) + circle(d: 2.8 mm, center: [16 mm, 94 mm]) }
+  cover_holes = cut(p1, depth: 19 mm)
+  sketch p2 on xy(supply_high + 18 mm) { o2 = circle(d: 2.8 mm, center: [121.2 mm, -27 mm]) + circle(d: 2.8 mm, center: [15.7 mm, -27 mm]) }
+  clamp_holes = cut(p2, depth: 18 mm)
+  sketch p3 on xy(21 mm) { o2 = circle(d: 1.7 mm, center: [2 mm, -28 mm]) + circle(d: 1.7 mm, center: [-64 mm, -28 mm]) + circle(d: 1.7 mm, center: [2 mm, 58 mm]) + circle(d: 1.7 mm, center: [-64 mm, 58 mm]) + circle(d: 1.7 mm, center: [-81 mm, -88 mm]) + circle(d: 1.7 mm, center: [-117 mm, -88 mm]) + circle(d: 1.7 mm, center: [-81 mm, -32 mm]) + circle(d: 1.7 mm, center: [-117 mm, -32 mm]) }
+  board_holes = cut(p3, depth: 6.5 mm)
+  foot_holes = hole(floor.bottom, at: [[111 mm, 84 mm], [-111 mm, 84 mm], [111 mm, -84 mm], [-111 mm, -84 mm]], d: 2.8 mm, depth: 7.3 mm)
+  sketch p4 on xz(104.8 mm) { o2 = circle(d: 2.8 mm, center: [95 mm, 58 mm]) + circle(d: 2.8 mm, center: [-89 mm, 58 mm]) }
+  lid_holes_front = cut(p4, depth: 9 mm)
+  frame back_face = place(origin: [0, 104.8 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch p5 on back_face { o2 = circle(d: 2.8 mm, center: [33 mm, -58 mm]) + circle(d: 2.8 mm, center: [-109 mm, -58 mm]) }
+  lid_holes_back = cut(p5, depth: 9 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ft0 = place(origin: [111 mm, -84 mm, 10 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame ft1 = place(origin: [-111 mm, -84 mm, 10 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame ft2 = place(origin: [111 mm, 84 mm, 10 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame ft3 = place(origin: [-111 mm, 84 mm, 10 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame cv0 = place(origin: [121 mm, -94 mm, 68.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame cv1 = place(origin: [16 mm, -94 mm, 68.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame cv2 = place(origin: [121 mm, 94 mm, 68.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame cv3 = place(origin: [16 mm, 94 mm, 68.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame cl0 = place(origin: [121.2 mm, -27 mm, supply_high + 22 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame cl1 = place(origin: [15.7 mm, -27 mm, supply_high + 22 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bd0 = place(origin: [2 mm, -28 mm, 22.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bd1 = place(origin: [-64 mm, -28 mm, 22.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bd2 = place(origin: [2 mm, 58 mm, 22.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bd3 = place(origin: [-64 mm, 58 mm, 22.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bd4 = place(origin: [-81 mm, -88 mm, 22.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bd5 = place(origin: [-117 mm, -88 mm, 22.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bd6 = place(origin: [-81 mm, -32 mm, 22.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bd7 = place(origin: [-117 mm, -32 mm, 22.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame ld0 = place(origin: [95 mm, -107.2 mm, 58 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame ld1 = place(origin: [-89 mm, -107.2 mm, 58 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame ld2 = place(origin: [33 mm, 107.2 mm, 58 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame ld3 = place(origin: [-109 mm, 107.2 mm, 58 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame supply = place(origin: [20 mm, -90 mm, 19 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp = place(origin: [68.5 mm, -27 mm, supply_high + 19 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cover = place(origin: [0 mm, 0 mm, 66 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame drivers = place(origin: [-66 mm, -30 mm, 21 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame servos = place(origin: [-119 mm, -90 mm, 21 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame converter = place(origin: [-97 mm, 18.5 mm, 21 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame inlet = place(origin: [89 mm, 100.8 mm, 36 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame il0 = place(origin: [75.5 mm, 103.3 mm, 56 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame il1 = place(origin: [75.5 mm, 103.3 mm, 16 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame fuse_a = place(origin: [-30 mm, -85 mm, 20.3 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame fuse_b = place(origin: [-30 mm, -68 mm, 20.3 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame lid = place(origin: [0 mm, 0 mm, 80 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(floor.bottom, at: [0, 0])
+  frame ftf0 = place(origin: [111 mm, -84 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ftf1 = place(origin: [-111 mm, -84 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ftf2 = place(origin: [111 mm, 84 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ftf3 = place(origin: [-111 mm, 84 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

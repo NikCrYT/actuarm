@@ -1,0 +1,17 @@
+partdown 3
+part "230 V cover" {
+  material "PETG"
+  color "#e0772f"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Covers the 230 V side even while the lid is off. Needs its own screws undone.
+  sketch plan on xy { o2 = rect(115.2 mm, 195.2 mm, center: [67.0 mm, 0.0 mm], corner: 2 mm) - rect(14 mm, 5.6 mm, center: [95.0 mm, -96.2 mm]) - rect(14 mm, 5.6 mm, center: [33.0 mm, 96.2 mm]) }
+  plate = extrude(plan, 2.5 mm)
+  sketch s on xy { o2 = circle(d: 3.4 mm, center: [121 mm, -94 mm]) + circle(d: 3.4 mm, center: [16 mm, -94 mm]) + circle(d: 3.4 mm, center: [121 mm, 94 mm]) + circle(d: 3.4 mm, center: [16 mm, 94 mm]) }
+  holes = cut(s)
+  sketch m on plate.top { words = text("230 V", height: 16 mm, font: bold, at: [69 mm, 2 mm], align: center) + text("UNPLUG FIRST", height: 8 mm, font: bold, at: [69 mm, -16 mm], align: center) }
+  marking = cut(m, depth: 0.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

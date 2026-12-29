@@ -1,0 +1,13 @@
+partdown 3
+part "Bearing spacer" {
+  material "ASA"
+  color "#c9483b"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Sets the gap between the two bearings' inner rings.
+  sketch r_plan on xy(42 mm) { o2 = circle(d: 23 mm) - circle(d: 20.2 mm) }
+  ring = extrude(r_plan, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

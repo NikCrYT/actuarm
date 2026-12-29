@@ -1,0 +1,13 @@
+partdown 3
+part "Belt teeth" {
+  material "ASA"
+  color "#a8161f"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // A quarter of the pulley ring's belt teeth.
+  sketch t_plan on xy { o2 = (circle(d: 101.35 mm) - spin(circle(d: 1.24 mm, center: [50.52 mm, 0]), count: 160) - circle(d: 93 mm)) & polygon([[0, 0], [80 mm, 0], [80 mm, 80 mm], [0, 80 mm]]) }
+  teeth = extrude(t_plan, 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

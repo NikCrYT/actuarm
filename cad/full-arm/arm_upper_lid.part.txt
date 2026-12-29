@@ -1,0 +1,25 @@
+partdown 3
+part "Upper arm lid" {
+  material "PETG"
+  color "#3f5872"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 2.4 mm in 2..3 mm "Thickness"
+  // Covers the wires.
+  sketch plan on xy { 
+    taper = slot(from: [0, 0], to: [85 mm, 0], width: 108 mm, end_width: 60 mm)
+    o2 = (offset(taper, -2.6 mm) & rect(27.5 mm, 120 mm, center: [63.75 mm, 0])) - rect(20 mm, 11 mm, center: [70 mm, 0])
+   }
+  plate = extrude(plan, thick)
+  // M3 x 10 screws.
+  sketch s_plan on xy { all = repeat(circle(d: 3.4 mm), at: [[53.5 mm, 26 mm], [53.5 mm, -26 mm], [74.5 mm, 26 mm], [74.5 mm, -26 mm]]) }
+  screw_holes = cut(s_plan)
+  rim = chamfer(edges(plate.top, plate.sides), 0.8 mm)
+  frame s0 = place(origin: [53.5000 mm, 26.0000 mm, 2.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame s1 = place(origin: [53.5000 mm, -26.0000 mm, 2.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame s2 = place(origin: [74.5000 mm, 26.0000 mm, 2.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame s3 = place(origin: [74.5000 mm, -26.0000 mm, 2.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

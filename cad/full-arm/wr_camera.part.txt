@@ -1,0 +1,23 @@
+partdown 3
+part "USB camera board" {
+  material "ABS"
+  color "#2c2f33"
+  bought
+  mass 5 g
+  designation "720p USB-C camera board, 30 x 11 mm"
+
+  // From the shop's drawing: 30 x 11 mm. The lens height is a guess.
+  sketch board_plan on xz(-22.8 mm) { o2 = polygon([[71.647 mm, 31.733 mm], [77.957 mm, 40.743 mm], [79.267 mm, 39.826 mm], [72.958 mm, 30.815 mm]]) }
+  board = extrude(board_plan, 30 mm)
+  // USB-C socket.
+  sketch usb_plan on xz(-23.8 mm) { o2 = polygon([[73.532 mm, 31.634 mm], [78.694 mm, 39.007 mm], [81.315 mm, 37.171 mm], [76.153 mm, 29.799 mm]]) }
+  usb = extrude(usb_plan, 9.3 mm)
+  // Lens holder.
+  sketch lens_base_plan on xz(-2.4 mm) { o2 = polygon([[73.532 mm, 31.634 mm], [78.694 mm, 39.007 mm], [82.953 mm, 36.024 mm], [77.791 mm, 28.652 mm]]) }
+  lens_base = extrude(lens_base_plan, 9 mm)
+  frame lens_f = place(origin: [79.963 mm, -2.100 mm, 32.625 mm], z: [0.81915, 0, -0.57358], x: [0, 1, 0])
+  // Wide lens.
+  sketch lens_plan on lens_f { o2 = circle(d: 12 mm) }
+  lens = extrude(lens_plan, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

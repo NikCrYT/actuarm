@@ -1,0 +1,32 @@
+partdown 3
+part "Mains inlet with switch and fuse" {
+  material "ABS"
+  color "#2f3338"
+  bought
+  mass 30 g
+  designation "C14 mains inlet with a screw flange (two holes 40 mm apart), fuse drawer and two-pole switch, 10 A 250 V, 4.8 mm tabs. Not a snap-in one"
+
+  // rough: C14 inlet with a screw flange, 47.2 x 27.5 mm body, two 3.4 mm holes 40 mm apart.
+  sketch f on xy { o2 = rect(50 mm, 30.8 mm, corner: 2.5 mm) }
+  face = extrude(f, 2.5 mm)
+  sketch e on xy { o2 = rect(24 mm, 50 mm, center: [-13.5 mm, 0], corner: 4 mm) }
+  flange = extrude(e, 2.5 mm)
+  sketch eh on xy { o2 = circle(d: 3.4 mm, center: [-13.5 mm, 20 mm]) + circle(d: 3.4 mm, center: [-13.5 mm, -20 mm]) }
+  flange_holes = cut(eh)
+  sketch b on xy(0.1 mm) { o2 = rect(47 mm, 27.3 mm, corner: 1 mm) }
+  shell_body = extrude(b, 19 mm, down: true)
+  sketch s on xy(2.5 mm) { o2 = rect(17 mm, 23 mm, center: [-13.5 mm, 0], corner: 5 mm) }
+  socket = cut(s, depth: 15 mm)
+  sketch p on xy(-12.6 mm) { o2 = rect(2 mm, 4 mm, center: [-13.5 mm, 0]) + rect(2 mm, 4 mm, center: [-17 mm, 7 mm]) + rect(2 mm, 4 mm, center: [-17 mm, -7 mm]) }
+  pins = extrude(p, 12 mm)
+  color pins "#c9a24a"
+  sketch r on xy(2.4 mm) { o2 = rect(13 mm, 19 mm, center: [15 mm, 0], corner: 1 mm) }
+  rocker = extrude(r, 3 mm)
+  color rocker "#c9483b"
+  sketch g on xy(2.5 mm) { o2 = rect(8 mm, 21 mm, center: [1.5 mm, 0]) - rect(7 mm, 20 mm, center: [1.5 mm, 0]) }
+  fuse_drawer = cut(g, depth: 0.5 mm)
+  sketch q on xy(-18.8 mm) { o2 = rect(0.8 mm, 4.8 mm, center: [-13.5 mm, 0]) + rect(0.8 mm, 4.8 mm, center: [-19 mm, 7 mm]) + rect(0.8 mm, 4.8 mm, center: [-19 mm, -7 mm]) + rect(0.8 mm, 4.8 mm, center: [12 mm, 6 mm]) + rect(0.8 mm, 4.8 mm, center: [12 mm, -6 mm]) + rect(0.8 mm, 4.8 mm, center: [18 mm, 6 mm]) + rect(0.8 mm, 4.8 mm, center: [18 mm, -6 mm]) }
+  tabs = extrude(q, 8 mm, down: true)
+  color tabs "#c5c9ce"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

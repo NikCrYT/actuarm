@@ -1,0 +1,17 @@
+partdown 3
+part "60 mm NEMA17 motor" {
+  material "1018 steel"
+  color "#5b6168"
+  bought
+  mass 480 g
+  designation "NEMA17 stepper, 60 mm body, 5 mm D shaft"
+
+  // rough: body and boss only; check your motor's label and length.
+  sketch body_plan on xy { o2 = rect(42.3 mm, 42.3 mm, corner: 4 mm) }
+  body = extrude(body_plan, 60 mm, down: true)
+  sketch boss_plan on xy { o2 = circle(d: 22 mm) }
+  boss = extrude(boss_plan, 2 mm)
+  bore = hole(boss.top, at: [0, 0], d: 6 mm, depth: 20 mm)
+  tapped = hole(body.top, at: [[15.5 mm, 15.5 mm], [-15.5 mm, 15.5 mm], [-15.5 mm, -15.5 mm], [15.5 mm, -15.5 mm]], d: 3.1 mm, depth: 4.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

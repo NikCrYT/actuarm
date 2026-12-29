@@ -1,0 +1,70 @@
+partdown 3
+part "Driver board" {
+  material "ABS"
+  color "#2e7d5b"
+  bought
+  mass 75 g
+  designation "Prototype board 70 x 90 mm with ESP32, three TMC2209, sockets and three 100 uF 35 V capacitors"
+
+  // rough: ESP32 and three TMC2209 modules in sockets on the 70 x 90 mm prototype board.
+  sketch pcb_p on xy(0 mm) { o2 = rect(70 mm, 90 mm, center: [35.0 mm, 45.0 mm]) }
+  pcb = extrude(pcb_p, 1.6 mm)
+  sketch h on xy { o2 = repeat(circle(d: 2.2 mm), at: [[2 mm, 2 mm], [68 mm, 2 mm], [2 mm, 88 mm], [68 mm, 88 mm]]) }
+  holes = cut(h)
+  sketch esp_sock_p on xy(1.5 mm) { o2 = rect(2.5 mm, 36 mm, center: [22.25 mm, 60.0 mm]) }
+  esp_sock = extrude(esp_sock_p, 8.5 mm)
+  sketch esp_sock2_p on xy(1.5 mm) { o2 = rect(2.5 mm, 36 mm, center: [47.75 mm, 60.0 mm]) }
+  esp_sock2 = extrude(esp_sock2_p, 8.5 mm)
+  color esp_sock "#24282d"
+  color esp_sock2 "#24282d"
+  sketch esp_p on xy(9.9 mm) { o2 = rect(28 mm, 52 mm, center: [35.0 mm, 62.0 mm], corner: 2 mm) }
+  esp = extrude(esp_p, 1.6 mm)
+  color esp "#24282d"
+  sketch radio_p on xy(11.4 mm) { o2 = rect(18 mm, 22 mm, center: [35.0 mm, 49.0 mm]) }
+  radio = extrude(radio_p, 3.0 mm)
+  color radio "#c5c9ce"
+  sketch usb_p on xy(11.4 mm) { o2 = rect(9.0 mm, 8 mm, center: [35.0 mm, 86.0 mm], corner: 1 mm) }
+  usb = extrude(usb_p, 3.2 mm)
+  color usb "#c5c9ce"
+  sketch sk00_p on xy(1.5 mm) { o2 = rect(2.5 mm, 20.5 mm, center: [8.25 mm, 20.25 mm]) }
+  sk00 = extrude(sk00_p, 8.5 mm)
+  color sk00 "#24282d"
+  sketch sk01_p on xy(1.5 mm) { o2 = rect(2.5 mm, 20.5 mm, center: [20.85 mm, 20.25 mm]) }
+  sk01 = extrude(sk01_p, 8.5 mm)
+  color sk01 "#24282d"
+  sketch sk10_p on xy(1.5 mm) { o2 = rect(2.5 mm, 20.5 mm, center: [29.25 mm, 20.25 mm]) }
+  sk10 = extrude(sk10_p, 8.5 mm)
+  color sk10 "#24282d"
+  sketch sk11_p on xy(1.5 mm) { o2 = rect(2.5 mm, 20.5 mm, center: [41.85 mm, 20.25 mm]) }
+  sk11 = extrude(sk11_p, 8.5 mm)
+  color sk11 "#24282d"
+  sketch sk20_p on xy(1.5 mm) { o2 = rect(2.5 mm, 20.5 mm, center: [50.25 mm, 20.25 mm]) }
+  sk20 = extrude(sk20_p, 8.5 mm)
+  color sk20 "#24282d"
+  sketch sk21_p on xy(1.5 mm) { o2 = rect(2.5 mm, 20.5 mm, center: [62.85 mm, 20.25 mm]) }
+  sk21 = extrude(sk21_p, 8.5 mm)
+  color sk21 "#24282d"
+  sketch tmc0_p on xy(9.9 mm) { o2 = rect(15.1 mm, 20.5 mm, center: [14.55 mm, 20.25 mm]) }
+  tmc0 = extrude(tmc0_p, 1.6 mm)
+  color tmc0 "#3f5872"
+  sketch sink0_p on xy(11.4 mm) { o2 = rect(9 mm, 9.0 mm, center: [14.5 mm, 20.0 mm]) }
+  sink0 = extrude(sink0_p, 10.6 mm)
+  color sink0 "#c5c9ce"
+  sketch tmc1_p on xy(9.9 mm) { o2 = rect(15.1 mm, 20.5 mm, center: [35.55 mm, 20.25 mm]) }
+  tmc1 = extrude(tmc1_p, 1.6 mm)
+  color tmc1 "#3f5872"
+  sketch sink1_p on xy(11.4 mm) { o2 = rect(9 mm, 9.0 mm, center: [35.5 mm, 20.0 mm]) }
+  sink1 = extrude(sink1_p, 10.6 mm)
+  color sink1 "#c5c9ce"
+  sketch tmc2_p on xy(9.9 mm) { o2 = rect(15.1 mm, 20.5 mm, center: [56.55 mm, 20.25 mm]) }
+  tmc2 = extrude(tmc2_p, 1.6 mm)
+  color tmc2 "#3f5872"
+  sketch sink2_p on xy(11.4 mm) { o2 = rect(9 mm, 9.0 mm, center: [56.5 mm, 20.0 mm]) }
+  sink2 = extrude(sink2_p, 10.6 mm)
+  color sink2 "#c5c9ce"
+  sketch caps_p on xy(1.5 mm) { o2 = repeat(circle(d: 8 mm), at: [[4 mm, 24 mm], [66.2 mm, 33 mm], [56 mm, 38 mm]]) }
+  caps = extrude(caps_p, 11.5 mm)
+  color caps "#5b3f72"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

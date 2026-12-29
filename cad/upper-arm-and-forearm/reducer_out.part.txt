@@ -1,0 +1,24 @@
+partdown 3
+part "Reducer, turning half" {
+  material "ASA"
+  color "#e0772f"
+  bought
+  mass 195 g
+  designation "Part of the reducer"
+
+  // rough: outside shape only. The full reducer is its own design.
+  sketch half on xz { h = polygon([[33 mm, 9.5 mm], [50 mm, 9.5 mm], [50 mm, 37 mm], [49 mm, 38 mm], [38 mm, 38 mm], [22 mm, 50 mm], [22 mm, 54 mm], [16 mm, 54 mm], [16 mm, 35 mm], [33 mm, 35 mm]]) }
+  body = revolve(half, axis: y)
+  sketch a_plan on xy(38 mm) { all = repeat(circle(d: 4.4 mm), at: [[35.5733 mm, 28.3688 mm], [-6.7814 mm, 44.9918 mm], [-42.3548 mm, 16.6230 mm], [-35.5733 mm, -28.3688 mm], [6.7814 mm, -44.9918 mm], [42.3548 mm, -16.6230 mm]]) }
+  arm_holes = cut(a_plan, depth: 26 mm)
+  sketch an_plan on xy(28.4 mm) { all = repeat(ngon(6, across: 7.2 mm), at: [[35.5733 mm, 28.3688 mm], [-6.7814 mm, 44.9918 mm], [-42.3548 mm, 16.6230 mm], [-35.5733 mm, -28.3688 mm], [6.7814 mm, -44.9918 mm], [42.3548 mm, -16.6230 mm]]) }
+  nut_room = cut(an_plan, depth: 3.4 mm)
+  frame face = place(origin: [0, 0, 38 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nt0 = place(origin: [35.5733 mm, 28.3688 mm, 25.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nt1 = place(origin: [-6.7814 mm, 44.9918 mm, 25.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nt2 = place(origin: [-42.3548 mm, 16.6230 mm, 25.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nt3 = place(origin: [-35.5733 mm, -28.3688 mm, 25.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nt4 = place(origin: [6.7814 mm, -44.9918 mm, 25.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nt5 = place(origin: [42.3548 mm, -16.6230 mm, 25.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

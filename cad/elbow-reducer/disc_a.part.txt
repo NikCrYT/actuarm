@@ -1,0 +1,24 @@
+partdown 3
+part "Cycloidal disc A" {
+  material "ASA"
+  color "#d9d4c7"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param gap = 0.15 mm in 0.05..0.3 mm "Gap to the pins"
+  param bore_d = 32.15 mm in 31.9..32.5 mm "Bearing bore"
+  let off = 0.9 mm
+  let rr = 2.5 mm + gap
+  // 29 lobes against 30 pins gives 30:1 at the ring. The two discs sit half a turn apart.
+  // why: the six holes sit on the motor plate's own pin circle, and are wider than the pins by twice the 0.9 mm offset, plus play.
+  sketch plan on xy(9.4 mm) {
+    lobes = turn(spline(plot(t, from: 0, to: 0.995689655, count: 232, at: [40 mm * cos(360 deg * t) - rr * cos(360 deg * t + atan2(sin(-10440 deg * t), 40 mm / (off * 30) - cos(-10440 deg * t))) - off * cos(10800 deg * t), -40 mm * sin(360 deg * t) + rr * sin(360 deg * t + atan2(sin(-10440 deg * t), 40 mm / (off * 30) - cos(-10440 deg * t))) + off * sin(10800 deg * t)])), 0 deg)
+    profile = lobes - circle(d: bore_d) - repeat(circle(d: 10.9 mm + 2 * gap), at: [[27.0000 mm, 0.0000 mm], [13.5000 mm, 23.3827 mm], [-13.5000 mm, 23.3827 mm], [-27.0000 mm, 0.0000 mm], [-13.5000 mm, -23.3827 mm], [13.5000 mm, -23.3827 mm]])
+  }
+  disc = extrude(plan, 7.6 mm)
+  // why: the discs only mesh one way round, so all three dots must line up.
+  dot = hole(disc.top, at: [24 mm * cos(30 deg), 24 mm * sin(30 deg)], d: 3 mm, depth: 0.8 mm)
+  frame c = place(origin: [0, 0, 10 mm], z: [0, 0, 1])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

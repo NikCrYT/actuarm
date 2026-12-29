@@ -1,0 +1,26 @@
+partdown 3
+part "Double eccentric" {
+  material "ASA"
+  color "#c9483b"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param journal_d = 19.8 mm in 19.6..20.1 mm "Bearing journal"
+  param bore_d = 5.15 mm in 5..5.4 mm "Shaft bore"
+  // Journal for disc A's bearing, 1.2 mm off centre.
+  sketch a_plan on xy(10 mm) { o2 = circle(d: journal_d, center: [1.2 mm, 0]) }
+  journal_a = extrude(a_plan, 7.2 mm)
+  // Shoulder that keeps the two bearings 0.5 mm apart.
+  sketch s_plan on xy(17 mm) { o2 = circle(d: 22.5 mm, center: [1.2 mm, 0]) + circle(d: 22.5 mm, center: [-1.2 mm, 0]) }
+  shoulder = extrude(s_plan, 0.5 mm)
+  // Journal for disc B's bearing, on the opposite side.
+  sketch b_plan on xy(17.3 mm) { o2 = circle(d: journal_d, center: [-1.2 mm, 0]) }
+  journal_b = extrude(b_plan, 7.2 mm)
+  // why: one piece, so both offsets stay exactly opposite. The flat matches the motor shaft.
+  sketch bore_plan on xy(24.5 mm) { d = circle(d: bore_d) - rect(4 mm, 8 mm, center: [4.1 mm, 0]) }
+  bore = cut(bore_plan)
+  frame ja = place(origin: [1.2 mm, 0, 10 mm], z: [0, 0, 1])
+  frame jb = place(origin: [-1.2 mm, 0, 17.5 mm], z: [0, 0, 1])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 10 mm], z: [0, 0, -1])
+}

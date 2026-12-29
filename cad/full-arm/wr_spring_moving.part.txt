@@ -1,0 +1,16 @@
+partdown 3
+part "Closing spring, other end" {
+  material "Steel 4.8" (density: 7850 kg/m3, modulus: 200 GPa, yield: 320 MPa, ultimate: 420 MPa)
+  color "#b9bfc6"
+  bought
+  mass 4 g
+  designation "Other half of the closing spring"
+
+  // The other half of the same spring. It slides in the first so that the drawing can stretch.
+  sketch coils_plan on xz(-48.6 mm) { o2 = circle(d: 8.8 mm) }
+  coils = extrude(coils_plan, 44.1 mm)
+  // End loop.
+  sketch loop_plan on yz(-0.6 mm) { o2 = circle(d: 9 mm, center: [0.3 mm, 0]) - circle(d: 6.6 mm, center: [0.3 mm, 0]) }
+  loop = extrude(loop_plan, 1.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

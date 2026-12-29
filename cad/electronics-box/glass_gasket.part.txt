@@ -1,0 +1,13 @@
+partdown 3
+part "Glass gasket" {
+  material "TPU 95A" (density: 1210 kg/m3, modulus: 0.03 GPa, yield: 20 MPa, ultimate: 30 MPa)
+  color "#6fa68f"
+  made by print(walls: 3, infill: 100)
+
+  param picture_shift = 0 mm in -3..3 mm "Same as the housing"
+  // Squeezed between the housing's frame and the rim of the display's glass.
+  sketch plan on xy { o2 = rect(85.2 mm, 55.8 mm, corner: 0.5 mm) - rect(77 mm, 51.6 mm, center: [picture_shift, 0], corner: 2 mm) }
+  ring = extrude(plan, 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

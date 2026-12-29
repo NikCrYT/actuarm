@@ -1,0 +1,17 @@
+partdown 3
+part "Display tray" {
+  material "TPU 95A" (density: 1210 kg/m3, modulus: 0.03 GPa, yield: 20 MPa, ultimate: 30 MPa)
+  color "#6fa68f"
+  made by print(walls: 3, infill: 100)
+
+  // A soft floor under the whole display. Its rim is squeezed between the housing and the lid, and the collar keeps water out of the wire opening.
+  sketch plan on xy { o2 = rect(120 mm, 66 mm, center: [0, 33 mm]) - rect(17 mm, 39 mm, center: [39 mm, 40 mm], corner: 3.5 mm) }
+  ring = extrude(plan, 1 mm)
+  sketch collar_plan on xy(0.5 mm) { o2 = rect(20.2 mm, 42.2 mm, center: [39 mm, 40 mm], corner: 5.1 mm) - rect(17 mm, 39 mm, center: [39 mm, 40 mm], corner: 3.5 mm) }
+  collar = extrude(collar_plan, 9.5 mm)
+  sketch s on xy { o2 = repeat(circle(d: 3.4 mm), at: [[-53.2 mm, 7 mm], [53.2 mm, 7 mm], [-53.2 mm, 59 mm], [53.2 mm, 59 mm]]) }
+  holes = cut(s)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

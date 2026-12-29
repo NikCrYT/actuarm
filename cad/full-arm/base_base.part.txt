@@ -1,0 +1,56 @@
+partdown 3
+part "Base plate" {
+  material "PETG"
+  color "#3f5872"
+  made by print(walls: 6, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 8 mm in 8..8 mm "Thickness"
+  // Screws flat to the table. The motor end sticks out to the side, so the stop can face the wall.
+  sketch plan on xy { o2 = rect(140 mm, 200 mm, center: [0, 30 mm], corner: 14 mm) }
+  plate = extrude(plan, thick)
+  rim = chamfer(edges(plate.top, plate.sides), 1.5 mm)
+  // Six wood screws into the table, heads sunk.
+  table_screws = hole(plate.top, at: [[56.000 mm, -58.000 mm], [-56.000 mm, -58.000 mm], [62.000 mm, 58.000 mm], [-62.000 mm, 58.000 mm], [60.000 mm, 120.000 mm], [-60.000 mm, 120.000 mm]], d: 4.5 mm, countersink_d: 9.5 mm)
+  // why: this keeps the arm from winding its wires up. The ring's peg hits it about 167 degrees either way.
+  sketch st_plan on xy(7.5 mm) { o2 = rect(14 mm, 10 mm, center: [-47 mm, 0], corner: 2 mm) }
+  stop = extrude(st_plan, 5.5 mm)
+  // Wires come down the middle and leave on the side away from the motor.
+  sketch w_plan on xy { o2 = slot(from: [0, 0], to: [0, -26 mm], width: 14 mm) }
+  wire_slot = cut(w_plan)
+  // why: a roof stays over the wires here, because the turning peg passes above.
+  sketch w2_plan on plate.bottom { o2 = rect(14 mm, 60 mm, center: [0, 50 mm]) }
+  wire_tunnel = cut(w2_plan, depth: 6.4 mm)
+  // A cable tie goes through these and under the wires, in a groove so the base still sits flat.
+  sketch ct_plan on xy { all = rect(2.4 mm, 5 mm, center: [10 mm, -62 mm]) + rect(2.4 mm, 5 mm, center: [-10 mm, -62 mm]) }
+  tie_slots = cut(ct_plan)
+  sketch cg_plan on plate.bottom { o2 = rect(22.4 mm, 5 mm, center: [0, 62 mm]) }
+  tie_groove = cut(cg_plan, depth: 2 mm)
+  // M3 x 16 screws hold the hub from below.
+  sketch h_plan on xy { all = repeat(circle(d: 3.4 mm), at: [[26.7925 mm, 11.0978 mm], [11.0978 mm, 26.7925 mm], [-11.0978 mm, 26.7925 mm], [-26.7925 mm, 11.0978 mm], [-26.7925 mm, -11.0978 mm], [-11.0978 mm, -26.7925 mm], [11.0978 mm, -26.7925 mm], [26.7925 mm, -11.0978 mm]]) }
+  hub_screws = cut(h_plan)
+  sketch hh_plan on xy(3.4 mm) { all = repeat(circle(d: 6.3 mm), at: [[26.7925 mm, 11.0978 mm], [11.0978 mm, 26.7925 mm], [-11.0978 mm, 26.7925 mm], [-26.7925 mm, 11.0978 mm], [-26.7925 mm, -11.0978 mm], [-11.0978 mm, -26.7925 mm], [11.0978 mm, -26.7925 mm], [26.7925 mm, -11.0978 mm]]) }
+  hub_heads = cut(hh_plan, depth: 5 mm)
+  // M4 x 30 screws hold the motor bridge from below.
+  sketch b_plan on xy { all = repeat(circle(d: 4.4 mm), at: [[31.500 mm, 116.883 mm], [31.500 mm, 82.883 mm], [-31.500 mm, 116.883 mm], [-31.500 mm, 82.883 mm]]) }
+  bridge_screws = cut(b_plan)
+  sketch bh_plan on xy(4.3 mm) { all = repeat(circle(d: 8 mm), at: [[31.500 mm, 116.883 mm], [31.500 mm, 82.883 mm], [-31.500 mm, 116.883 mm], [-31.500 mm, 82.883 mm]]) }
+  bridge_heads = cut(bh_plan, depth: 6 mm)
+  // rough: a small lever switch, 20 x 10 x 6.4 mm, with 2.2 mm holes 9.5 mm apart. Check yours. It drops onto two pegs and is glued.
+  sketch s_plan on xy(7.5 mm) { all = repeat(circle(d: 2 mm), at: [[-53.85 mm, -21.11 mm], [-56.35 mm, -11.95 mm]]) }
+  switch_pegs = extrude(s_plan, 6 mm)
+  frame hs0 = place(origin: [26.7925 mm, 11.0978 mm, 3.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hs1 = place(origin: [11.0978 mm, 26.7925 mm, 3.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hs2 = place(origin: [-11.0978 mm, 26.7925 mm, 3.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hs3 = place(origin: [-26.7925 mm, 11.0978 mm, 3.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hs4 = place(origin: [-26.7925 mm, -11.0978 mm, 3.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hs5 = place(origin: [-11.0978 mm, -26.7925 mm, 3.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hs6 = place(origin: [11.0978 mm, -26.7925 mm, 3.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hs7 = place(origin: [26.7925 mm, -11.0978 mm, 3.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bs0 = place(origin: [31.500 mm, 116.883 mm, 4.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bs1 = place(origin: [31.500 mm, 82.883 mm, 4.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bs2 = place(origin: [-31.500 mm, 116.883 mm, 4.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bs3 = place(origin: [-31.500 mm, 82.883 mm, 4.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

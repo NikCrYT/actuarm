@@ -1,0 +1,28 @@
+partdown 3
+part "Camera mount" {
+  material "PETG"
+  color "#3f5872"
+  made by print(walls: 4, infill: 40, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+
+  // rough: the 30 x 11 mm camera board slides in from the side. It looks 35 degrees down, at the fingertips.
+  sketch tray_plan on xz(-24 mm) { o2 = polygon([[68.411 mm, 30.947 mm], [77.589 mm, 44.053 mm], [82.176 mm, 40.841 mm], [80.226 mm, 38.056 mm], [79.161 mm, 38.802 mm], [79.820 mm, 39.744 mm], [77.936 mm, 41.063 mm], [71.340 mm, 31.643 mm], [73.224 mm, 30.323 mm], [73.884 mm, 31.266 mm], [74.949 mm, 30.520 mm], [72.999 mm, 27.735 mm]]) }
+  tray = extrude(tray_plan, 31.5 mm)
+  // Stops the board at the lens end.
+  sketch stop_plan on xz(7.4 mm) { o2 = polygon([[77.589 mm, 44.053 mm], [82.176 mm, 40.841 mm], [72.999 mm, 27.735 mm], [68.411 mm, 30.947 mm]]) }
+  stop = extrude(stop_plan, 1.8 mm)
+  // why: the camera stands above and behind the fingers, so a tall mug can't hit it.
+  sketch left_leg_plan on xz(9 mm) { o2 = polygon([[68.575 mm, 30.832 mm], [69.751 mm, 32.511 mm], [74.174 mm, 29.414 mm], [84.400 mm, 23.600 mm], [84.400 mm, 20.000 mm], [81.800 mm, 20.000 mm], [81.800 mm, 20.800 mm], [78.000 mm, 21.500 mm]]) }
+  left_leg = extrude(left_leg_plan, 9.5 mm)
+  // Second leg. The lens looks out between the two.
+  sketch right_leg_plan on xz(-35 mm) { o2 = polygon([[68.575 mm, 30.832 mm], [69.751 mm, 32.511 mm], [74.174 mm, 29.414 mm], [84.400 mm, 23.600 mm], [84.400 mm, 20.000 mm], [81.800 mm, 20.000 mm], [81.800 mm, 20.800 mm], [78.000 mm, 21.500 mm]]) }
+  right_leg = extrude(right_leg_plan, 28 mm)
+  // Feet for two M3 x 8 screws.
+  sketch feet_plan on yz(81.8 mm) { o2 = rect(9.5 mm, 12.2 mm, center: [-13.75 mm, 16.9 mm], corner: 2 mm) + rect(28 mm, 12.2 mm, center: [21 mm, 16.9 mm], corner: 2 mm) }
+  feet = extrude(feet_plan, 2.6 mm)
+  // M3 x 8 screws.
+  sketch screws_plan on yz(85 mm) { all = repeat(circle(d: 3.4 mm), at: [[-13.600 mm, 15.500 mm], [30.000 mm, 15.500 mm]]) }
+  screws = cut(screws_plan, depth: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(left_leg.end, at: [0, 0])
+}

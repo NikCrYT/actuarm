@@ -1,0 +1,15 @@
+partdown 3
+part "End cap" {
+  material "ASA"
+  color "#e8b323"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Presses on the outer bearing's inner ring only, and keeps the cover on.
+  sketch c_plan on xy(54 mm) { o2 = circle(d: 24 mm) }
+  cap = extrude(c_plan, 5.5 mm)
+  screws = hole(cap.top, at: [[6.0000 mm, 0.0000 mm], [0.0000 mm, 6.0000 mm], [-6.0000 mm, 0.0000 mm], [-0.0000 mm, -6.0000 mm]], d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: 3.3 mm)
+  frame seats = spin(place(origin: [6 mm, 0, 56.2 mm], z: [0, 0, -1], x: [1, 0, 0]), count: 4, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(cap.bottom, at: [0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Thrust washer" {
+  material "ASA"
+  color "#c9483b"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Keeps the eccentric's bearing off the motor plate.
+  sketch w_plan on xy(9.1 mm) { o2 = circle(d: 21 mm) - circle(d: 6 mm) }
+  ring = extrude(w_plan, 0.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

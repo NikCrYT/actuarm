@@ -1,0 +1,12 @@
+partdown 3
+part "M4 washer" {
+  material "Steel 4.8" (density: 7850 kg/m3, modulus: 200 GPa, yield: 320 MPa, ultimate: 420 MPa)
+  color "#8d949c"
+  bought
+  designation "M4 washer"
+
+  // Plain washer.
+  sketch n_plan on xy { o2 = circle(d: 9 mm) - circle(d: 4.3 mm) }
+  washer = extrude(n_plan, 0.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

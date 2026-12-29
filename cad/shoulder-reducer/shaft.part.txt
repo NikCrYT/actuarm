@@ -1,0 +1,12 @@
+partdown 3
+part "Motor shaft" {
+  material "1018 steel"
+  color "#c5c9ce"
+  bought
+  designation ""
+
+  // rough: 24 mm long with a 0.5 mm flat, the usual size; measure yours.
+  sketch s_plan on xy(-15 mm) { o2 = circle(d: 5 mm) - rect(4 mm, 8 mm, center: [4 mm, 0]) }
+  shaft = extrude(s_plan, 39 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

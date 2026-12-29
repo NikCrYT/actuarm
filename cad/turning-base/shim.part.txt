@@ -1,0 +1,14 @@
+partdown 3
+part "Shim" {
+  material "ASA"
+  color "#c9483b"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param t = 0.4 mm in 0.2..0.8 mm "Thickness"
+  // why: sets how tightly the ring grips the rollers. Thinner is tighter.
+  sketch p on xy(36.5 mm) { o2 = circle(d: 139 mm) - circle(d: 94 mm) - repeat(circle(d: 5 mm), at: [[57.6000 mm, 0.0000 mm], [40.7294 mm, 40.7294 mm], [0.0000 mm, 57.6000 mm], [-40.7294 mm, 40.7294 mm], [-57.6000 mm, 0.0000 mm], [-48.8476 mm, -30.5233 mm], [48.8476 mm, -30.5233 mm], [53.2155 mm, 22.0426 mm], [22.0426 mm, 53.2155 mm], [-22.0426 mm, 53.2155 mm], [-53.2155 mm, 22.0426 mm], [-37.0246 mm, -44.1242 mm], [-19.7004 mm, -54.1263 mm], [-0.0000 mm, -57.6000 mm], [19.7004 mm, -54.1263 mm], [37.0246 mm, -44.1242 mm]]) }
+  ring = extrude(p, t)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

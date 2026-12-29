@@ -1,0 +1,18 @@
+partdown 3
+part "42BYGH001 motor" {
+  material "Steel 4.8" (density: 7850 kg/m3, modulus: 200 GPa, yield: 320 MPa, ultimate: 420 MPa)
+  color "#5b6168"
+  bought
+  designation "42BYGH001 stepper, 34 mm body"
+  mass 200 g
+
+  // rough: check your motor's label and length.
+  sketch body_plan on xy { o2 = rect(42.3 mm, 42.3 mm, corner: 4 mm) }
+  body = extrude(body_plan, 34 mm, down: true)
+  sketch boss_plan on xy { o2 = circle(d: 22 mm) }
+  boss = extrude(boss_plan, 2 mm)
+  sketch sh_plan on xy { o2 = circle(d: 5 mm) }
+  shaft = extrude(sh_plan, 24 mm)
+  tapped = hole(body.top, at: [[15.5 mm, 15.5 mm], [-15.5 mm, 15.5 mm], [-15.5 mm, -15.5 mm], [15.5 mm, -15.5 mm]], d: 3.1 mm, depth: 4.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

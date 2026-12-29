@@ -1,0 +1,62 @@
+partdown 3
+part "Lid" {
+  material "PETG"
+  color "#e8b323"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param top = 3 mm in 3..4 mm "Top thickness"
+  // why: a deep cap with one opening for the stop button and one under the display. Spills run down the skirt and drip off clear of the walls.
+  sketch top_plan on xy { o2 = rect(268.4 mm, 214.4 mm, center: [0.0 mm, 0.0 mm], corner: 9 mm) }
+  plate = extrude(top_plan, top)
+  sketch skirt_plan on xy(0.1 mm) { o2 = rect(268.4 mm, 214.4 mm, center: [0.0 mm, 0.0 mm], corner: 9 mm) - rect(263.6 mm, 209.6 mm, center: [0.0 mm, 0.0 mm], corner: 6.6 mm) }
+  skirt = extrude(skirt_plan, 31.1 mm, down: true)
+  // Thicker round the emergency stop, so a hard slap doesn't crack it.
+  sketch ring_plan on xy(0.1 mm) { o2 = rect(85 mm, 71.5 mm, center: [-37.5 mm, -61.75 mm]) }
+  stop_ring = extrude(ring_plan, 2.1 mm, down: true)
+  // Ribs carry a push on the button to the walls.
+  sketch ribs_plan on xy(0.1 mm) { o2 = rect(133.5 mm, 3 mm, center: [-57.75 mm, -30.5 mm]) + rect(133.5 mm, 3 mm, center: [-57.75 mm, -81.5 mm]) + rect(3 mm, 119.5 mm, center: [-7.5 mm, -37.75 mm]) + rect(3 mm, 119.5 mm, center: [-62.5 mm, -37.75 mm]) }
+  ribs = extrude(ribs_plan, 12.1 mm, down: true)
+  // Rib ends taper, so they don't peel off the plate.
+  sketch end_front on yz(-85 mm) { o2 = polygon([[-98 mm, -4 mm], [-89 mm, -13 mm], [-98 mm, -13 mm]]) }
+  taper_front = cut(end_front, depth: 90 mm, from: -90 mm)
+  sketch end_right on xz(93 mm) { o2 = polygon([[-125 mm, -1.5 mm], [-113 mm, -13 mm], [-125 mm, -13 mm]]) }
+  taper_right = cut(end_right, depth: 80 mm)
+  sketch end_back on yz(-85 mm) { o2 = polygon([[23 mm, -2 mm], [0 mm, -13 mm], [23 mm, -13 mm]]) }
+  taper_back = cut(end_back, depth: 90 mm, from: -90 mm)
+  // why: this rib rests on the 230 V cover above the dividing wall, so a slap on the button goes down into the wall.
+  sketch rest_plan on xy(0.1 mm) { o2 = rect(5 mm, 176 mm, center: [10.5 mm, 0.0 mm]) }
+  rest = extrude(rest_plan, 11.4 mm, down: true)
+  rim = chamfer(edges(plate.top, plate.sides), 1.6 mm)
+  sketch stop_plan on xy(10 mm) { o2 = circle(d: 23 mm, center: [-35 mm, -56 mm]) }
+  stop_hole = cut(stop_plan, depth: 30 mm)
+  // The display's wires pass here, inside the raised collar of the TPU tray.
+  sketch wire_plan on xy(10 mm) { o2 = rect(18 mm, 40 mm, center: [-19 mm, 66 mm], corner: 4 mm) + circle(d: 3.4 mm, center: [-4.8 mm, 33 mm]) + circle(d: 3.4 mm, center: [-4.8 mm, 85 mm]) + circle(d: 3.4 mm, center: [-111.2 mm, 33 mm]) + circle(d: 3.4 mm, center: [-111.2 mm, 85 mm]) }
+  display_opening = cut(wire_plan, depth: 30 mm)
+  sketch s1 on xz(107.2 mm) { o2 = circle(d: 3.4 mm, center: [95 mm, -22 mm]) + circle(d: 3.4 mm, center: [-89 mm, -22 mm]) }
+  screws_front = cut(s1, depth: 5 mm)
+  frame back_face = place(origin: [0, 107.2 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch s2 on back_face { o2 = circle(d: 3.4 mm, center: [33 mm, 22 mm]) + circle(d: 3.4 mm, center: [-109 mm, 22 mm]) }
+  screws_back = cut(s2, depth: 5 mm)
+  sketch mark on plate.top { words = text("PRESS TO STOP", height: 7 mm, font: bold, at: [-35 mm, -20 mm], align: center) }
+  marking = cut(mark, depth: 0.6 mm)
+  // Room for the plug and the inlet's upper screw.
+  sketch notch_plan on xz(-104.3 mm) { o2 = rect(34 mm, 30 mm, center: [75.5 mm, -33 mm], corner: 2 mm) }
+  plug_notch = cut(notch_plan, depth: 6 mm)
+  // why: a gutter round the back corner, in one piece with the lid. It catches what runs off above the mains inlet and lets it out past both ends. It roofs the plug, and it prints open side down with no supports.
+  sketch gutter_plan on xy(-9 mm) { o2 = rect(301.2 mm, 247.2 mm, center: [0, 0], corner: 25.4 mm) - rect(266.4 mm, 212.4 mm, center: [0, 0], corner: 8 mm) - rect(194 mm, 260 mm, center: [-73 mm, 0]) - rect(320 mm, 180 mm, center: [0, -40 mm]) }
+  gutter_floor = extrude(gutter_plan, 2.4 mm, down: true)
+  sketch lip_plan on xy(3 mm) { o2 = rect(301.2 mm, 247.2 mm, center: [0, 0], corner: 25.4 mm) - rect(296.4 mm, 242.4 mm, center: [0, 0], corner: 23 mm) - rect(194 mm, 260 mm, center: [-73 mm, 0]) - rect(320 mm, 180 mm, center: [0, -40 mm]) }
+  gutter_lip = extrude(lip_plan, 17 mm, down: true)
+  // Drip ribs under both open ends, so water falls there and doesn't creep back to the inlet.
+  sketch drip_plan on xy(-11.3 mm) { o2 = rect(2.4 mm, 13.4 mm, center: [26.4 mm, 115.4 mm]) + rect(13.4 mm, 2.4 mm, center: [142.4 mm, 52.4 mm]) }
+  drips = extrude(drip_plan, 2.7 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stop = place(origin: [-35 mm, -56 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame gasket = place(origin: [-58 mm, 26 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ps0 = place(origin: [-4.8 mm, 33 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ps1 = place(origin: [-4.8 mm, 85 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ps2 = place(origin: [-111.2 mm, 33 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ps3 = place(origin: [-111.2 mm, 85 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

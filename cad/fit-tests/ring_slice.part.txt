@@ -1,0 +1,46 @@
+partdown 3
+part "Elbow ring slice" {
+  material "ASA"
+  color "#a8161f"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // A thin slice of the elbow's turning ring, with its 30 pins. Its outside should measure 100.0 mm.
+  sketch plan on xy {
+    p0 = circle(d: 5 mm, center: [40.0000 mm, 0.0000 mm])
+    p1 = circle(d: 5 mm, center: [39.1259 mm, 8.3165 mm])
+    p2 = circle(d: 5 mm, center: [36.5418 mm, 16.2695 mm])
+    p3 = circle(d: 5 mm, center: [32.3607 mm, 23.5114 mm])
+    p4 = circle(d: 5 mm, center: [26.7652 mm, 29.7258 mm])
+    p5 = circle(d: 5 mm, center: [20.0000 mm, 34.6410 mm])
+    p6 = circle(d: 5 mm, center: [12.3607 mm, 38.0423 mm])
+    p7 = circle(d: 5 mm, center: [4.1811 mm, 39.7809 mm])
+    p8 = circle(d: 5 mm, center: [-4.1811 mm, 39.7809 mm])
+    p9 = circle(d: 5 mm, center: [-12.3607 mm, 38.0423 mm])
+    p10 = circle(d: 5 mm, center: [-20.0000 mm, 34.6410 mm])
+    p11 = circle(d: 5 mm, center: [-26.7652 mm, 29.7258 mm])
+    p12 = circle(d: 5 mm, center: [-32.3607 mm, 23.5114 mm])
+    p13 = circle(d: 5 mm, center: [-36.5418 mm, 16.2695 mm])
+    p14 = circle(d: 5 mm, center: [-39.1259 mm, 8.3165 mm])
+    p15 = circle(d: 5 mm, center: [-40.0000 mm, 0.0000 mm])
+    p16 = circle(d: 5 mm, center: [-39.1259 mm, -8.3165 mm])
+    p17 = circle(d: 5 mm, center: [-36.5418 mm, -16.2695 mm])
+    p18 = circle(d: 5 mm, center: [-32.3607 mm, -23.5114 mm])
+    p19 = circle(d: 5 mm, center: [-26.7652 mm, -29.7258 mm])
+    p20 = circle(d: 5 mm, center: [-20.0000 mm, -34.6410 mm])
+    p21 = circle(d: 5 mm, center: [-12.3607 mm, -38.0423 mm])
+    p22 = circle(d: 5 mm, center: [-4.1811 mm, -39.7809 mm])
+    p23 = circle(d: 5 mm, center: [4.1811 mm, -39.7809 mm])
+    p24 = circle(d: 5 mm, center: [12.3607 mm, -38.0423 mm])
+    p25 = circle(d: 5 mm, center: [20.0000 mm, -34.6410 mm])
+    p26 = circle(d: 5 mm, center: [26.7652 mm, -29.7258 mm])
+    p27 = circle(d: 5 mm, center: [32.3607 mm, -23.5114 mm])
+    p28 = circle(d: 5 mm, center: [36.5418 mm, -16.2695 mm])
+    p29 = circle(d: 5 mm, center: [39.1259 mm, -8.3165 mm])
+    wall = circle(d: 100 mm) - circle(d: 80 mm)
+    ring = wall + p0 + p1 + p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9 + p10 + p11 + p12 + p13 + p14 + p15 + p16 + p17 + p18 + p19 + p20 + p21 + p22 + p23 + p24 + p25 + p26 + p27 + p28 + p29
+  }
+  slice = extrude(plan, 2.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

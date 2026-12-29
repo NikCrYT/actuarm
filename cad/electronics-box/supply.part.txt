@@ -1,0 +1,27 @@
+partdown 3
+part "24 V supply" {
+  material "1018 steel"
+  color "#b9bfc5"
+  bought
+  mass 340 g
+  designation "LRS-100-24 supply, 24 V 4.5 A, 129 x 97 x 30 mm"
+
+  // rough: a stand-in until it's measured. 129 x 97 x 30 mm case, open screw terminals at the back end.
+  // Facing the terminals, left to right: L, N, earth, -V, -V, +V, +V.
+  param first_screw = 20 mm in 8..30 mm "First +V screw from the case's edge"
+  param screw_step = 9.5 mm in 7..11 mm "From one terminal screw to the next"
+  sketch case_p on xy(0 mm) { o2 = rect(97 mm, 121 mm, center: [48.5 mm, 60.5 mm]) }
+  case = extrude(case_p, 30 mm)
+  sketch sill_p on xy(0 mm) { o2 = rect(97 mm, 8.5 mm, center: [48.5 mm, 124.75 mm]) }
+  sill = extrude(sill_p, 8 mm)
+  sketch strip_p on xy(7.5 mm) { o2 = rect(73 mm, 8.0 mm, center: [48.5 mm, 124.5 mm]) }
+  strip = extrude(strip_p, 11.5 mm)
+  color strip "#33383e"
+  sketch screws_p on xy(18.5 mm) { o2 = circle(d: 6 mm, center: [first_screw + 0 * screw_step, 124.5 mm]) + circle(d: 6 mm, center: [first_screw + 1 * screw_step, 124.5 mm]) + circle(d: 6 mm, center: [first_screw + 2 * screw_step, 124.5 mm]) + circle(d: 6 mm, center: [first_screw + 3 * screw_step, 124.5 mm]) + circle(d: 6 mm, center: [first_screw + 4 * screw_step, 124.5 mm]) + circle(d: 6 mm, center: [first_screw + 5 * screw_step, 124.5 mm]) + circle(d: 6 mm, center: [first_screw + 6 * screw_step, 124.5 mm]) }
+  screws = extrude(screws_p, 1.5 mm)
+  color screws "#c9a24a"
+  sketch v on case.top { o2 = repeat(circle(d: 5 mm), at: spread(rect(80 mm, 90 mm, center: [48 mm, 58 mm]), step: 8 mm, margin: 3 mm, stagger: true)) }
+  mesh = cut(v, depth: 1 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Eccentric test 19.7" {
+  material "ASA"
+  color "#a8161f"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param journal_d = 19.7 mm in 19.6..20.1 mm "Bearing journal"
+  param bore_d = 5.1 mm in 5..5.4 mm "Shaft bore"
+  // Bearing journal, as on the double eccentric.
+  sketch a_plan on xy { o2 = circle(d: journal_d) }
+  journal = extrude(a_plan, 5 mm)
+  // D-shaped bore for a motor shaft with a flat.
+  sketch bore_plan on xy { d = circle(d: bore_d) - rect(4 mm, 8 mm, center: [4.1 mm, 0]) }
+  bore = cut(bore_plan)
+  // Sunken labels. A bar under a number marks the size that the arm uses.
+  sketch labels_plan on xy(5 mm) { words = text("19.7", height: 2.8 mm, font: bold, at: [0 mm, 4.6 mm], align: center) + text("5.10", height: 2.8 mm, font: bold, at: [0 mm, -7.0 mm], align: center) }
+  labels = cut(labels_plan, depth: 0.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "M3 nut" {
+  material "Steel 4.8" (density: 7850 kg/m3, modulus: 200 GPa, yield: 320 MPa, ultimate: 420 MPa)
+  color "#8d949c"
+  bought
+  designation "M3 hex nut"
+
+  // Plain hex nut.
+  sketch n_plan on xy { o2 = ngon(6, across: 5.5 mm, turn: 30 deg) - circle(d: 3.05 mm) }
+  nut = extrude(n_plan, 2.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

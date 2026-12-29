@@ -1,0 +1,30 @@
+partdown 3
+part "Elbow stop" {
+  material "PETG"
+  color "#c9483b"
+  made by print(walls: 8, infill: 80)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Hangs under the upper arm. A lug on the forearm meets each side of it.
+  // why: the elbow can't pass 125 degrees one way or 117 the other, where the forearm would come near the shoulder.
+  sketch plan on xy { o2 = polygon([[-59.1175 mm, -6.7356 mm], [-82.9632 mm, -9.4525 mm], [-85.3405 mm, 11.4125 mm], [-73.6001 mm, 18.7890 mm], [-61.7212 mm, 16.1166 mm]], corner: [2 mm, 2 mm, 2 mm, 2 mm, 2 mm]) }
+  body = extrude(plan, 28 mm)
+  // rough: room for a 20 x 10 x 6.4 mm lever switch and its wires. Check yours. Its lever is pressed about a degree before the solid stop.
+  sketch sw_plan on xy(28 mm) { o2 = polygon([[-59.2055 mm, -14.7974 mm], [-62.2620 mm, 12.0291 mm], [-83.1270 mm, 9.6518 mm], [-80.0705 mm, -17.1746 mm]]) }
+  switch_room = cut(sw_plan, depth: 13.4 mm)
+  sketch sh_plan on xy(14.6 mm) { all = repeat(circle(d: 1.7 mm), at: [[-66.4581 mm, -1.9357 mm], [-75.8970 mm, -3.0111 mm]]) }
+  switch_holes = cut(sh_plan, depth: 7 mm)
+  sketch sl_plan on xy(28 mm) { o2 = polygon([[-69.2609 mm, 7.2058 mm], [-74.3551 mm, 51.9165 mm], [-81.3101 mm, 51.1241 mm], [-76.2159 mm, 6.4133 mm]]) }
+  wire_slot = cut(sl_plan, depth: 10.4 mm)
+  frame sw = place(origin: [-71.1775 mm, -2.4734 mm, 21.0 mm], z: [0, 0, -1], x: [0.993572, 0.113203, 0])
+  frame sws0 = place(origin: [-66.4581 mm, -1.9357 mm, 21.0 mm], z: [0, 0, -1], x: [1.000000, 0.000000, 0])
+  frame sws1 = place(origin: [-75.8970 mm, -3.0111 mm, 21.0 mm], z: [0, 0, -1], x: [1.000000, 0.000000, 0])
+  sketch h_plan on xy(14.6 mm) { all = repeat(circle(d: 4.4 mm), at: [[-65.6136 mm, 6.1116 mm], [-79.0268 mm, 4.5834 mm]]) }
+  screw_holes = cut(h_plan, depth: 14.6 mm)
+  sketch n_plan on xy(14.6 mm) { all = repeat(ngon(6, across: 7.3 mm), at: [[-65.6136 mm, 6.1116 mm], [-79.0268 mm, 4.5834 mm]]) }
+  nut_pockets = cut(n_plan, depth: 4.8 mm)
+  frame n0 = place(origin: [-65.6136 mm, 6.1116 mm, 9.8 mm], z: [0, 0, 1], x: [1.000000, 0.000000, 0])
+  frame n1 = place(origin: [-79.0268 mm, 4.5834 mm, 9.8 mm], z: [0, 0, 1], x: [1.000000, 0.000000, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

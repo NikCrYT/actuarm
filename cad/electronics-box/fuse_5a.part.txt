@@ -1,0 +1,18 @@
+partdown 3
+part "5 A fuse holder" {
+  material "ABS"
+  color "#2b2f34"
+  bought
+  mass 6 g
+  designation "Inline fuse holder with a 5 A glass fuse, 5 x 20 mm"
+
+  // rough: about 12 mm across and 38 mm long, for 5 x 20 mm glass fuses.
+  sketch b on xy(-19 mm) { o2 = circle(d: 11.8 mm) }
+  barrel = extrude(b, 38 mm)
+  taper = chamfer(edges(barrel.start, barrel.sides) , 2 mm)
+  taper2 = chamfer(edges(barrel.end, barrel.sides) , 2 mm)
+  sketch w on xy(-26 mm) { o2 = circle(d: 2.4 mm) }
+  lead = extrude(w, 52 mm)
+  color lead "#c9483b"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

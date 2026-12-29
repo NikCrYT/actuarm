@@ -1,0 +1,25 @@
+partdown 3
+part "Finger" {
+  material "PETG"
+  color "#e0772f"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param tip = 155 mm in 145..165 mm "Reach from the tilt axis"
+  // Printed on its side, so its layers run along it. Both fingers use the same part.
+  sketch f_plan on xy(-32 mm) { o2 = path([91.6 mm, 2.7 mm], line([tip - 2 mm, 2.7 mm]), line([tip, 4.5 mm]), line([tip, 7.4 mm]), line([tip - 2 mm, 9.2 mm]), line([113 mm, 9.2 mm]), spline([[106 mm, 11.3 mm], [100.5 mm, 17.5 mm], [98 mm, 28 mm]], smooth: start), line([91.6 mm, 28 mm])) }
+  blade = extrude(f_plan, 36 mm)
+  // Only the foot is wide.
+  sketch trim_plan on yz(170 mm) { o2 = rect(45 mm, 29 mm, center: [17.5 mm, 4.5 mm]) }
+  trim = cut(trim_plan, depth: 72.8 mm)
+  // M3 x 12 screws into the rack.
+  sketch screws_plan on yz(130 mm) { all = repeat(circle(d: 3.4 mm), at: [[8.500 mm, -0.400 mm], [20.500 mm, -0.400 mm]]) }
+  screws = cut(screws_plan, depth: 40 mm)
+  // Room for their heads.
+  sketch heads_plan on yz(130 mm) { all = repeat(circle(d: 6.4 mm), at: [[8.500 mm, -0.400 mm], [20.500 mm, -0.400 mm]]) }
+  heads = cut(heads_plan, depth: 34.4 mm)
+  frame s0 = place(origin: [95.600 mm, 8.500 mm, -0.400 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame s1 = place(origin: [95.600 mm, 20.500 mm, -0.400 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(blade.start, at: [0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "608 bearing" {
+  material "Steel 4.8" (density: 7850 kg/m3, modulus: 200 GPa, yield: 320 MPa, ultimate: 420 MPa)
+  color "#8d949c"
+  bought
+  designation "608-2RS bearing"
+  mass 12 g
+
+  // Shown as a solid ring, 8 x 22 x 7 mm.
+  sketch r_plan on xy { o2 = circle(d: 22 mm) - circle(d: 8 mm) }
+  ring = extrude(r_plan, 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Round servo horn, drilled" {
+  material "PA12"
+  color "#e9e6df"
+  bought
+  mass 2 g
+  designation "Comes with the MG996R"
+
+  // Drill the two extra 2.2 mm holes with the printed driver as your guide.
+  // rough: the usual 21 mm round horn from the servo's bag, disc outward. Measure yours.
+  sketch h_plan on xy(38.3 mm) { o2 = circle(d: 9 mm) - circle(d: 6 mm) }
+  hub = extrude(h_plan, 3.8 mm)
+  sketch d_plan on xy(42 mm) { o2 = circle(d: 21 mm) - circle(d: 6 mm) - spin(circle(d: 1.7 mm, center: [7.5 mm, 0]), count: 4) - circle(d: 2.2 mm, center: [4.596 mm, 4.596 mm]) - circle(d: 2.2 mm, center: [-4.596 mm, 4.596 mm]) }
+  disc = extrude(d_plan, 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

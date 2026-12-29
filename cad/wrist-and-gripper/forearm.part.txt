@@ -1,0 +1,84 @@
+partdown 3
+part "Forearm" {
+  material "PETG"
+  color "#e0772f"
+  bought
+  mass 203 g
+  designation "Forearm, see its own design"
+
+  param groove = 7 mm in 6..8 mm "Wire groove depth"
+  param servo_l = 42 mm in 41..44 mm "Servo pocket length"
+  param servo_w = 24 mm in 21..25 mm "Servo pocket width"
+  param tab_h = 28 mm in 26..31 mm "Servo base to tabs"
+  param edge_r = 2.5 mm in 1..3 mm "Edge rounding"
+  // Tapered block, 150 mm between the elbow and wrist axes. The wide end bolts to the elbow reducer.
+  // why: solid right across, because a thin open box here failed when the gripper was pushed sideways. Infill keeps it light.
+  sketch outline on xy {
+    taper = slot(from: [0, 0], to: [116 mm, 0], width: 108 mm, end_width: 32 mm)
+    lug = polygon([[60.0000 mm, 15.0000 mm], [31.8058 mm, 35.9499 mm], [48.3713 mm, 54.6738 mm], [55.9212 mm, 46.9235 mm], [90.0000 mm, 24.0000 mm]], corner: [0, 0, 1 mm, 6 mm, 0])
+    o2 = taper + lug + mirror(lug, across: x)
+  }
+  body = extrude(outline, 20 mm)
+  // Rounded so that no square edge can meet a finger or chafe a wire. The two lugs meet the elbow's stop.
+  top_round = fillet(edges(body.top, body.sides), edge_r)
+  rim = chamfer(edges(body.bottom, body.sides), 1.5 mm)
+  // Taller box at the narrow end, for the 25 kg servo that tilts the wrist. It slopes up so nothing catches.
+  sketch box_plan on xz { o2 = polygon([[98 mm, 0], [172 mm, 0], [172 mm, 8 mm + tab_h], [110 mm, 8 mm + tab_h], [98 mm, 20 mm]]) }
+  box = extrude(box_plan, 32 mm, both: true)
+  corners = fillet(edges(box.right, box, vertical), 5 mm)
+  box_edges = chamfer(edges(box.bottom, box.right), 1.5 mm)
+  // why: a 78 mm opening clears the reducer's cone, and six bolts carry the joint's full torque through an 8 mm thick ring.
+  sketch bore_plan on xy(20 mm) { o2 = circle(d: 78 mm) }
+  bore = cut(bore_plan)
+  sketch bolt_plan on xy { all = repeat(circle(d: 4.4 mm), at: [[35.5733 mm, 28.3688 mm], [-6.7814 mm, 44.9918 mm], [-42.3548 mm, 16.6230 mm], [-35.5733 mm, -28.3688 mm], [6.7814 mm, -44.9918 mm], [42.3548 mm, -16.6230 mm]]) }
+  bolt_holes = cut(bolt_plan)
+  // why: each head sits on an M4 washer. 6 mm under it lets M4 x 20 bolts from the screw kit reach right through the reducer's nuts. The rest stays full height for stiffness.
+  sketch head_plan on xy(20 mm) { all = repeat(circle(d: 9.6 mm), at: [[35.5733 mm, 28.3688 mm], [-6.7814 mm, 44.9918 mm], [-42.3548 mm, 16.6230 mm], [-35.5733 mm, -28.3688 mm], [6.7814 mm, -44.9918 mm], [42.3548 mm, -16.6230 mm]]) }
+  bolt_heads = cut(head_plan, depth: 14 mm)
+  // rough: sized for a usual 40 x 20 x 40 mm servo. Measure yours. Its shaft sits 10 mm from one end, on the wrist axis.
+  sketch servo_plan on xy(8 mm + tab_h) { o2 = rect(servo_l, servo_w, center: [140 mm, 0], corner: 1 mm) }
+  servo_pocket = cut(servo_plan, depth: tab_h)
+  // The servo's lead leaves by whichever end it comes out of, then runs back along the servo's side to the groove.
+  sketch lead_plan on yz(169 mm) { o2 = rect(10 mm, 9 mm, center: [0, 13 mm], corner: 1 mm) }
+  lead_tunnel = cut(lead_plan, depth: 73 mm)
+  // M4 x 18 screws through the servo's tabs pass here to the nuts below.
+  sketch tab_plan on xy(8 mm + tab_h) { all = repeat(circle(d: 4.4 mm), at: [[115.25 mm, 5 mm], [115.25 mm, -5 mm], [164.75 mm, 5 mm], [164.75 mm, -5 mm]]) }
+  tab_holes = cut(tab_plan, depth: 16.5 mm)
+  // why: M4 nuts carry the servo, not plastic threads. They slide in from the servo's pocket before the servo goes in, can't turn, and the servo then keeps them there.
+  sketch tab_nuts_plan on xy(tab_h - 3 mm) { all = repeat(rect(8.5 mm, 7.2 mm), at: [[115.25 mm, 5 mm], [115.25 mm, -5 mm], [164.75 mm, 5 mm], [164.75 mm, -5 mm]]) }
+  tab_nuts = cut(tab_nuts_plan, depth: 3.5 mm)
+  // why: an M4 screw through the floor carries a bearing opposite the servo's horn, so the servo's shaft doesn't take the whole load.
+  sketch pivot_plan on xy { o2 = circle(d: 4.4 mm, center: [150 mm, 0]) }
+  pivot_hole = cut(pivot_plan)
+  sketch pivot_head_plan on xy(8 mm) { o2 = circle(d: 7.8 mm, center: [150 mm, 0]) }
+  pivot_head = cut(pivot_head_plan, depth: 4.2 mm)
+  // Wires lie in from either edge near the elbow, run along the middle, and leave again for the wrist.
+  sketch wire_plan on xy(20 mm) { o2 = rect(13 mm, 120 mm, center: [65 mm, 0]) + rect(9 mm, 120 mm, center: [89 mm, 0]) + rect(39 mm, 14 mm, center: [78 mm, 0]) }
+  wire_groove = cut(wire_plan, depth: groove)
+  // Cable ties through these hold the wires, so a snag can't pull a plug.
+  sketch tie_plan on xy(20 mm) { all = repeat(rect(5 mm, 2.4 mm), at: [[65 mm, 23 mm], [65 mm, 16 mm], [65 mm, -23 mm], [65 mm, -16 mm], [89 mm, 18 mm], [89 mm, 11.5 mm], [89 mm, -18 mm], [89 mm, -11.5 mm]]) }
+  tie_slots = cut(tie_plan)
+  // M3 x 10 lid screws cut their own thread here.
+  sketch lid_plan on xy(20 mm) { all = repeat(circle(d: 2.8 mm), at: [[54 mm, 22 mm], [54 mm, -22 mm], [77 mm, 15 mm], [77 mm, -15 mm]]) }
+  lid_holes = cut(lid_plan, depth: 9.5 mm)
+  frame hb0 = place(origin: [35.5733 mm, 28.3688 mm, 6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame hb1 = place(origin: [-6.7814 mm, 44.9918 mm, 6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame hb2 = place(origin: [-42.3548 mm, 16.6230 mm, 6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame hb3 = place(origin: [-35.5733 mm, -28.3688 mm, 6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame hb4 = place(origin: [6.7814 mm, -44.9918 mm, 6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame hb5 = place(origin: [42.3548 mm, -16.6230 mm, 6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame ts0 = place(origin: [115.2500 mm, 5.0000 mm, 38.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame ts1 = place(origin: [115.2500 mm, -5.0000 mm, 38.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame ts2 = place(origin: [164.7500 mm, 5.0000 mm, 38.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame ts3 = place(origin: [164.7500 mm, -5.0000 mm, 38.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame tn0 = place(origin: [115.2500 mm, 5.0000 mm, 21.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tn1 = place(origin: [115.2500 mm, -5.0000 mm, 21.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tn2 = place(origin: [164.7500 mm, 5.0000 mm, 21.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tn3 = place(origin: [164.7500 mm, -5.0000 mm, 21.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo = place(origin: [150 mm, 0, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [150 mm, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame pivot_top = place(origin: [150 mm, 0, 3.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame lid = place(origin: [0, 0, 20 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame wrist = place(origin: [150 mm, 0, 22 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,75 @@
+partdown 3
+part "Wrist hub" {
+  material "PETG"
+  color "#e8b323"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Joins the two side arms and carries the turning gripper.
+  sketch plate_plan on yz(24.5 mm) { o2 = (circle(d: 54 mm, center: [0 mm, 0 mm]) & rect(54.3 mm, 60 mm, center: [2.05 mm, 0 mm])) + rect(54.3 mm, 34 mm, center: [2.05 mm, 0 mm], corner: 2 mm) }
+  plate = extrude(plate_plan, 7.5 mm)
+  // why: the gripper turns on this wide journal, so the small servo's shaft carries no side load.
+  sketch journal_plan on yz(31.9 mm) { o2 = circle(d: 42 mm, center: [0 mm, 0 mm]) }
+  journal = extrude(journal_plan, 5.4 mm)
+  lead_in = chamfer(edges(journal.end, journal.sides), 0.8 mm)
+  // why: the sharp corner here split in the first strength test.
+  root = fillet(edges(journal.sides, plate, concave), 1.4 mm)
+  // rough: the round servo horn sits in here, disc against the floor.
+  sketch horn_well_plan on yz(38 mm) { o2 = circle(d: 26 mm, center: [0 mm, 0 mm]) }
+  horn_well = cut(horn_well_plan, depth: 3 mm)
+  // The servo's own shaft screw goes in from behind, through here.
+  sketch centre_plan on yz(41 mm) { o2 = circle(d: 7 mm) }
+  centre = cut(centre_plan, depth: 17 mm)
+  // Slots, since the holes in servo horns vary. M2 x 12 screws from behind bite into the horn.
+  sketch horn_slots_plan on yz(35.1 mm) { o2 = spin(slot(from: [6 mm, 0], to: [8.5 mm, 0], width: 2.3 mm), count: 4) }
+  horn_slots = cut(horn_slots_plan, depth: 11.1 mm)
+  // Sinks those screws' heads.
+  sketch horn_heads_plan on yz(25.7 mm) { o2 = spin(slot(from: [6 mm, 0], to: [8.5 mm, 0], width: 4.4 mm), count: 4) }
+  horn_heads = cut(horn_heads_plan, depth: 1.3 mm)
+  // Four M3 x 12 screws hold the retaining ring in front.
+  sketch ring_screws_plan on yz(38 mm) { all = repeat(circle(d: 3.4 mm), at: [[7.000 mm, 15.800 mm], [-7.000 mm, 15.800 mm], [-7.000 mm, -15.800 mm], [7.000 mm, -15.800 mm]]) }
+  ring_screws = cut(ring_screws_plan, depth: 14 mm)
+  // Sinks their heads.
+  sketch ring_heads_plan on yz(28.5 mm) { all = repeat(circle(d: 6.4 mm), at: [[7.000 mm, 15.800 mm], [-7.000 mm, 15.800 mm], [-7.000 mm, -15.800 mm], [7.000 mm, -15.800 mm]]) }
+  ring_heads = cut(ring_heads_plan, depth: 4.1 mm)
+  // M3 x 18 screws from the bearing arm.
+  sketch left_screws_plan on xz(26 mm) { all = repeat(circle(d: 3.4 mm), at: [[28.000 mm, -11.000 mm], [28.000 mm, 0.000 mm], [28.000 mm, 11.000 mm]]) }
+  left_screws = cut(left_screws_plan, depth: 16.4 mm)
+  // M3 x 18 screws from the servo arm.
+  sketch right_screws_plan on xz(-13.6 mm) { all = repeat(circle(d: 3.4 mm), at: [[28.000 mm, -11.000 mm], [28.000 mm, 0.000 mm], [28.000 mm, 11.000 mm]]) }
+  right_screws = cut(right_screws_plan, depth: 16.4 mm)
+  // Nuts drop in from behind.
+  sketch nut_slots_plan on yz(31.3 mm) { all = repeat(rect(2.9 mm, 5.8 mm), at: [[-18.900 mm, -11.000 mm], [-18.900 mm, 0.000 mm], [-18.900 mm, 11.000 mm], [20.600 mm, -11.000 mm], [20.600 mm, 0.000 mm], [20.600 mm, 11.000 mm]]) }
+  nut_slots = cut(nut_slots_plan, depth: 6.9 mm)
+  frame tilt = place(origin: [-3.000 mm, 0.000 mm, 0.000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame arms = place(origin: [-3.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame roll = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame ring_seat = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame horn = place(origin: [79.000 mm, 0.000 mm, 0.000 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame ml0 = place(origin: [28.000 mm, -28.200 mm, -11.000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame mr0 = place(origin: [28.000 mm, 32.300 mm, -11.000 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame nl0 = place(origin: [28.000 mm, -20.100 mm, -11.000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame nr0 = place(origin: [28.000 mm, 19.400 mm, -11.000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame ml1 = place(origin: [28.000 mm, -28.200 mm, 0.000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame mr1 = place(origin: [28.000 mm, 32.300 mm, 0.000 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame nl1 = place(origin: [28.000 mm, -20.100 mm, 0.000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame nr1 = place(origin: [28.000 mm, 19.400 mm, 0.000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame ml2 = place(origin: [28.000 mm, -28.200 mm, 11.000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame mr2 = place(origin: [28.000 mm, 32.300 mm, 11.000 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame nl2 = place(origin: [28.000 mm, -20.100 mm, 11.000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame nr2 = place(origin: [28.000 mm, 19.400 mm, 11.000 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame rs0 = place(origin: [28.500 mm, 7.000 mm, 15.800 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rn0 = place(origin: [38.400 mm, 7.000 mm, 15.800 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rs1 = place(origin: [28.500 mm, -7.000 mm, 15.800 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rn1 = place(origin: [38.400 mm, -7.000 mm, 15.800 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rs2 = place(origin: [28.500 mm, -7.000 mm, -15.800 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rn2 = place(origin: [38.400 mm, -7.000 mm, -15.800 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rs3 = place(origin: [28.500 mm, 7.000 mm, -15.800 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rn3 = place(origin: [38.400 mm, 7.000 mm, -15.800 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame hs0 = place(origin: [25.600 mm, 7.500 mm, 0.000 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame hs1 = place(origin: [25.600 mm, 0.000 mm, 7.500 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame hs2 = place(origin: [25.600 mm, -7.500 mm, 0.000 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame hs3 = place(origin: [25.600 mm, -0.000 mm, -7.500 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [0, 0])
+}

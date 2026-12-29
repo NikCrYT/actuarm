@@ -1,0 +1,47 @@
+partdown 3
+part "Motor plate" {
+  material "ASA"
+  color "#3f5872"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 9 mm in 9..9 mm "Thickness"
+  param pin_d = 9 mm in 9..9 mm "Drive pins"
+  // Fixed base of the gearbox. Its ear bolts to the upper arm.
+  sketch outline on xy {
+    disc = circle(d: 104 mm)
+    neck = polygon([[-20 mm, 47 mm], [-60 mm, 30 mm], [-92 mm, 30 mm], [-92 mm, -30 mm], [-60 mm, -30 mm], [-20 mm, -47 mm]], corner: [0, 10 mm, 8 mm, 8 mm, 10 mm, 0])
+    o2 = disc + neck
+  }
+  plate = extrude(outline, thick)
+  rim = chamfer(edges(plate.top, plate.sides), 1 mm)
+  // why: six fixed pins stop the discs from turning, so the outer ring turns instead and no torque goes through a thin shaft.
+  sketch p_plan on xy(8.5 mm) { all = repeat(circle(d: pin_d), at: [[27.0000 mm, 0.0000 mm], [13.5000 mm, 23.3827 mm], [-13.5000 mm, 23.3827 mm], [-27.0000 mm, 0.0000 mm], [-13.5000 mm, -23.3827 mm], [13.5000 mm, -23.3827 mm]]) }
+  pins = extrude(p_plan, 18.5 mm)
+  // Centres the motor's round boss.
+  sketch boss_plan on plate.bottom { o2 = circle(d: 22.4 mm) }
+  boss_recess = cut(boss_plan, depth: 2.6 mm)
+  // Lets the shaft through but leaves a floor for the thrust washer.
+  sketch sh_plan on xy { o2 = circle(d: 9 mm) }
+  shaft_hole = cut(sh_plan)
+  // why: 5.7 mm under the head puts an M3 x 10 about 4.3 mm into the motor, and keeps the head below the discs.
+  sketch ms_plan on xy { all = repeat(circle(d: 3.4 mm), at: [[15.5 mm, 15.5 mm], [-15.5 mm, 15.5 mm], [-15.5 mm, -15.5 mm], [15.5 mm, -15.5 mm]]) }
+  motor_screws = cut(ms_plan)
+  sketch mh_plan on xy(9 mm) { all = repeat(circle(d: 6 mm), at: [[15.5 mm, 15.5 mm], [-15.5 mm, 15.5 mm], [-15.5 mm, -15.5 mm], [15.5 mm, -15.5 mm]]) }
+  motor_heads = cut(mh_plan, depth: 3.3 mm)
+  // M4 x 30 screws run up through every pin, heads sunk behind the motor.
+  sketch ps_plan on xy(27 mm) { all = repeat(circle(d: 4.3 mm), at: [[27.0000 mm, 0.0000 mm], [13.5000 mm, 23.3827 mm], [-13.5000 mm, 23.3827 mm], [-27.0000 mm, 0.0000 mm], [-13.5000 mm, -23.3827 mm], [13.5000 mm, -23.3827 mm]]) }
+  pin_screws = cut(ps_plan)
+  sketch pc_plan on xy(4.3 mm) { all = repeat(circle(d: 7.8 mm), at: [[27.0000 mm, 0.0000 mm], [13.5000 mm, 23.3827 mm], [-13.5000 mm, 23.3827 mm], [-27.0000 mm, 0.0000 mm], [-13.5000 mm, -23.3827 mm], [13.5000 mm, -23.3827 mm]]) }
+  pin_heads = cut(pc_plan, depth: 10 mm)
+  // Four M4 holes in the ear, clear of the turning ring, for the upper arm.
+  sketch m_plan on xy { all = repeat(circle(d: 4.5 mm), at: [[-62 mm, 20 mm], [-62 mm, -20 mm], [-82 mm, 20 mm], [-82 mm, -20 mm]]) }
+  mount_holes = cut(m_plan)
+  // Lines up with the dots on both discs.
+  sketch dot_plan on xy(9 mm) { o2 = circle(d: 3 mm, center: [44.6 mm, 25.7 mm]) }
+  dot = cut(dot_plan, depth: 0.8 mm)
+  frame pin_seats = spin(place(origin: [27 mm, 0, 4.3 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 6, about: z)
+  frame motor_seats = spin(place(origin: [15.5 mm, 15.5 mm, 5.7 mm], z: [0, 0, -1], x: [1, 0, 0]), count: 4, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

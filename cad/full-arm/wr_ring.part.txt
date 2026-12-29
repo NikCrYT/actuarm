@@ -1,0 +1,19 @@
+partdown 3
+part "Retaining ring" {
+  material "PETG"
+  color "#c9483b"
+  made by print(walls: 6, infill: 80)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: flat on one side so it fits in past the servo posts. It traps the gripper frame on the hub, so pushes and weight don't pull on the small servo's shaft.
+  sketch ring_plan on yz(37.4 mm) { o2 = (circle(d: 50 mm, center: [0 mm, 0 mm]) & rect(40.4 mm, 60 mm, center: [9.8 mm, 0 mm])) - circle(d: 26 mm, center: [0 mm, 0 mm]) }
+  ring = extrude(ring_plan, 3.4 mm)
+  // M3 x 12 screws from behind the hub.
+  sketch screws_plan on yz(41 mm) { all = repeat(circle(d: 3.4 mm), at: [[7.000 mm, 15.800 mm], [-7.000 mm, 15.800 mm], [-7.000 mm, -15.800 mm], [7.000 mm, -15.800 mm]]) }
+  screws = cut(screws_plan, depth: 4 mm)
+  // M3 nuts drop in from the front.
+  sketch nuts_plan on yz(41 mm) { all = repeat(ngon(6, across: 5.7 mm), at: [[7.000 mm, 15.800 mm], [-7.000 mm, 15.800 mm], [-7.000 mm, -15.800 mm], [7.000 mm, -15.800 mm]]) }
+  nuts = cut(nuts_plan, depth: 2.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.start, at: [0, 0])
+}

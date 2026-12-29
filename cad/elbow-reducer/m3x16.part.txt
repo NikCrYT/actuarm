@@ -1,0 +1,15 @@
+partdown 3
+part "M3 x 16 cap screw" {
+  material "Steel 4.8" (density: 7850 kg/m3, modulus: 200 GPa, yield: 320 MPa, ultimate: 420 MPa)
+  color "#8d949c"
+  bought
+  designation "M3 x 16 mm cap screw"
+
+  // Drawn plain, at the size of the thread's core plus its outside.
+  sketch s_plan on xy { o2 = circle(d: 3 mm) }
+  shank = extrude(s_plan, 16 mm)
+  sketch h_plan on xy { o2 = circle(d: 5.5 mm) }
+  head = extrude(h_plan, 3 mm, down: true)
+  socket = hole(head.bottom, at: [0, 0], d: 2.25 mm, depth: 1.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

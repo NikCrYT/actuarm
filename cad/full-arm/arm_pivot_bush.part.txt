@@ -1,0 +1,20 @@
+partdown 3
+part "Wrist pivot bushing" {
+  material "PETG"
+  color "#c9483b"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param od = 7.9 mm in 7.7..8.1 mm "Bearing journal"
+  // Fills a 608 bearing's 8 mm bore round an M4 screw, and holds the bearing 1.5 mm off the forearm.
+  sketch f_plan on xy { o2 = circle(d: 11.5 mm) }
+  flange = extrude(f_plan, 1.5 mm)
+  sketch j_plan on xy(1.4 mm) { o2 = circle(d: od) }
+  journal = extrude(j_plan, 6.9 mm)
+  sketch b_plan on xy { o2 = circle(d: 4.3 mm) }
+  bore = cut(b_plan)
+  frame brg = place(origin: [0, 0, 1.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut = place(origin: [0, 0, 8.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.bottom, at: [0, 0])
+}

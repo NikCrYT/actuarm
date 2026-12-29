@@ -1,0 +1,20 @@
+partdown 3
+part "GT2 belt 400 mm" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#2f3236"
+  bought
+  designation "GT2 closed belt, 400 mm long, 6 mm wide"
+
+  // rough: drawn smooth and taut.
+  sketch b_plan on xy(17.6 mm) {
+    big = circle(d: 104.11200000000001 mm)
+    small = circle(d: 14.984 mm, center: [-99.883 mm, 0])
+    side = polygon([[-23.2254 mm, 46.5876 mm], [-103.2256 mm, 6.7050 mm], [-103.2256 mm, -6.7050 mm], [-23.2254 mm, -46.5876 mm]])
+    big2 = circle(d: 102.11200000000001 mm)
+    small2 = circle(d: 12.984 mm, center: [-99.883 mm, 0])
+    side2 = polygon([[-22.7792 mm, 45.6927 mm], [-102.7795 mm, 5.8100 mm], [-102.7795 mm, -5.8100 mm], [-22.7792 mm, -45.6927 mm]])
+    o2 = (big + small + side) - (big2 + small2 + side2)
+  }
+  loop = extrude(b_plan, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

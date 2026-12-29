@@ -1,0 +1,17 @@
+partdown 3
+part "MG996R servo" {
+  material "ABS"
+  color "#3b3f45"
+  bought
+  mass 55 g
+  designation "MG996R servo"
+
+  // From the shop's drawing: 40 mm long, 43 mm tall to the shaft's tip. The other sizes are the usual ones. Measure yours.
+  sketch b_plan on xy { o2 = rect(40.7 mm, 19.8 mm, center: [10.3 mm, 0], corner: 1 mm) }
+  body = extrude(b_plan, 38 mm)
+  sketch t_plan on xy(27.5 mm) { o2 = rect(54.5 mm, 19.8 mm, center: [10.3 mm, 0], corner: 1 mm) - repeat(circle(d: 4.4 mm), at: [[-14.45 mm, 5 mm], [-14.45 mm, -5 mm], [35.05 mm, 5 mm], [35.05 mm, -5 mm]]) }
+  tabs = extrude(t_plan, 2.5 mm)
+  sketch s_plan on xy(38 mm) { o2 = circle(d: 5.9 mm) }
+  spline = extrude(s_plan, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

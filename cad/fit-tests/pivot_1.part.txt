@@ -1,0 +1,18 @@
+partdown 3
+part "Pivot bushing 7.8" {
+  material "PETG"
+  color "#e0702f"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param d = 7.8 mm in 7.5..8.2 mm "Fits the bearing"
+  // Flange, with one notch for the smallest size, two for the middle one and three for the largest.
+  sketch f_plan on xy { o2 = circle(d: 11.5 mm) - circle(d: 1.5 mm, center: [5.750 mm * cos(0 deg), 5.750 mm * sin(0 deg)]) }
+  flange = extrude(f_plan, 1.5 mm)
+  sketch j_plan on xy(1.4 mm) { o2 = circle(d: d) }
+  journal = extrude(j_plan, 6.9 mm)
+  sketch b_plan on xy { o2 = circle(d: 4.3 mm) }
+  bore = cut(b_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

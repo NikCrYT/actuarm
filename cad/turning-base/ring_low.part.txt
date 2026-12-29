@@ -1,0 +1,57 @@
+partdown 3
+part "Pulley ring" {
+  material "ASA"
+  color "#e0772f"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param clear = 0.05 mm in 0..0.3 mm "Roller clearance"
+  let a = 46 mm + clear
+  // Lower half of the turning ring, with half of the V groove inside.
+  sketch half on xz { h = polygon([[a, 34 mm], [a - 2.5 mm, 36.5 mm], [70 mm, 36.5 mm], [70 mm, 26 mm], [68.5 mm, 24.5 mm], [52.2 mm, 24.5 mm], [50 mm, 23.4 mm], [50 mm, 16.7 mm], [51 mm, 16.7 mm], [52.7 mm, 15.5 mm], [52.7 mm, 14.5 mm], [a - 9.5 mm, 14.5 mm], [a - 9.5 mm, 24.5 mm]]) }
+  body = revolve(half, axis: y)
+  // GT2 belt teeth, 160 of them.
+  sketch t_plan on xy(16.5 mm) { o2 = circle(d: 101.35 mm) - spin(circle(d: 1.24 mm, center: [50.52 mm, 0]), count: 160) - circle(d: 96 mm) }
+  teeth = extrude(t_plan, 8.4 mm)
+  // M4 x 30 clamp screws, heads underneath.
+  sketch s_plan on xy(36.5 mm) { all = repeat(circle(d: 4.4 mm), at: [[57.6000 mm, 0.0000 mm], [40.7294 mm, 40.7294 mm], [0.0000 mm, 57.6000 mm], [-40.7294 mm, 40.7294 mm], [-57.6000 mm, 0.0000 mm], [-48.8476 mm, -30.5233 mm], [48.8476 mm, -30.5233 mm]]) }
+  screws = cut(s_plan, depth: 13 mm)
+  sketch c_plan on xy(33 mm) { all = repeat(circle(d: 8 mm), at: [[57.6000 mm, 0.0000 mm], [40.7294 mm, 40.7294 mm], [0.0000 mm, 57.6000 mm], [-40.7294 mm, 40.7294 mm], [-57.6000 mm, 0.0000 mm], [-48.8476 mm, -30.5233 mm], [48.8476 mm, -30.5233 mm]]) }
+  heads = cut(c_plan, depth: 9 mm)
+  // M3 x 16 screws join the two ring halves. Their nuts go in from below.
+  sketch j_plan on xy(36.5 mm) { all = repeat(circle(d: 3.4 mm), at: [[53.2155 mm, 22.0426 mm], [22.0426 mm, 53.2155 mm], [-22.0426 mm, 53.2155 mm], [-53.2155 mm, 22.0426 mm], [-37.0246 mm, -44.1242 mm], [-19.7004 mm, -54.1263 mm], [-0.0000 mm, -57.6000 mm], [19.7004 mm, -54.1263 mm], [37.0246 mm, -44.1242 mm]]) }
+  join_screws = cut(j_plan, depth: 13 mm)
+  sketch jn_plan on xy(30 mm) { all = turn(move(ngon(6, across: 5.7 mm), by: [57.6 mm, 0]), 22.5 deg) + turn(move(ngon(6, across: 5.7 mm), by: [57.6 mm, 0]), 67.5 deg) + turn(move(ngon(6, across: 5.7 mm), by: [57.6 mm, 0]), 112.5 deg) + turn(move(ngon(6, across: 5.7 mm), by: [57.6 mm, 0]), 157.5 deg) + turn(move(ngon(6, across: 5.7 mm), by: [57.6 mm, 0]), 230 deg) + turn(move(ngon(6, across: 5.7 mm), by: [57.6 mm, 0]), 250 deg) + turn(move(ngon(6, across: 5.7 mm), by: [57.6 mm, 0]), 270 deg) + turn(move(ngon(6, across: 5.7 mm), by: [57.6 mm, 0]), 290 deg) + turn(move(ngon(6, across: 5.7 mm), by: [57.6 mm, 0]), 310 deg) }
+  join_nuts = cut(jn_plan, depth: 7 mm)
+  // Hits the stop on the base, and trips the switch just before it.
+  sketch p_plan on xy(14.6 mm) { o2 = rect(10 mm, 8 mm, center: [46.5 mm, 0], corner: 1.5 mm) }
+  peg = extrude(p_plan, 5 mm, down: true)
+  frame rs0 = place(origin: [57.6000 mm, 0.0000 mm, 33 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rs1 = place(origin: [40.7294 mm, 40.7294 mm, 33 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rs2 = place(origin: [0.0000 mm, 57.6000 mm, 33 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rs3 = place(origin: [-40.7294 mm, 40.7294 mm, 33 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rs4 = place(origin: [-57.6000 mm, 0.0000 mm, 33 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rs5 = place(origin: [-48.8476 mm, -30.5233 mm, 33 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rs6 = place(origin: [48.8476 mm, -30.5233 mm, 33 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame jn0 = place(origin: [53.2155 mm, 22.0426 mm, 27.5 mm], z: [0, 0, 1], x: [0.60876, 0.79335, 0])
+  frame jh0 = place(origin: [53.2155 mm, 22.0426 mm, 43 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame jn1 = place(origin: [22.0426 mm, 53.2155 mm, 27.5 mm], z: [0, 0, 1], x: [-0.13053, 0.99144, 0])
+  frame jh1 = place(origin: [22.0426 mm, 53.2155 mm, 43 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame jn2 = place(origin: [-22.0426 mm, 53.2155 mm, 27.5 mm], z: [0, 0, 1], x: [-0.79335, 0.60876, 0])
+  frame jh2 = place(origin: [-22.0426 mm, 53.2155 mm, 43 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame jn3 = place(origin: [-53.2155 mm, 22.0426 mm, 27.5 mm], z: [0, 0, 1], x: [-0.99144, -0.13053, 0])
+  frame jh3 = place(origin: [-53.2155 mm, 22.0426 mm, 43 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame jn4 = place(origin: [-37.0246 mm, -44.1242 mm, 27.5 mm], z: [0, 0, 1], x: [-0.17365, -0.98481, 0])
+  frame jh4 = place(origin: [-37.0246 mm, -44.1242 mm, 43 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame jn5 = place(origin: [-19.7004 mm, -54.1263 mm, 27.5 mm], z: [0, 0, 1], x: [0.17365, -0.98481, 0])
+  frame jh5 = place(origin: [-19.7004 mm, -54.1263 mm, 43 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame jn6 = place(origin: [-0.0000 mm, -57.6000 mm, 27.5 mm], z: [0, 0, 1], x: [0.50000, -0.86603, 0])
+  frame jh6 = place(origin: [-0.0000 mm, -57.6000 mm, 43 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame jn7 = place(origin: [19.7004 mm, -54.1263 mm, 27.5 mm], z: [0, 0, 1], x: [0.76604, -0.64279, 0])
+  frame jh7 = place(origin: [19.7004 mm, -54.1263 mm, 43 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame jn8 = place(origin: [37.0246 mm, -44.1242 mm, 27.5 mm], z: [0, 0, 1], x: [0.93969, -0.34202, 0])
+  frame jh8 = place(origin: [37.0246 mm, -44.1242 mm, 43 mm], z: [0, 0, -1], x: [1, 0, 0])
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 36.5 mm], z: [0, 0, 1])
+}

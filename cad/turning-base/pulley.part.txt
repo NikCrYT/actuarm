@@ -1,0 +1,16 @@
+partdown 3
+part "20 tooth pulley" {
+  material "Steel 4.8" (density: 7850 kg/m3, modulus: 200 GPa, yield: 320 MPa, ultimate: 420 MPa)
+  color "#c5c9ce"
+  bought
+  designation "GT2 pulley, 20 teeth, 5 mm bore, 6 mm belt"
+
+  // rough: the usual 16 mm tall GT2 pulley, 5 mm bore. Its smooth end goes up against the motor.
+  sketch h_plan on xy(24.6 mm) { o2 = circle(d: 16 mm) - circle(d: 5.1 mm) }
+  hub = extrude(h_plan, 7 mm)
+  sketch t_plan on xy(17 mm) { o2 = circle(d: 12.2 mm) - circle(d: 5.1 mm) }
+  teeth = extrude(t_plan, 8 mm)
+  sketch f_plan on xy(16 mm) { o2 = circle(d: 16 mm) - circle(d: 5.1 mm) }
+  flange = extrude(f_plan, 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
