@@ -111,4 +111,9 @@ Have someone qualified check the arm and the 230 V side before you use them.
 
 Small ASA holes came out 0.4 to 0.5 mm narrower by caliper. The screw holes in the top ring are now drawn 0.3 mm wider.
 
+More measurements (designed size, then what came out):
+
+- Pin holes of the elbow disc slice: 11.2 mm, came out 10.7 to 11.1 mm. All four discs now have pin holes 0.2 mm wider.
+- M4 screw holes of the PETG card: 4.4 mm, came out 3.9 to 4.2 mm. The turret's M4 holes are now drawn 4.7 mm. The other PETG parts still have to be checked.
+
 Two extra files: `Hole fix test - ASA.3mf` (hole card and pin with the compensation) and `Pin speed test - ASA.3mf` (block 1 normal, block 2 slow walls).

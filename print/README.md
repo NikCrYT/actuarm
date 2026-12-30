@@ -41,10 +41,12 @@ Each 3MF plate uses one color, and its name says which.
 
 **0. Print the fit tests first.** Both plates in [`tests`](../tests): 99 g and about 5 hours. The [guide](../tests/README.md) there says what to try and which parts wait for which test.
 
-**1. Can be printed as soon as the two size tests are good** (tests 1 and 2, nothing to buy):
-- Turning Base: Turret (delete the base plate from its plate). It has no tight fits.
-- Turning Base: Top ring and shim: open `Print now - red ASA - top ring and shim.3mf`
-- Upper Arm and Forearm: Upper arm lid
+**1. Can be printed now.** The fit tests for these are done. Each has its own file with everything set:
+- `Print now - red ASA - top ring and shim.3mf` (136 g, 4 h 25 min)
+- `Print now - gray PETG - turret.3mf` (204 g, 6 h 54 min, with supports)
+- `Print now - gray ASA - elbow motor plate.3mf` (99 g, 3 h 37 min, with supports)
+
+Don't print the same parts again from the full plates.
 
 **2. Wait for the screw kit and the belt:**
 - Upper arm: its M4 nut pockets and screw threads (tests 10, 11 and 12)

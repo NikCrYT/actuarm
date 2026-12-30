@@ -1,7 +1,7 @@
 partdown 3
 part "Cycloidal disc A" {
   material "ASA"
-  color "#d9d4c7"
+  color "#b5232c"
   made by print(walls: 6, infill: 80)
   or made by print(process: "SLS"), material "PA12"
 
@@ -13,7 +13,7 @@ part "Cycloidal disc A" {
   // why: the six holes sit on the motor plate's own pin circle, and are wider than the pins by twice the 1.2 mm offset, plus play.
   sketch plan on xy(9.4 mm) {
     lobes = turn(spline(plot(t, from: 0, to: 0.99375, count: 160, at: [40 mm * cos(360 deg * t) - rr * cos(360 deg * t + atan2(sin(-7200 deg * t), 40 mm / (off * 21) - cos(-7200 deg * t))) - off * cos(7560 deg * t), -40 mm * sin(360 deg * t) + rr * sin(360 deg * t + atan2(sin(-7200 deg * t), 40 mm / (off * 21) - cos(-7200 deg * t))) + off * sin(7560 deg * t)])), 0 deg)
-    profile = lobes - circle(d: bore_d) - repeat(circle(d: 11.5 mm + 2 * gap), at: [[27.0000 mm, 0.0000 mm], [13.5000 mm, 23.3827 mm], [-13.5000 mm, 23.3827 mm], [-27.0000 mm, 0.0000 mm], [-13.5000 mm, -23.3827 mm], [13.5000 mm, -23.3827 mm]])
+    profile = lobes - circle(d: bore_d) - repeat(circle(d: 11.7 mm + 2 * gap), at: [[27.0000 mm, 0.0000 mm], [13.5000 mm, 23.3827 mm], [-13.5000 mm, 23.3827 mm], [-27.0000 mm, 0.0000 mm], [-13.5000 mm, -23.3827 mm], [13.5000 mm, -23.3827 mm]])
   }
   disc = extrude(plan, 7.6 mm)
   // why: the discs only mesh one way round, so all three dots must line up.
