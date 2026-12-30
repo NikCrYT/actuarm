@@ -17,7 +17,7 @@ A 3D-printed desktop robot arm that sees objects on a table and moves them, usin
 | Eyes | One camera over the table, one on the gripper |
 | Brain | An ESP32 moves the arm. A PC or Mac runs the vision and AI |
 | Bought parts | About 457 ₾ (177 $). See [costs](docs/costs.md) |
-| Plastic | 3.2 kg, about 116 hours of printing |
+| Plastic | 3.2 kg, about 117 hours of printing |
 
 ## How it's built
 

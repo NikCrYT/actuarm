@@ -6,7 +6,7 @@ part "Motor plate" {
   or made by print(process: "SLS"), material "PA12"
 
   param thick = 9 mm in 9..9 mm "Thickness"
-  param pin_d = 9 mm in 9..9 mm "Drive pins"
+  param pin_d = 9.2 mm in 9..9.25 mm "Drive pins"
   // Fixed base of the gearbox. It bolts to the turret.
   sketch outline on xy { o2 = rect(104 mm, 104 mm, corner: 12 mm) }
   plate = extrude(outline, thick)
@@ -14,8 +14,8 @@ part "Motor plate" {
   // why: six fixed pins stop the discs from turning, so the outer ring turns instead and no torque goes through a thin shaft.
   sketch p_plan on xy(8.5 mm) { all = repeat(circle(d: pin_d), at: [[27.0000 mm, 0.0000 mm], [13.5000 mm, 23.3827 mm], [-13.5000 mm, 23.3827 mm], [-27.0000 mm, 0.0000 mm], [-13.5000 mm, -23.3827 mm], [13.5000 mm, -23.3827 mm]]) }
   pins = extrude(p_plan, 18.5 mm)
-  // Centres the motor's round boss.
-  sketch boss_plan on plate.bottom { o2 = circle(d: 22.4 mm) }
+  // Centres the motor's round boss. Printed with 0.15 mm hole compensation, it comes out like the tested 22.4 mm hole.
+  sketch boss_plan on plate.bottom { o2 = circle(d: 22.1 mm) }
   boss_recess = cut(boss_plan, depth: 2.6 mm)
   // Lets the shaft through but leaves a floor for the thrust washer.
   sketch sh_plan on xy { o2 = circle(d: 9 mm) }

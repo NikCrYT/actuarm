@@ -1,7 +1,7 @@
 partdown 3
 part "Top ring" {
   material "ASA"
-  color "#e0772f"
+  color "#b5232c"
   made by print(walls: 8, infill: 100)
   or made by print(process: "SLS"), material "PA12"
 
@@ -10,12 +10,12 @@ part "Top ring" {
   // Upper half of the turning ring.
   sketch half on xz { h = polygon([[a - 2.9 mm, 36.9 mm], [70 mm, 36.9 mm], [70 mm, 50 mm], [a - 9.5 mm, 50 mm], [a - 9.5 mm, 43.5 mm]]) }
   body = revolve(half, axis: y)
-  // M3 x 16 screws join the ring halves, heads sunk below the turret.
-  sketch j_plan on xy(50 mm) { all = repeat(circle(d: 3.4 mm), at: [[53.2155 mm, 22.0426 mm], [22.0426 mm, 53.2155 mm], [-22.0426 mm, 53.2155 mm], [-53.2155 mm, 22.0426 mm], [-37.0246 mm, -44.1242 mm], [-19.7004 mm, -54.1263 mm], [-0.0000 mm, -57.6000 mm], [19.7004 mm, -54.1263 mm], [37.0246 mm, -44.1242 mm]]) }
+  // M3 x 16 screws join the ring halves, heads sunk below the turret. Holes drawn 0.3 mm wide, since small ASA holes print that much too tight.
+  sketch j_plan on xy(50 mm) { all = repeat(circle(d: 3.7 mm), at: [[53.2155 mm, 22.0426 mm], [22.0426 mm, 53.2155 mm], [-22.0426 mm, 53.2155 mm], [-53.2155 mm, 22.0426 mm], [-37.0246 mm, -44.1242 mm], [-19.7004 mm, -54.1263 mm], [-0.0000 mm, -57.6000 mm], [19.7004 mm, -54.1263 mm], [37.0246 mm, -44.1242 mm]]) }
   join_screws = cut(j_plan)
   sketch jh_plan on xy(50 mm) { all = repeat(circle(d: 6.4 mm), at: [[53.2155 mm, 22.0426 mm], [22.0426 mm, 53.2155 mm], [-22.0426 mm, 53.2155 mm], [-53.2155 mm, 22.0426 mm], [-37.0246 mm, -44.1242 mm], [-19.7004 mm, -54.1263 mm], [-0.0000 mm, -57.6000 mm], [19.7004 mm, -54.1263 mm], [37.0246 mm, -44.1242 mm]]) }
   join_heads = cut(jh_plan, depth: 7 mm)
-  sketch s_plan on xy(50 mm) { all = repeat(circle(d: 4.4 mm), at: [[57.6000 mm, 0.0000 mm], [40.7294 mm, 40.7294 mm], [0.0000 mm, 57.6000 mm], [-40.7294 mm, 40.7294 mm], [-57.6000 mm, 0.0000 mm], [-48.8476 mm, -30.5233 mm], [48.8476 mm, -30.5233 mm]]) }
+  sketch s_plan on xy(50 mm) { all = repeat(circle(d: 4.7 mm), at: [[57.6000 mm, 0.0000 mm], [40.7294 mm, 40.7294 mm], [0.0000 mm, 57.6000 mm], [-40.7294 mm, 40.7294 mm], [-57.6000 mm, 0.0000 mm], [-48.8476 mm, -30.5233 mm], [48.8476 mm, -30.5233 mm]]) }
   screws = cut(s_plan)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, 0, 50 mm], z: [0, 0, 1])

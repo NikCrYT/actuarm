@@ -7,9 +7,9 @@ Made 29 December 2026 for a Creality K1 Max with a 0.4 mm nozzle. All times and 
 | Material | Filament used | Have ready | Print time |
 |---|---|---|---|
 | PETG | 2178 g | 2.5 kg | 73 h 12 min |
-| ASA | 992 g | 1.2 kg | 40 h 28 min |
+| ASA | 992 g | 1.2 kg | 41 h 05 min |
 | TPU 95A | 34 g | 50 g | 2 h 24 min |
-| **All** | **3204 g** | | **116 h 04 min** |
+| **All** | **3204 g** | | **116 h 41 min** |
 
 ## Colors: Workshop orange
 
@@ -19,8 +19,8 @@ Made 29 December 2026 for a Creality K1 Max with a 0.4 mm nozzle. All times and 
 | Orange PETG | 447 g | 16 h 22 min | Upper arm, forearm, lids, elbow stop |
 | Yellow PETG | 251 g | 7 h 26 min | Shoulder stop and spring track |
 | Gray PETG | 681 g | 20 h 55 min | Base plate, turret, box lid |
-| Gray ASA | 294 g | 12 h 09 min | Elbow housing, shoulder cover, end caps |
-| Red ASA | 698 g | 28 h 19 min | All ASA parts of the base, shoulder motor plate and turning ring, parts inside the joints |
+| Gray ASA | 294 g | 12 h 27 min | Elbow housing, shoulder cover, end caps |
+| Red ASA | 698 g | 28 h 38 min | All ASA parts of the base, shoulder motor plate and turning ring, parts inside the joints |
 | Black TPU | 34 g | 2 h 24 min | Finger sleeves, feet, seals, display tray |
 
 Each 3MF plate uses one color, and its name says which.
@@ -31,6 +31,7 @@ Each 3MF plate uses one color, and its name says which.
 - **STL**: single parts, already lying the right way down. An STL holds no settings, so use the table below. Don't turn the parts, because that changes their strength.
 - To print only some parts of a plate, delete the others from the plate in the slicer first.
 - Use 5 top and 5 bottom layers for everything.
+- Motor plates (both reducers) need X-Y hole compensation 0.15 mm, outer wall speed 40 mm/s and inner wall speed 80 mm/s. The double eccentrics need X-Y hole compensation 0.15 mm at normal speed. The 3MF plates already have this. An STL doesn't. Don't add the compensation to the turning rings or discs: it would also change their teeth and bearing seats.
 - Keep the lid closed for ASA, air the room, and use a brim if corners lift.
 - Dry the TPU and print it slowly.
 - The forearm, gripper frame and sliding racks have pockets for nuts. Clear any print supports out of them before you put the parts together.
@@ -42,7 +43,7 @@ Each 3MF plate uses one color, and its name says which.
 
 **1. Can be printed as soon as the two size tests are good** (tests 1 and 2, nothing to buy):
 - Turning Base: Turret (delete the base plate from its plate). It has no tight fits.
-- Turning Base: Top ring and shim (delete the pulley ring from "red ASA - rings")
+- Turning Base: Top ring and shim: open `Print now - red ASA - top ring and shim.3mf`
 - Upper Arm and Forearm: Upper arm lid
 
 **2. Wait for the screw kit and the belt:**
@@ -67,12 +68,12 @@ Everything else waits for its fit test, and for the real part in the table below
 | 3MF file | Filament | Time |
 |---|---|---|
 | Turning Base - gray PETG | 378 g | 12 h 27 min |
-| Turning Base - red ASA - rings | 282 g | 9 h 38 min |
+| Turning Base - red ASA - rings | 283 g | 9 h 42 min |
 | Turning Base - red ASA - motor bridge | 35 g | 1 h 34 min |
 | Turning Base - red ASA - hub and bushings | 125 g | 4 h 49 min |
 | Shoulder Reducer - gray ASA | 78 g | 3 h 13 min |
-| Shoulder Reducer - red ASA | 184 g | 8 h 47 min |
-| Elbow Reducer - gray ASA | 216 g | 8 h 56 min |
+| Shoulder Reducer - red ASA | 183 g | 9 h 02 min |
+| Elbow Reducer - gray ASA | 216 g | 9 h 14 min |
 | Elbow Reducer - red ASA | 72 g | 3 h 31 min |
 | Upper Arm and Forearm - orange PETG 1 | 268 g | 9 h 50 min |
 | Upper Arm and Forearm - orange PETG 2 | 179 g | 6 h 32 min |

@@ -6,7 +6,7 @@ part "Double eccentric" {
   or made by print(process: "SLS"), material "PA12"
 
   param journal_d = 19.8 mm in 19.6..20.1 mm "Bearing journal"
-  param bore_d = 5.15 mm in 5..5.4 mm "Shaft bore"
+  param bore_d = 5.2 mm in 5..5.4 mm "Shaft bore"
   // Journal for disc A's bearing, 0.9 mm off centre.
   sketch a_plan on xy(10 mm) { o2 = circle(d: journal_d, center: [0.9 mm, 0]) }
   journal_a = extrude(a_plan, 7.2 mm)

@@ -96,3 +96,19 @@ Write the size that fits best, or yes or no.
 Not tested here: the finger sleeves, feet and gaskets (cheap TPU parts, so print the real ones), the gear on the rack, the frame on the wrist hub (0.25 mm loose all round), and the servo pockets, which you measure from the real servos. These pieces check fit only, not strength.
 
 Have someone qualified check the arm and the 230 V side before you use them.
+
+## Results so far (30 December 2026, Creality K1 Max)
+
+| Test | Result | What changed |
+|---|---|---|
+| 1. ASA size | 99.7 mm | Nothing, shrinkage stays at 100% |
+| 2. PETG size | 100.06 mm | Nothing |
+| 3. Elbow teeth | Smooth, no catches | Nothing |
+| 4. Motor | Fits | Nothing |
+| 5. Motor shaft | All three too tight at first. With X-Y hole compensation 0.15 mm, 5.20 fits | Bore of both double eccentrics is now 5.20 mm, printed with that compensation |
+| 6. Drive pin | Oval and thin: 8.4 to 8.9 mm instead of 9.0. With slow walls: 8.70 to 8.79 mm | Pins on both motor plates are now 9.2 mm, printed with slow walls |
+| 8. Display | The frame hits the header pins, so this gauge can't show the fit. Its hole spacing should be 92.0 x 49.5 mm | Nothing yet |
+
+Small ASA holes came out 0.4 to 0.5 mm narrower by caliper. The screw holes in the top ring are now drawn 0.3 mm wider.
+
+Two extra files: `Hole fix test - ASA.3mf` (hole card and pin with the compensation) and `Pin speed test - ASA.3mf` (block 1 normal, block 2 slow walls).

@@ -64,11 +64,11 @@ The first target was about 150 $, so the design is over budget.
 |---|---|---|
 | Black PETG | 800 g | 28 h 30 min |
 | Orange PETG | 447 g | 16 h 22 min |
-| Red ASA | 698 g | 28 h 19 min |
+| Red ASA | 698 g | 28 h 38 min |
 | Gray PETG | 681 g | 20 h 55 min |
-| Gray ASA | 294 g | 12 h 09 min |
+| Gray ASA | 294 g | 12 h 27 min |
 | Yellow PETG | 251 g | 7 h 26 min |
 | Black TPU | 34 g | 2 h 24 min |
-| **Total** | **3204 g** | **116 h** |
+| **Total** | **3204 g** | **117 h** |
 
 These are slicer estimates for a Creality K1 Max. The fit tests add 99 g and about 5 hours.
