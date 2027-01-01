@@ -31,7 +31,7 @@ Each 3MF plate uses one color, and its name says which.
 - **STL**: single parts, already lying the right way down. An STL holds no settings, so use the table below. Don't turn the parts, because that changes their strength.
 - To print only some parts of a plate, delete the others from the plate in the slicer first.
 - Use 5 top and 5 bottom layers for everything.
-- Motor plates (both reducers) need X-Y hole compensation 0.15 mm, outer wall speed 40 mm/s and inner wall speed 80 mm/s. The double eccentrics need X-Y hole compensation 0.15 mm at normal speed. The 3MF plates already have this. An STL doesn't. Don't add the compensation to the turning rings or discs: it would also change their teeth and bearing seats.
+- Motor plates (both reducers) need X-Y hole compensation 0.15 mm, outer wall speed 40 mm/s and inner wall speed 80 mm/s. The double eccentrics and fixed carriers need X-Y hole compensation 0.15 mm at normal speed. The 3MF plates already have this. An STL doesn't. Don't add the compensation to the turning rings or discs: it would also change their teeth and bearing seats.
 - Keep the lid closed for ASA, air the room, and use a brim if corners lift.
 - Dry the TPU and print it slowly.
 - The forearm, gripper frame and sliding racks have pockets for nuts. Clear any print supports out of them before you put the parts together.
@@ -44,7 +44,7 @@ Each 3MF plate uses one color, and its name says which.
 **1. Can be printed now.** The fit tests for these are done. Each has its own file with everything set:
 - `Print now - red ASA - top ring and shim.3mf` (136 g, 4 h 25 min)
 - `Print now - gray PETG - turret.3mf` (204 g, 6 h 54 min, with supports)
-- `Print now - gray ASA - elbow motor plate.3mf` (99 g, 3 h 37 min, with supports)
+- `Print now - gray ASA - elbow motor plate.3mf` (99 g, 3 h 37 min, with supports). Printed on 1 January 2027: pins 9.05 to 9.15 mm, good
 
 Don't print the same parts again from the full plates.
 

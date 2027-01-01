@@ -115,5 +115,6 @@ More measurements (designed size, then what came out):
 
 - Pin holes of the elbow disc slice: 11.2 mm, came out 10.7 to 11.1 mm. All four discs now have pin holes 0.2 mm wider.
 - M4 screw holes of the PETG card: 4.4 mm, came out 3.9 to 4.2 mm. The turret's M4 holes are now drawn 4.7 mm. The other PETG parts still have to be checked.
+- First real part, the elbow motor plate: its pins are 9.05 to 9.15 mm. The wavy disc drops over all six and moves freely. The PIN hole of the card (9.05 mm with the compensation) is too small for them, so the sockets in both fixed carriers are now 9.55 mm, printed with the compensation.
 
 Two extra files: `Hole fix test - ASA.3mf` (hole card and pin with the compensation) and `Pin speed test - ASA.3mf` (block 1 normal, block 2 slow walls).

@@ -7,15 +7,15 @@ part "Fixed carrier" {
 
   param journal_d = 19.8 mm in 19.6..20.1 mm "Bearing journal"
   // Ties the tips of the six fixed pins together.
-  sketch f_plan on xy(25.5 mm) { o2 = circle(d: 64 mm) }
+  sketch f_plan on xy(25.5 mm) { o2 = circle(d: 64.8 mm) }
   flange = extrude(f_plan, 9 mm)
   sketch sh_plan on xy(34.4 mm) { o2 = circle(d: 24 mm) }
   shoulder = extrude(sh_plan, 0.6 mm)
   // The turning cover's bearings sit on this. It carries side loads only, no torque.
   sketch j_plan on xy(34.9 mm) { o2 = circle(d: journal_d) }
   journal = extrude(j_plan, 18.8 mm)
-  // Shallow sockets that locate the pins.
-  sketch so_plan on xy(27.2 mm) { all = repeat(circle(d: 9.3 mm), at: [[27.0000 mm, 0.0000 mm], [13.5000 mm, 23.3827 mm], [-13.5000 mm, 23.3827 mm], [-27.0000 mm, 0.0000 mm], [-13.5000 mm, -23.3827 mm], [13.5000 mm, -23.3827 mm]]) }
+  // Shallow sockets that locate the pins. The printed pins measure 9.05 to 9.15 mm. Print with 0.15 mm hole compensation.
+  sketch so_plan on xy(27.2 mm) { all = repeat(circle(d: 9.55 mm), at: [[27.0000 mm, 0.0000 mm], [13.5000 mm, 23.3827 mm], [-13.5000 mm, 23.3827 mm], [-27.0000 mm, 0.0000 mm], [-13.5000 mm, -23.3827 mm], [13.5000 mm, -23.3827 mm]]) }
   sockets = cut(so_plan, depth: 5 mm)
   // M4 screws from the motor plate, with nuts on top.
   sketch h_plan on xy(34.5 mm) { all = repeat(circle(d: 4.4 mm), at: [[27.0000 mm, 0.0000 mm], [13.5000 mm, 23.3827 mm], [-13.5000 mm, 23.3827 mm], [-27.0000 mm, 0.0000 mm], [-13.5000 mm, -23.3827 mm], [13.5000 mm, -23.3827 mm]]) }
